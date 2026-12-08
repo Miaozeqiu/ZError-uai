@@ -15,13 +15,19 @@ description: U校园 AI 版的网页识别、导航与操作经验；使用 ZErr
 
 ## 登录
 
-通过当前页面的登录入口进入；官网公开代码包含 `/portal/sso/login` 路由。账号和密码使用 `browser_request_credentials` 的聊天安全表单收集，再使用宿主安全填写能力。密码被网站拒绝时，以 `replace_rejected=true` 重新请求凭据；不要继续复用已拒绝的密码。
+用户要求登录时，已在 U 校园主页并看到账户头像可直接调用 `browser_site_uai__login` 核验。未登录时打开 https://uai.unipus.cn/portal/sso/login，然后调用该工具。工具通过安全凭据登录，默认勾选页面协议。用户要求跳过勾选时传 `accept_terms=false`，若协议尚未勾选，工具会返回 `terms_required` 并停在登录页。账号和密码通过安全凭据卡填写。收到 `credentials_rejected` 或用户要求重填时，传 `replace_credentials=true` 安全重填。
 
-验证码出现时，由 Agent 查看实时图片并识别，按网站实际响应区分验证码错误与密码错误。短信或身份核验由用户完成。登录成功必须以真实登录后页面验证，不能把点击登录按钮视为成功。详细约束见 [登录经验](references/login.md)。
+收到 `verification_required` 时，请用户在网页完成验证码或身份核验，然后再次调用工具。以工具返回 `logged_in` 作为成功依据。详细步骤见 [登录经验](references/login.md)。
+
+## 退出登录
+
+用户要求退出 U校园 AI 版时，在当前网站标签页调用 `browser_site_uai__logout`，参数为 `{}`。工具通过头像菜单退出，看到登录入口才返回 `logged_out`。返回 `already_logged_out` 表示页面原本就处于未登录状态。收到 `pending` 时，先核对网页状态。
+
+退出操作可能跳转到外研在线统一认证站点。收到 `site_redirect` 或网站授权范围提示时，用 `browser_navigate` 回到 https://uai.unipus.cn/，再调用 `browser_site_uai__logout`，参数为 `{"verify_only":true}`。核验到 `loggedOut: true` 即可结束任务。
 
 ## 学习页面
 
-课程、章节、题目、媒体及完成标记的专用流程尚未验证。本包目前仅提供页面识别基础。后续经真实页面验证后，再将站点规则和工作流加入本仓库并重新编译，软件只提供通用宿主。
+课程、章节、题目、媒体及完成标记的专用流程尚待验证。
 
 ## 本地经验
 

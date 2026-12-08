@@ -12,7 +12,7 @@
     },
     {
       "id": "login", "title": "登录", "path": "/portal/sso/login",
-      "summary": "官网公开的统一登录路由；使用安全凭据表单，实际控件待验证。",
+      "summary": "官网密码登录页。使用 browser_site_uai__login 和宿主安全凭据卡。",
       "row": 0, "col": 1, "patterns": ["/(?:portal/)?sso/login(?:[/?#]|$)"]
     }
   ],

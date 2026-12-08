@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 for (const folder of await readdir(resolve(root, 'skills'), { withFileTypes: true })) {
@@ -13,7 +13,7 @@ for (const folder of await readdir(resolve(root, 'skills'), { withFileTypes: tru
   const icon = await readFile(resolve(dir, website.icon))
   assert(icon.length && icon.length <= 256 * 1024, 'Icon must be within 256 KB')
   assert(icon.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) || icon.subarray(0,4).equals(Buffer.from([0,0,1,0])), 'Expected PNG or ICO image bytes')
-  const main = await readFile(resolve(dir, 'SKILL.md'), 'utf8')
+  const main = (await readFile(resolve(dir, 'SKILL.md'), 'utf8')).replace(/\r\n/g, '\n')
   const front = main.match(/^---\n([\s\S]*?)\n---/)
   assert(front && new RegExp(`^name: ${website.id}$`, 'm').test(front[1]) && /^description: .+$/m.test(front[1]), 'Skill frontmatter must match website id')
   const walk = async current => {
@@ -26,7 +26,8 @@ for (const folder of await readdir(resolve(root, 'skills'), { withFileTypes: tru
         for (const [, target] of text.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
           if (/^https?:\/\//.test(target) || target.startsWith('#')) continue
           const link = resolve(dirname(path), target.split('#')[0])
-          assert(link.startsWith(root + '/') && (await stat(link)).isFile(), `Invalid local link: ${target}`)
+          const withinRoot = relative(root, link)
+          assert(withinRoot && !isAbsolute(withinRoot) && withinRoot !== '..' && !withinRoot.startsWith('..' + sep) && (await stat(link)).isFile(), `Invalid local link: ${target}`)
         }
       }
     }
