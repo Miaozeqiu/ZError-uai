@@ -2,8 +2,8 @@
   "automations": [],
   "apiVersion": 2,
   "bundle": {
-    "code": "var ZErrorSitePackage=(()=>{var k=Object.defineProperty;var C=Object.getOwnPropertyDescriptor;var B=Object.getOwnPropertyNames;var D=Object.prototype.hasOwnProperty;var N=(r,e)=>{for(var t in e)k(r,t,{get:e[t],enumerable:true})};var R=(r,e,t,i)=>{if(e&&typeof e===\"object\"||typeof e===\"function\"){for(let s of B(e))if(!D.call(r,s)&&s!==t)k(r,s,{get:()=>e[s],enumerable:!(i=C(e,s))||i.enumerable})}return r};var V=r=>R(k({},\"__esModule\",{value:true}),r);var te={};N(te,{create:()=>ee});var P=\"https://uai.unipus.cn\";var W=`${P}/portal/sso/login`;var O=/^https:\\/\\/uai\\.unipus\\.cn\\/portal\\/sso\\/login\\/?(?:[?#]|$)/;var w={account:'input#username[type=\"text\"]:not([readonly])',password:'input#password[type=\"password\"]:not([readonly])',remember:'input#remember[type=\"checkbox\"]',agreement:'input#agreement[type=\"checkbox\"]',submit:\"button.usso-login-btn\"};var j='div[class*=\"UserPanel_userPanel__\"] div[class*=\"UserPanel_avatar__\"]';var M='div[class*=\"UserPanel_userPanel__\"] div[class*=\"UserPanel_triggerArea__\"]';var T='[class*=\"UserPanel_userDropdownOverlay__\"] [role=\"menuitem\"][class*=\"UserPanel_logoutItem__\"]';var Z='header[class*=\"u5-navbar_navbar__\"] :is(button, a, [role=\"button\"])';var z='[role=\"dialog\"], [role=\"alertdialog\"]';var G=/^(?:登\\s*[录錄]|log\\s*in|sign\\s*in)$/i;var H=/^(?:退出登[录錄]|log\\s*out|sign\\s*out)$/i;var J=/(?:确定|确认)\\s*(?:要\\s*)?退出登[录錄]|are you sure.{0,50}(?:log|sign)\\s*out/i;var K=\".geetest_panel_show, .geetest_box_show, .usso-captcha-modal, .usso-img-captcha\";var Q='[role=\"alert\"], [class*=\"-message-warning\"], [class*=\"-message-error\"]';var $=/(?:账号|帐号|账户|用户名|密码).{0,20}(?:错误|有误|不正确|不匹配|不一致|不存在)|(?:incorrect|invalid|wrong).{0,30}(?:password|account|username)/i;var v=(r,e)=>r&&e&&r.url===e.url&&r.frameId===e.frameId&&r.loaderId===e.loaderId;var d=(r,e)=>({status:r,message:e,loggedIn:r===\"logged_in\"});function*c(r,e={}){const t=yield{op:r,args:e};if(!t||t.ok===false||t.denied||t.error){const i=new Error(\"U\\u6821\\u56ED\\u8D26\\u53F7\\u64CD\\u4F5C\\u672A\\u5B8C\\u6210\\uFF0C\\u8BF7\\u6838\\u5BF9\\u7F51\\u9875\\u540E\\u7EE7\\u7EED\\u3002\");i.reason=t?.reason||t?.error;throw i}return t}function*X(){const{documents:r=[]}=yield*c(\"document.list\");const e=r[0];if(!e?.url?.startsWith(`${P}/`))return{kind:\"outside\"};if(!O.test(e.url)){const{nodes:o=[]}=yield*c(\"document.query\",{document:e,selector:j,limit:4});return{kind:o.some(u=>u.visible)?\"signed_in\":\"portal\",document:e}}const t=[...Object.values(w),K,Q].join(\", \");const{nodes:i=[]}=yield*c(\"document.query\",{document:e,selector:t,limit:24});const s=i.filter(o=>o.visible);const l=o=>{const u=s.filter(A=>A.selector&&o(A));return u.length===1?u[0]:void 0};const n=o=>l(u=>u.attributes?.id===o);const a=s.some(o=>/\\b(?:geetest_(?:panel|box)_show|usso-captcha-modal|usso-img-captcha)\\b/.test(o.attributes?.class||\"\"));const m=s.filter(o=>o.attributes?.role===\"alert\"||/-message-(?:warning|error)\\b/.test(o.attributes?.class||\"\")).map(o=>o.text||\"\").filter(Boolean);return{kind:a?\"verification\":\"login\",document:e,messages:m,account:n(\"username\"),password:n(\"password\"),remember:n(\"remember\"),agreement:n(\"agreement\"),submit:l(o=>/\\busso-login-btn\\b/.test(o.attributes?.class||\"\"))}}function*f(r=X){try{return yield*r()}catch(e){if(e.reason!==\"document_changed\")throw e;yield*c(\"browser.wait\",{ms:250});return yield*r()}}var y=r=>[r.account,r.password,r.remember,r.agreement,r.submit].every(e=>e&&!e.disabled);var _=()=>d(\"page_changed\",\"\\u767B\\u5F55\\u9875\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u7F51\\u9875\\u540E\\u91CD\\u65B0\\u8C03\\u7528\\u3002\");var U=()=>d(\"logged_in\",\"\\u5DF2\\u5728 U\\u6821\\u56ED AI \\u7248\\u9875\\u9762\\u6838\\u5BF9\\u767B\\u5F55\\u540E\\u7684\\u7528\\u6237\\u5934\\u50CF\\u3002\");var p=()=>d(\"verification_required\",\"\\u8BF7\\u5728\\u7F51\\u9875\\u5B8C\\u6210 U\\u6821\\u56ED\\u8981\\u6C42\\u7684\\u9A8C\\u8BC1\\u7801\\u6216\\u8EAB\\u4EFD\\u6838\\u9A8C\\uFF0C\\u518D\\u8C03\\u7528\\u767B\\u5F55\\u5DE5\\u5177\\u6838\\u5BF9\\u3002\");var E=()=>d(\"terms_required\",\"\\u767B\\u5F55\\u9875\\u7684\\u534F\\u8BAE\\u5C1A\\u672A\\u52FE\\u9009\\uFF0C\\u672C\\u6B21\\u8C03\\u7528\\u5DF2\\u5173\\u95ED\\u81EA\\u52A8\\u52FE\\u9009\\u3002\");function*b(r,e){yield*c(\"document.click\",{document:r,selector:e.selector})}function*F(r){const e=r.accept_terms!==false;let t=yield*f();if(t.kind===\"signed_in\")return U();if(t.kind===\"outside\")return _();if(t.kind===\"portal\")yield*c(\"document.navigate\",{document:t.document,url:W});for(let n=0;n<12&&!y(t)&&t.kind!==\"verification\"&&t.kind!==\"signed_in\";n++){yield*c(\"browser.wait\",{ms:400});t=yield*f();if(t.kind===\"outside\")return _()}if(t.kind===\"signed_in\")return U();if(t.kind===\"verification\")return p();if(!y(t))return d(\"form_unavailable\",\"\\u5F53\\u524D\\u5BC6\\u7801\\u767B\\u5F55\\u8868\\u5355\\u672A\\u5C31\\u7EEA\\u3002\\u8BF7\\u5728\\u7F51\\u9875\\u5207\\u6362\\u5230\\u5BC6\\u7801\\u767B\\u5F55\\uFF0C\\u7136\\u540E\\u91CD\\u8BD5\\u3002\");if(!t.agreement.checked&&!e)return E();const{document:i}=t;const s=yield{op:\"credentials.request\",args:{document:i,replaceRejected:r.replace_credentials===true||t.messages.some(n=>$.test(n))}};if(!s?.ok||!s.credential_id)return d(\"credentials_required\",\"\\u8BF7\\u901A\\u8FC7 ZError \\u7684\\u7F51\\u7AD9\\u767B\\u5F55\\u5B89\\u5168\\u5361\\u586B\\u5199\\u8D26\\u53F7\\u548C\\u5BC6\\u7801\\u3002\");t=yield*f();if(!v(t.document,i)||!y(t))return _();if(t.kind===\"verification\")return p();if(!t.agreement.checked&&!e)return E();for(const n of[\"account\",\"password\"]){yield*c(\"credentials.fill\",{document:i,selector:w[n],credential_id:s.credential_id,field:n})}if(t.remember.checked)yield*b(i,t.remember);if(!t.agreement.checked)yield*b(i,t.agreement);const l=yield*f();if(!v(l.document,i)||!y(l))return _();if(l.kind===\"verification\")return p();if(!l.account.hasValue||!l.password.hasValue||l.remember.checked||!l.agreement.checked){return d(\"form_unavailable\",\"\\u5B89\\u5168\\u586B\\u5199\\u6216\\u767B\\u5F55\\u9009\\u9879\\u5C1A\\u672A\\u751F\\u6548\\uFF0C\\u8BF7\\u5728\\u7F51\\u9875\\u6838\\u5BF9\\u3002\")}yield*b(i,l.submit);for(let n=0;n<18;n++){yield*c(\"browser.wait\",{ms:350});const a=yield*f();if(a.kind===\"signed_in\")return U();if(a.kind===\"outside\")return _();if(a.kind===\"verification\")return p();if(a.messages?.some(m=>$.test(m))){return d(\"credentials_rejected\",\"\\u7F51\\u7AD9\\u62D2\\u7EDD\\u4E86\\u8D26\\u53F7\\u6216\\u5BC6\\u7801\\u3002\\u8BF7\\u4F7F\\u7528 replace_credentials=true \\u91CD\\u65B0\\u6253\\u5F00\\u5B89\\u5168\\u5361\\u3002\")}if(a.messages?.length&&!a.submit?.disabled)return d(\"login_rejected\",\"\\u7F51\\u7AD9\\u663E\\u793A\\u767B\\u5F55\\u63D0\\u793A\\uFF0C\\u8BF7\\u5728\\u7F51\\u9875\\u6838\\u5BF9\\u540E\\u7EE7\\u7EED\\u3002\")}return d(\"pending\",\"\\u5DF2\\u63D0\\u4EA4\\uFF0C\\u6682\\u672A\\u770B\\u5230\\u767B\\u5F55\\u540E\\u7684\\u7528\\u6237\\u5934\\u50CF\\u3002\\u8BF7\\u6838\\u5BF9\\u7F51\\u9875\\u72B6\\u6001\\u3002\")}var g=(r,e)=>({status:r,message:e,loggedOut:r===\"logged_out\"||r===\"already_logged_out\"});var x=()=>g(\"page_changed\",\"\\u5F53\\u524D\\u7F51\\u9875\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u540E\\u518D\\u9000\\u51FA\\u767B\\u5F55\\u3002\");function h(r,e){const t=r.filter(i=>i.visible&&i.selector&&!i.disabled&&e(i));return t.length===1?t[0]:void 0}function*I(){const{documents:r=[]}=yield*c(\"document.list\");const e=r[0];if(!e?.url?.startsWith(`${P}/`))return{};if(O.test(e.url)){const{nodes:n=[]}=yield*c(\"document.query\",{document:e,selector:`${w.account}, ${w.password}`,limit:4});const a=m=>n.some(o=>o.visible&&o.attributes?.id===m);return{document:e,loggedOut:a(\"username\")&&a(\"password\")}}const t=[j,M,T,Z,z].join(\", \");const{nodes:i=[]}=yield*c(\"document.query\",{document:e,selector:t,limit:32});const s=i.some(n=>n.visible&&n.attributes?.class?.includes(\"UserPanel_avatar__\"));const l=i.some(n=>n.visible&&([\"a\",\"button\"].includes(String(n.tag).toLowerCase())||n.attributes?.role===\"button\")&&G.test((n.text||\"\").trim()));return{document:e,loggedOut:!s&&l,hasAvatar:s,menu:h(i,n=>n.attributes?.class?.includes(\"UserPanel_triggerArea__\")),item:h(i,n=>n.attributes?.class?.includes(\"UserPanel_logoutItem__\")&&H.test((n.text||\"\").trim())),dialog:h(i,n=>[\"dialog\",\"alertdialog\"].includes(n.attributes?.role)&&J.test(n.text||\"\"))}}function*L(r){let e=yield*f(I);if(!e.document)return x();if(e.loggedOut)return g(\"already_logged_out\",\"U\\u6821\\u56ED AI \\u7248\\u5F53\\u524D\\u672A\\u767B\\u5F55\\u3002\");if(r.verify_only===true){return e.hasAvatar?g(\"still_logged_in\",\"\\u9875\\u9762\\u4ECD\\u663E\\u793A\\u8D26\\u6237\\u5934\\u50CF\\u3002\"):g(\"pending\",\"\\u6682\\u672A\\u6838\\u5BF9\\u5230\\u767B\\u5F55\\u5165\\u53E3\\u6216\\u8D26\\u6237\\u5934\\u50CF\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u53D6\\u5B98\\u7F51\\u9875\\u9762\\u3002\")}const{document:t}=e;if(e.hasAvatar&&!e.item&&e.menu){yield*b(t,e.menu);for(let s=0;s<10&&!e.item;s++){yield*c(\"browser.wait\",{ms:250});e=yield*f(I);if(e.loggedOut)return g(\"already_logged_out\",\"U\\u6821\\u56ED AI \\u7248\\u5F53\\u524D\\u672A\\u767B\\u5F55\\u3002\");if(!v(e.document,t))return x()}}if(!e.hasAvatar||!e.item)return g(\"menu_unavailable\",\"\\u5F53\\u524D\\u7F51\\u9875\\u672A\\u627E\\u5230\\u53EF\\u7528\\u7684\\u300C\\u9000\\u51FA\\u767B\\u5F55\\u300D\\u83DC\\u5355\\u9879\\u3002\");yield*b(t,e.item);let i=false;for(let s=0;s<18;s++){yield*c(\"browser.wait\",{ms:350});e=yield*f(I);if(!e.document)return x();if(e.loggedOut)return g(\"logged_out\",\"\\u5DF2\\u9000\\u51FA U\\u6821\\u56ED AI \\u7248\\uFF0C\\u5E76\\u6838\\u5BF9\\u4E86\\u9875\\u9762\\u7684\\u767B\\u5F55\\u5165\\u53E3\\u3002\");if(e.dialog&&!i&&v(e.document,t)){const{nodes:l=[]}=yield*c(\"document.query\",{document:t,selector:`${e.dialog.selector} button.ant-btn-primary`,limit:4});const n=h(l,a=>/^(?:确\\s*定|确\\s*认|退出登[录錄]|yes|ok|confirm|log\\s*out|sign\\s*out)$/i.test((a.text||\"\").trim()));if(n){yield*b(t,n);i=true}}}return g(\"pending\",\"\\u5DF2\\u70B9\\u51FB\\u9000\\u51FA\\u767B\\u5F55\\uFF0C\\u6682\\u672A\\u6838\\u5BF9\\u5230\\u672A\\u767B\\u5F55\\u72B6\\u6001\\u3002\\u8BF7\\u67E5\\u770B\\u5F53\\u524D\\u7F51\\u9875\\u3002\")}var Y=r=>/^https:\\/\\/uai\\.unipus\\.cn(?:\\/|$)/.test(String(r||\"\"));var q=r=>String(r||\"\").replace(/\\s+/g,\" \").trim().slice(0,240);function*S(r,e={}){const t=yield{op:r,args:e};if(!t||t.ok===false||t.error||t.denied){throw new Error(\"\\u8BFB\\u53D6 U\\u6821\\u56ED\\u9875\\u9762\\u5931\\u8D25\\uFF0C\\u8BF7\\u6839\\u636E\\u5BBF\\u4E3B\\u56DE\\u6267\\u5904\\u7406\\u540E\\u91CD\\u65B0\\u89C2\\u5BDF\")}return t}function*ee({tool:r,args:e={}}){if(r===\"login\")return yield*F(e);if(r===\"logout\")return yield*L(e);if(r!==\"inspect\")throw new Error(\"\\u672A\\u77E5 U\\u6821\\u56ED\\u5DE5\\u5177\");const t=e.limit??12,i=e.offset??0;if(!Number.isInteger(t)||t<1||t>24||!Number.isInteger(i)||i<0||i>1e4){throw new Error(\"\\u9875\\u9762\\u8BFB\\u53D6\\u8303\\u56F4\\u65E0\\u6548\")}const s=yield*S(\"document.list\");const l=(s.documents||[]).filter(a=>Y(a.url)).slice(0,4);if(!l.length)throw new Error(\"\\u5F53\\u524D\\u6CA1\\u6709 U\\u6821\\u56ED AI \\u7248\\u6388\\u6743\\u9875\\u9762\\uFF0C\\u8BF7\\u5148\\u6253\\u5F00\\u5B98\\u7F51\");const n=[];for(const a of l){const m=yield*S(\"document.query\",{document:a,selector:'title,h1,h2,h3,a[href],[role=\"tab\"],button',limit:t,offset:i});const o=(m.nodes||[]).slice(0,t).filter(u=>(u.visible||u.tag===\"title\")&&q(u.text)).map(u=>({tag:q(u.tag),text:q(u.text),selector:String(u.selector||\"\").slice(0,1024)}));n.push({url:a.url,items:o,total:m.total,truncated:Boolean(m.truncated)})}return{status:\"observed\",message:\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u9875\\u9762\\uFF1B\\u8BF7\\u7ED3\\u5408\\u7528\\u6237\\u76EE\\u6807\\u548C\\u771F\\u5B9E\\u63A7\\u4EF6\\u7EE7\\u7EED\\u64CD\\u4F5C\\u3002\",pages:n}}return V(te);})();\n",
-    "sha256": "e5b4959718de56493f72b5636d86dc182c0ce3858000fa894e1287cbf411406e"
+    "code": "var ZErrorSitePackage=(()=>{var F=Object.defineProperty;var oe=Object.getOwnPropertyDescriptor;var le=Object.getOwnPropertyNames;var ce=Object.prototype.hasOwnProperty;var ae=(n,e)=>{for(var t in e)F(n,t,{get:e[t],enumerable:true})};var ue=(n,e,t,s)=>{if(e&&typeof e===\"object\"||typeof e===\"function\"){for(let i of le(e))if(!ce.call(n,i)&&i!==t)F(n,i,{get:()=>e[i],enumerable:!(s=oe(e,i))||s.enumerable})}return n};var de=n=>ue(F({},\"__esModule\",{value:true}),n);var Ce={};ae(Ce,{create:()=>Pe});var T=\"https://uai.unipus.cn\";var me=`${T}/portal/sso/login`;var J=/^https:\\/\\/uai\\.unipus\\.cn\\/portal\\/sso\\/login\\/?(?:[?#]|$)/;var E={account:'input#username[type=\"text\"]:not([readonly])',password:'input#password[type=\"password\"]:not([readonly])',remember:'input#remember[type=\"checkbox\"]',agreement:'input#agreement[type=\"checkbox\"]',submit:\"button.usso-login-btn\"};var Z='div[class*=\"UserPanel_userPanel__\"] div[class*=\"UserPanel_avatar__\"]';var ge='div[class*=\"UserPanel_userPanel__\"] div[class*=\"UserPanel_triggerArea__\"]';var fe='[class*=\"UserPanel_userDropdownOverlay__\"] [role=\"menuitem\"][class*=\"UserPanel_logoutItem__\"]';var be='header[class*=\"u5-navbar_navbar__\"] :is(button, a, [role=\"button\"])';var pe='[role=\"dialog\"], [role=\"alertdialog\"]';var _e=/^(?:登\\s*[录錄]|log\\s*in|sign\\s*in)$/i;var he=/^(?:退出登[录錄]|log\\s*out|sign\\s*out)$/i;var ye=/(?:确定|确认)\\s*(?:要\\s*)?退出登[录錄]|are you sure.{0,50}(?:log|sign)\\s*out/i;var ve=\".geetest_panel_show, .geetest_box_show, .usso-captcha-modal, .usso-img-captcha\";var we='[role=\"alert\"], [class*=\"-message-warning\"], [class*=\"-message-error\"]';var z=/(?:账号|帐号|账户|用户名|密码).{0,20}(?:错误|有误|不正确|不匹配|不一致|不存在)|(?:incorrect|invalid|wrong).{0,30}(?:password|account|username)/i;var L=(n,e)=>n&&e&&n.url===e.url&&n.frameId===e.frameId&&n.loaderId===e.loaderId;var _=(n,e)=>({status:n,message:e,loggedIn:n===\"logged_in\"});function*m(n,e={}){const t=yield{op:n,args:e};if(!t||t.ok===false||t.denied||t.error){const s=new Error(\"U\\u6821\\u56ED\\u8D26\\u53F7\\u64CD\\u4F5C\\u672A\\u5B8C\\u6210\\uFF0C\\u8BF7\\u6838\\u5BF9\\u7F51\\u9875\\u540E\\u7EE7\\u7EED\\u3002\");s.reason=t?.reason||t?.error;throw s}return t}function*ke(){const{documents:n=[]}=yield*m(\"document.list\");const e=n[0];if(!e?.url?.startsWith(`${T}/`))return{kind:\"outside\"};if(!J.test(e.url)){const{nodes:c=[]}=yield*m(\"document.query\",{document:e,selector:Z,limit:4});return{kind:c.some(a=>a.visible)?\"signed_in\":\"portal\",document:e}}const t=[...Object.values(E),ve,we].join(\", \");const{nodes:s=[]}=yield*m(\"document.query\",{document:e,selector:t,limit:24});const i=s.filter(c=>c.visible);const o=c=>{const a=i.filter(b=>b.selector&&c(b));return a.length===1?a[0]:void 0};const r=c=>o(a=>a.attributes?.id===c);const l=i.some(c=>/\\b(?:geetest_(?:panel|box)_show|usso-captcha-modal|usso-img-captcha)\\b/.test(c.attributes?.class||\"\"));const u=i.filter(c=>c.attributes?.role===\"alert\"||/-message-(?:warning|error)\\b/.test(c.attributes?.class||\"\")).map(c=>c.text||\"\").filter(Boolean);return{kind:l?\"verification\":\"login\",document:e,messages:u,account:r(\"username\"),password:r(\"password\"),remember:r(\"remember\"),agreement:r(\"agreement\"),submit:o(c=>/\\busso-login-btn\\b/.test(c.attributes?.class||\"\"))}}function*w(n=ke){try{return yield*n()}catch(e){if(e.reason!==\"document_changed\")throw e;yield*m(\"browser.wait\",{ms:250});return yield*n()}}var P=n=>[n.account,n.password,n.remember,n.agreement,n.submit].every(e=>e&&!e.disabled);var U=()=>_(\"page_changed\",\"\\u767B\\u5F55\\u9875\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u7F51\\u9875\\u540E\\u91CD\\u65B0\\u8C03\\u7528\\u3002\");var N=()=>_(\"logged_in\",\"\\u5DF2\\u5728 U\\u6821\\u56ED AI \\u7248\\u9875\\u9762\\u6838\\u5BF9\\u767B\\u5F55\\u540E\\u7684\\u7528\\u6237\\u5934\\u50CF\\u3002\");var C=()=>_(\"verification_required\",\"\\u8BF7\\u5728\\u7F51\\u9875\\u5B8C\\u6210 U\\u6821\\u56ED\\u8981\\u6C42\\u7684\\u9A8C\\u8BC1\\u7801\\u6216\\u8EAB\\u4EFD\\u6838\\u9A8C\\uFF0C\\u518D\\u8C03\\u7528\\u767B\\u5F55\\u5DE5\\u5177\\u6838\\u5BF9\\u3002\");var H=()=>_(\"terms_required\",\"\\u767B\\u5F55\\u9875\\u7684\\u534F\\u8BAE\\u5C1A\\u672A\\u52FE\\u9009\\uFF0C\\u672C\\u6B21\\u8C03\\u7528\\u5DF2\\u5173\\u95ED\\u81EA\\u52A8\\u52FE\\u9009\\u3002\");function*I(n,e){yield*m(\"document.click\",{document:n,selector:e.selector})}function*G(n){const e=n.accept_terms!==false;let t=yield*w();if(t.kind===\"signed_in\")return N();if(t.kind===\"outside\")return U();if(t.kind===\"portal\")yield*m(\"document.navigate\",{document:t.document,url:me});for(let r=0;r<12&&!P(t)&&t.kind!==\"verification\"&&t.kind!==\"signed_in\";r++){yield*m(\"browser.wait\",{ms:400});t=yield*w();if(t.kind===\"outside\")return U()}if(t.kind===\"signed_in\")return N();if(t.kind===\"verification\")return C();if(!P(t))return _(\"form_unavailable\",\"\\u5F53\\u524D\\u5BC6\\u7801\\u767B\\u5F55\\u8868\\u5355\\u672A\\u5C31\\u7EEA\\u3002\\u8BF7\\u5728\\u7F51\\u9875\\u5207\\u6362\\u5230\\u5BC6\\u7801\\u767B\\u5F55\\uFF0C\\u7136\\u540E\\u91CD\\u8BD5\\u3002\");if(!t.agreement.checked&&!e)return H();const{document:s}=t;const i=yield{op:\"credentials.request\",args:{document:s,replaceRejected:n.replace_credentials===true||t.messages.some(r=>z.test(r))}};if(!i?.ok||!i.credential_id)return _(\"credentials_required\",\"\\u8BF7\\u901A\\u8FC7 ZError \\u7684\\u7F51\\u7AD9\\u767B\\u5F55\\u5B89\\u5168\\u5361\\u586B\\u5199\\u8D26\\u53F7\\u548C\\u5BC6\\u7801\\u3002\");t=yield*w();if(!L(t.document,s)||!P(t))return U();if(t.kind===\"verification\")return C();if(!t.agreement.checked&&!e)return H();for(const r of[\"account\",\"password\"]){yield*m(\"credentials.fill\",{document:s,selector:E[r],credential_id:i.credential_id,field:r})}if(t.remember.checked)yield*I(s,t.remember);if(!t.agreement.checked)yield*I(s,t.agreement);const o=yield*w();if(!L(o.document,s)||!P(o))return U();if(o.kind===\"verification\")return C();if(!o.account.hasValue||!o.password.hasValue||o.remember.checked||!o.agreement.checked){return _(\"form_unavailable\",\"\\u5B89\\u5168\\u586B\\u5199\\u6216\\u767B\\u5F55\\u9009\\u9879\\u5C1A\\u672A\\u751F\\u6548\\uFF0C\\u8BF7\\u5728\\u7F51\\u9875\\u6838\\u5BF9\\u3002\")}yield*I(s,o.submit);for(let r=0;r<18;r++){yield*m(\"browser.wait\",{ms:350});const l=yield*w();if(l.kind===\"signed_in\")return N();if(l.kind===\"outside\")return U();if(l.kind===\"verification\")return C();if(l.messages?.some(u=>z.test(u))){return _(\"credentials_rejected\",\"\\u7F51\\u7AD9\\u62D2\\u7EDD\\u4E86\\u8D26\\u53F7\\u6216\\u5BC6\\u7801\\u3002\\u8BF7\\u4F7F\\u7528 replace_credentials=true \\u91CD\\u65B0\\u6253\\u5F00\\u5B89\\u5168\\u5361\\u3002\")}if(l.messages?.length&&!l.submit?.disabled)return _(\"login_rejected\",\"\\u7F51\\u7AD9\\u663E\\u793A\\u767B\\u5F55\\u63D0\\u793A\\uFF0C\\u8BF7\\u5728\\u7F51\\u9875\\u6838\\u5BF9\\u540E\\u7EE7\\u7EED\\u3002\")}return _(\"pending\",\"\\u5DF2\\u63D0\\u4EA4\\uFF0C\\u6682\\u672A\\u770B\\u5230\\u767B\\u5F55\\u540E\\u7684\\u7528\\u6237\\u5934\\u50CF\\u3002\\u8BF7\\u6838\\u5BF9\\u7F51\\u9875\\u72B6\\u6001\\u3002\")}var v=(n,e)=>({status:n,message:e,loggedOut:n===\"logged_out\"||n===\"already_logged_out\"});var j=()=>v(\"page_changed\",\"\\u5F53\\u524D\\u7F51\\u9875\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u540E\\u518D\\u9000\\u51FA\\u767B\\u5F55\\u3002\");function A(n,e){const t=n.filter(s=>s.visible&&s.selector&&!s.disabled&&e(s));return t.length===1?t[0]:void 0}function*B(){const{documents:n=[]}=yield*m(\"document.list\");const e=n[0];if(!e?.url?.startsWith(`${T}/`))return{};if(J.test(e.url)){const{nodes:r=[]}=yield*m(\"document.query\",{document:e,selector:`${E.account}, ${E.password}`,limit:4});const l=u=>r.some(c=>c.visible&&c.attributes?.id===u);return{document:e,loggedOut:l(\"username\")&&l(\"password\")}}const t=[Z,ge,fe,be,pe].join(\", \");const{nodes:s=[]}=yield*m(\"document.query\",{document:e,selector:t,limit:32});const i=s.some(r=>r.visible&&r.attributes?.class?.includes(\"UserPanel_avatar__\"));const o=s.some(r=>r.visible&&([\"a\",\"button\"].includes(String(r.tag).toLowerCase())||r.attributes?.role===\"button\")&&_e.test((r.text||\"\").trim()));return{document:e,loggedOut:!i&&o,hasAvatar:i,menu:A(s,r=>r.attributes?.class?.includes(\"UserPanel_triggerArea__\")),item:A(s,r=>r.attributes?.class?.includes(\"UserPanel_logoutItem__\")&&he.test((r.text||\"\").trim())),dialog:A(s,r=>[\"dialog\",\"alertdialog\"].includes(r.attributes?.role)&&ye.test(r.text||\"\"))}}function*K(n){let e=yield*w(B);if(!e.document)return j();if(e.loggedOut)return v(\"already_logged_out\",\"U\\u6821\\u56ED AI \\u7248\\u5F53\\u524D\\u672A\\u767B\\u5F55\\u3002\");if(n.verify_only===true){return e.hasAvatar?v(\"still_logged_in\",\"\\u9875\\u9762\\u4ECD\\u663E\\u793A\\u8D26\\u6237\\u5934\\u50CF\\u3002\"):v(\"pending\",\"\\u6682\\u672A\\u6838\\u5BF9\\u5230\\u767B\\u5F55\\u5165\\u53E3\\u6216\\u8D26\\u6237\\u5934\\u50CF\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u53D6\\u5B98\\u7F51\\u9875\\u9762\\u3002\")}const{document:t}=e;if(e.hasAvatar&&!e.item&&e.menu){yield*I(t,e.menu);for(let i=0;i<10&&!e.item;i++){yield*m(\"browser.wait\",{ms:250});e=yield*w(B);if(e.loggedOut)return v(\"already_logged_out\",\"U\\u6821\\u56ED AI \\u7248\\u5F53\\u524D\\u672A\\u767B\\u5F55\\u3002\");if(!L(e.document,t))return j()}}if(!e.hasAvatar||!e.item)return v(\"menu_unavailable\",\"\\u5F53\\u524D\\u7F51\\u9875\\u672A\\u627E\\u5230\\u53EF\\u7528\\u7684\\u300C\\u9000\\u51FA\\u767B\\u5F55\\u300D\\u83DC\\u5355\\u9879\\u3002\");yield*I(t,e.item);let s=false;for(let i=0;i<18;i++){yield*m(\"browser.wait\",{ms:350});e=yield*w(B);if(!e.document)return j();if(e.loggedOut)return v(\"logged_out\",\"\\u5DF2\\u9000\\u51FA U\\u6821\\u56ED AI \\u7248\\uFF0C\\u5E76\\u6838\\u5BF9\\u4E86\\u9875\\u9762\\u7684\\u767B\\u5F55\\u5165\\u53E3\\u3002\");if(e.dialog&&!s&&L(e.document,t)){const{nodes:o=[]}=yield*m(\"document.query\",{document:t,selector:`${e.dialog.selector} button.ant-btn-primary`,limit:4});const r=A(o,l=>/^(?:确\\s*定|确\\s*认|退出登[录錄]|yes|ok|confirm|log\\s*out|sign\\s*out)$/i.test((l.text||\"\").trim()));if(r){yield*I(t,r);s=true}}}return v(\"pending\",\"\\u5DF2\\u70B9\\u51FB\\u9000\\u51FA\\u767B\\u5F55\\uFF0C\\u6682\\u672A\\u6838\\u5BF9\\u5230\\u672A\\u767B\\u5F55\\u72B6\\u6001\\u3002\\u8BF7\\u67E5\\u770B\\u5F53\\u524D\\u7F51\\u9875\\u3002\")}var O=\"https://uai.unipus.cn\";var D=\"/app/cmgt/course-management\";var X=/^\\/app\\/cmgt\\/resource-detail\\/\\d+\\/?$/;var M=\".ant-tabs-tabpane-active .course-card-stu\";var Y='[class*=\"courses-info_nameLabel__\"]';var xe='[class*=\"courses-unit_unitName__\"]';var ee='[class*=\"unipus-tabs_tabItemContainer__\"]';var $e='.ant-collapse-header:has([class*=\"courses-unit_nodeHeader__\"])';var te='[class*=\"courses-unit_taskItemContainer__\"]';var Ie=`${te} [class*=\"courses-unit_nodeCompleteState__\"]`;var h=n=>String(n||\"\").replace(/\\s+/g,\" \").trim();var x=n=>String(n||\"\").startsWith(O+\"/\")?String(n).slice(O.length).split(/[?#]/,1)[0]:\"\";function*y(n,e={}){const t=yield{op:n,args:e};if(!t?.ok||t.error||t.denied)throw new Error(t?.reason===\"document_changed\"?\"\\u9875\\u9762\\u6B63\\u5728\\u5207\\u6362\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u53D6\\u6559\\u7A0B\\u3002\":\"U\\u6821\\u56ED\\u672A\\u80FD\\u6838\\u5BF9\\u5F53\\u524D\\u6559\\u7A0B\\u9875\\u9762\\u3002\");return t}function*R(){const{documents:n=[]}=yield*y(\"document.list\");return x(n[0]?.url)?n[0]:void 0}function*W(n,e,t=6){for(let s=0;s<t;s++){const i=yield*R();if(i&&n(x(i.url))){const o=yield*e(i);if(o)return{document:i,observed:o}}if(s+1<t)yield*y(\"browser.wait\",{ms:280})}}var $=n=>n.visible&&!n.disabled;var f=(n,e,t={})=>({status:n,message:e,...t});function*Se(n){const{nodes:e=[],truncated:t}=yield*y(\"document.query\",{document:n,selector:`${M}, ${M} .course-name p[title], .ant-tabs-tabpane-active .ant-empty`,limit:40});const s=e.filter(r=>$(r)&&/(?:^|\\s)course-card-stu(?:\\s|$)/.test(r.attributes?.class||\"\"));const i=e.filter(r=>$(r)&&r.tag===\"p\"&&r.attributes?.title);const o=s.flatMap((r,l)=>{const u=i.find(b=>b.index>r.index&&b.index<(s[l+1]?.index??Infinity))?.attributes?.title;const c=h(u);if(!c||c.length>200)return[];const a=h(r.text).match(/已学任务\\s*[:：]?\\s*(\\d+)\\s*\\/\\s*(\\d+)/);return[{title:c,rawTitle:u,...a?{completed:Number(a[1]),total:Number(a[2])}:{}}]});if(o.length||e.some(r=>$(r)&&/(?:^|\\s)ant-empty(?:\\s|$)/.test(r.attributes?.class||\"\"))){return{courses:o,truncated:Boolean(t)}}}function*Ue(n){const{nodes:e=[]}=yield*y(\"document.query\",{document:n,selector:Y,limit:4});const t=h(e.find($)?.text);return t||void 0}function*ne(n){let e=yield*R();if(!e||/\\/sso\\/login/i.test(x(e.url)))return f(\"login_required\",\"\\u8BF7\\u5148\\u5728 U \\u6821\\u56ED AI \\u7248\\u767B\\u5F55\\u3002\");if(x(e.url)!==D)yield*y(\"document.navigate\",{document:e,url:O+D});const t=yield*W(g=>g===D,Se);if(!t)return f(\"unavailable\",\"\\u5C1A\\u672A\\u770B\\u5230\\u6821\\u5185\\u8BFE\\u7A0B\\u7684\\u5728\\u5B66\\u6559\\u7A0B\\u5217\\u8868\\u3002\");e=t.document;const{courses:s,truncated:i}=t.observed;const o=s.slice(0,12).map(({rawTitle:g,...k})=>k);const r={courses:o,truncated:i||s.length>o.length};const l=h(n.tutorial).toLowerCase();if(!l)return f(\"listed\",\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u5728\\u5B66\\u6559\\u7A0B\\u53CA\\u9875\\u9762\\u663E\\u793A\\u7684\\u4EFB\\u52A1\\u8FDB\\u5EA6\\u3002\",r);const u=s.filter(g=>g.title.toLowerCase()===l);const c=u.length?u:l.length>=2?s.filter(g=>g.title.toLowerCase().includes(l)):[];if(c.length!==1||!u.length&&i)return f(c.length?\"ambiguous\":\"not_found\",c.length?\"\\u8BF7\\u6309\\u5B8C\\u6574\\u6559\\u7A0B\\u540D\\u9009\\u62E9\\u3002\":\"\\u5F53\\u524D\\u5217\\u8868\\u672A\\u627E\\u5230\\u8BE5\\u6559\\u7A0B\\u3002\",r);const a=c[0];const b=`${M}:has(.course-name p[title=${JSON.stringify(a.rawTitle)}]) .link-to-course`;const{nodes:d=[]}=yield*y(\"document.query\",{document:e,selector:b,limit:2});if(d.length!==1||!$(d[0]))return f(\"unavailable\",\"\\u6240\\u9009\\u6559\\u7A0B\\u7684\\u5165\\u53E3\\u5F53\\u524D\\u4E0D\\u53EF\\u7528\\u3002\",r);yield*y(\"document.click\",{document:e,selector:d[0].selector||b});const p=yield*W(g=>X.test(g),Ue);if(!p||p.observed!==a.title)return f(\"opening\",\"\\u5DF2\\u64CD\\u4F5C\\u6240\\u9009\\u6559\\u7A0B\\u5165\\u53E3\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u9875\\u9762\\u3002\",{title:a.title});return f(\"opened\",\"\\u5DF2\\u6253\\u5F00\\u5E76\\u6838\\u5BF9\\u6559\\u7A0B\\u540D\\u79F0\\u3002\",{title:a.title,url:O+x(p.document.url)})}function*Q(n){const{nodes:e=[],truncated:t}=yield*y(\"document.query\",{document:n,selector:[Y,ee,xe,$e,te,Ie].join(\", \"),limit:40});const s=e.filter($);const i=d=>s.filter(p=>String(p.attributes?.class||\"\").includes(d));const o=h(i(\"courses-info_nameLabel__\")[0]?.text).slice(0,140);const r=h(i(\"courses-unit_unitName__\")[0]?.text).slice(0,140);const l=e.filter(d=>String(d.attributes?.class||\"\").includes(\"unipus-tabs_tabItemContainer__\")).flatMap((d,p)=>{const g=h(d.text).slice(0,140);if(!g||!$(d))return[];const k=Number(g.match(/^第\\s*(\\d+)\\s*章(?:\\s|$)/)?.[1])||p+1;const S=d.attributes.class.includes(\"unipus-tabs_tabActive__\");return[{number:k,name:S&&r?r:g,nth:p+1,active:S}]});if(!o||!l.length&&!r)return void 0;if(!l.length)l.push({number:1,name:r,active:true});const u=s.filter(d=>/(?:^|\\s)ant-collapse-header(?:\\s|$)/.test(d.attributes?.class||\"\")).reverse();const c=i(\"courses-unit_nodeCompleteState__\");const a=i(\"courses-unit_taskItemContainer__\");const b=a.slice(0,24).map((d,p)=>{const g=u.find(q=>q.index<d.index);const k=h(d.text);const S=h(c.find(q=>q.index>d.index&&q.index<(a[p+1]?.index??Infinity))?.text);const ie=/^(已完成|未开始|学习中|进行中|未完成)$/.test(S)?S:k.match(/(?:必修|选修)\\s*(已完成|未开始|学习中|进行中|未完成)$/)?.[1]||\"\\u672A\\u77E5\";return{title:h(g?.text||k.replace(/(?:必修|选修).*$/,\"\")).slice(0,140),status:ie,required:/必修\\s*(?:已完成|未开始|学习中|进行中|未完成)?$/.test(k)}}).filter(d=>d.title);return{title:o,chapters:l,tasks:b,truncated:Boolean(t)}}function*re(n){const e=yield*R();if(!e||!X.test(x(e.url)))return f(\"wrong_page\",\"\\u8BF7\\u5148\\u6253\\u5F00\\u9700\\u8981\\u67E5\\u770B\\u7684\\u6559\\u7A0B\\u3002\");let t=yield*Q(e);if(!t)return f(\"unavailable\",\"\\u5F53\\u524D\\u6559\\u7A0B\\u76EE\\u5F55\\u672A\\u52A0\\u8F7D\\u3002\");const s=()=>t.chapters.map(({nth:i,...o})=>o);if(n.chapter!==void 0){const i=t.chapters.find(o=>o.number===n.chapter);if(!i)return f(\"not_found\",\"\\u5F53\\u524D\\u6559\\u7A0B\\u76EE\\u5F55\\u672A\\u627E\\u5230\\u6307\\u5B9A\\u7AE0\\u8282\\u3002\",{chapters:s()});if(!i.active){yield*y(\"document.click\",{document:e,selector:ee,nth:i.nth});const o=yield*W(r=>r===x(e.url),function*(r){const l=yield*Q(r);if(l?.chapters.some(u=>u.number===i.number&&u.active))return l},5);if(!o)return f(\"unavailable\",\"\\u5C1A\\u672A\\u6838\\u5BF9\\u5230\\u6307\\u5B9A\\u7AE0\\u8282\\u5DF2\\u9009\\u4E2D\\u3002\",{chapters:s()});t=o.observed}}return f(\"observed\",\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u53EF\\u89C1\\u4EFB\\u52A1\\u53CA\\u9875\\u9762\\u6807\\u8BB0\\u3002\",{title:t.title,chapters:s(),tasks:t.tasks,truncated:t.truncated})}var qe=n=>/^https:\\/\\/uai\\.unipus\\.cn(?:\\/|$)/.test(String(n||\"\"));var V=n=>String(n||\"\").replace(/\\s+/g,\" \").trim().slice(0,240);function*se(n,e={}){const t=yield{op:n,args:e};if(!t||t.ok===false||t.error||t.denied){throw new Error(\"\\u8BFB\\u53D6 U\\u6821\\u56ED\\u9875\\u9762\\u5931\\u8D25\\uFF0C\\u8BF7\\u6839\\u636E\\u5BBF\\u4E3B\\u56DE\\u6267\\u5904\\u7406\\u540E\\u91CD\\u65B0\\u89C2\\u5BDF\")}return t}function*Pe({tool:n,args:e={}}){if(n===\"login\")return yield*G(e);if(n===\"logout\")return yield*K(e);if(n===\"courses\")return yield*ne(e);if(n===\"course_outline\")return yield*re(e);if(n!==\"inspect\")throw new Error(\"\\u672A\\u77E5 U\\u6821\\u56ED\\u5DE5\\u5177\");const t=e.limit??12,s=e.offset??0;if(!Number.isInteger(t)||t<1||t>24||!Number.isInteger(s)||s<0||s>1e4){throw new Error(\"\\u9875\\u9762\\u8BFB\\u53D6\\u8303\\u56F4\\u65E0\\u6548\")}const i=yield*se(\"document.list\");const o=(i.documents||[]).filter(l=>qe(l.url)).slice(0,4);if(!o.length)throw new Error(\"\\u5F53\\u524D\\u6CA1\\u6709 U\\u6821\\u56ED AI \\u7248\\u6388\\u6743\\u9875\\u9762\\uFF0C\\u8BF7\\u5148\\u6253\\u5F00\\u5B98\\u7F51\");const r=[];for(const l of o){const u=yield*se(\"document.query\",{document:l,selector:'title,h1,h2,h3,a[href],[role=\"tab\"],button',limit:t,offset:s});const c=(u.nodes||[]).slice(0,t).filter(a=>(a.visible||a.tag===\"title\")&&V(a.text)).map(a=>({tag:V(a.tag),text:V(a.text),selector:String(a.selector||\"\").slice(0,1024)}));r.push({url:l.url,items:c,total:u.total,truncated:Boolean(u.truncated)})}return{status:\"observed\",message:\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u9875\\u9762\\uFF1B\\u8BF7\\u7ED3\\u5408\\u7528\\u6237\\u76EE\\u6807\\u548C\\u771F\\u5B9E\\u63A7\\u4EF6\\u7EE7\\u7EED\\u64CD\\u4F5C\\u3002\",pages:r}}return de(Ce);})();\n",
+    "sha256": "6458332b25464f7e9e676e555883832190f80d89cd7bcd9fde95dbb08416f094"
   },
   "tools": [
     {
@@ -201,6 +201,194 @@
           "status",
           "message",
           "loggedOut"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "courses",
+      "description": "打开校内课程中心并返回在学教程名称、已学任务数和总数。传入 tutorial 时，按唯一匹配的教程打开并核对名称。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutorial": {
+            "type": "string",
+            "description": "要打开的教程名称。留空只列出课程及学习进度。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "listed",
+              "opened",
+              "opening",
+              "login_required",
+              "unavailable",
+              "ambiguous",
+              "not_found"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "completed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.navigate",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "course_outline",
+      "description": "读取当前教程可见章节和任务状态。传入 chapter 时切换到指定章节并重新读取；未知状态按未知返回。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999,
+            "description": "先读取目录，使用回执中的章节编号。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "wrong_page",
+              "unavailable",
+              "not_found"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "number",
+                "name",
+                "active"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 40
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "已完成",
+                    "未开始",
+                    "学习中",
+                    "进行中",
+                    "未完成",
+                    "未知"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title",
+                "status",
+                "required"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message"
         ],
         "additionalProperties": false
       },

@@ -1,0 +1,13 @@
+{
+  "id": "uai-learning",
+  "name": "U校园 AI 版学习器",
+  "host": "ucontent.unipus.cn",
+  "hostPattern": "^https://ucontent\\.unipus\\.cn(?:/|$)",
+  "notes": ["由 U校园教程的继续学习入口打开。学习器带有本次任务参数，不把完整网址作为长期入口保存。"],
+  "nodes": [{
+    "id": "learner", "title": "教程学习器", "path": "/_explorationpc_default/pc.html",
+    "summary": "核对课时标题和媒体状态，使用学习器工具播放并等待结束。",
+    "row": 0, "col": 0, "patterns": ["^https://ucontent\\.unipus\\.cn/_explorationpc_default/pc\\.html(?:[?#]|$)"]
+  }],
+  "edges": []
+}

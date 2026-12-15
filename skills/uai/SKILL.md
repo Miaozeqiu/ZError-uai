@@ -7,11 +7,12 @@ description: U校园 AI 版的网页识别、导航与操作经验；使用 ZErr
 
 入口为 https://uai.unipus.cn/ ，当前官网标题为“U校园AI版5.0”。本包对应 AI 版，旧版 U校园使用其他入口，不能混用页面规则。
 
-## 开始操作
+## 课程
 
-1. 打开已保存并核实的站内入口，或打开官网。
-2. 调用 `browser_site_uai__inspect` 读取当前授权文档中的标题、导航和按钮。工具只读，不会登录、提交作业或宣称任务完成。
-3. 根据当前真实页面及用户目标继续使用通用浏览器工具。尚未验证的页面结构不得假定已有专用工具支持。
+- `browser_site_uai__courses` 返回在学教程和进度。传 `tutorial` 按唯一匹配打开详情。`opening` 时先核对目标教程。
+- `browser_site_uai__course_outline` 读取目录与任务标记。切章使用回执的 `number` 作为 `chapter`。
+- 教程详情点「继续学习」进入 `ucontent.unipus.cn`。用户要求完成整本教程时用 `browser_site_uai_learning__lesson_study` 连续学习；只播放当前课时时用 `browser_site_uai_learning__lesson_play`。
+- 优先打开已核实的站内入口。专用工具无法识别页面时再使用 `browser_site_uai__inspect`。
 
 ## 登录
 
@@ -24,10 +25,6 @@ description: U校园 AI 版的网页识别、导航与操作经验；使用 ZErr
 用户要求退出 U校园 AI 版时，在当前网站标签页调用 `browser_site_uai__logout`，参数为 `{}`。工具通过头像菜单退出，看到登录入口才返回 `logged_out`。返回 `already_logged_out` 表示页面原本就处于未登录状态。收到 `pending` 时，先核对网页状态。
 
 退出操作可能跳转到外研在线统一认证站点。收到 `site_redirect` 或网站授权范围提示时，用 `browser_navigate` 回到 https://uai.unipus.cn/，再调用 `browser_site_uai__logout`，参数为 `{"verify_only":true}`。核验到 `loggedOut: true` 即可结束任务。
-
-## 学习页面
-
-课程、章节、题目、媒体及完成标记的专用流程尚待验证。
 
 ## 本地经验
 

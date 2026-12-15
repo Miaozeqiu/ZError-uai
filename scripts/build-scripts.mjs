@@ -6,8 +6,11 @@ import { runInNewContext } from 'node:vm'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'node:http'
 
-const root = fileURLToPath(new URL('../', import.meta.url)), out = resolve(root, 'dist')
-const site = 'uai', skill = resolve(root, 'skills', site)
+const root = fileURLToPath(new URL('../', import.meta.url))
+const site = process.argv.includes('--learning') ? 'uai-learning' : 'uai'
+const skill = resolve(root, 'skills', site), learning = site === 'uai-learning'
+const source = learning ? 'src/learning' : 'src/runtime'
+const out = resolve(root, 'dist', learning ? 'learning' : '')
 const publish = process.argv.includes('--publish'), serve = process.argv.includes('--serve')
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 let current
@@ -17,7 +20,11 @@ async function atomic(path, bytes) {
 }
 async function experience(runtime) {
   const website = JSON.parse(await readFile(resolve(skill, 'website.json'), 'utf8'))
-  const refs = (await readdir(resolve(skill, 'references'))).filter(name => /^[\w-]+\.md$/.test(name)).sort().map(name => 'references/' + name)
+  const entries = await readdir(resolve(skill, 'references')).catch(error => {
+    if (error.code === 'ENOENT') return []
+    throw error
+  })
+  const refs = entries.filter(name => /^[\w-]+\.md$/.test(name)).sort().map(name => 'references/' + name)
   const paths = ['SKILL.md', 'site-graph.json', ...refs]
   const files = Object.fromEntries(await Promise.all(paths.map(async path => [path, await readFile(resolve(skill, path), 'utf8')])))
   const icon = { path: website.icon, dataUrl: 'data:image/png;base64,' + (await readFile(resolve(skill, website.icon))).toString('base64') }
@@ -25,14 +32,14 @@ async function experience(runtime) {
   return { ...data, revision: digest(JSON.stringify(data)) }
 }
 const options = {
-  absWorkingDir: root, entryPoints: { runtime: 'src/runtime/index.js', metadata: 'zerror-runtime-metadata' }, outdir: out, bundle: true, format: 'iife', globalName: 'ZErrorSitePackage',
+  absWorkingDir: root, entryPoints: { runtime: `${source}/index.js`, metadata: 'zerror-runtime-metadata' }, outdir: out, bundle: true, format: 'iife', globalName: 'ZErrorSitePackage',
   // QuickJS 0.32 对 for-of 表达式中的 yield* 有限制，保留经过验证的语句布局。
   target: 'es2020', write: false, minifyWhitespace: true, minifyIdentifiers: true, minifySyntax: false, legalComments: 'none',
   plugins: [{ name: 'runtime-artifact', setup(builder) {
     // 同一次构建固定工具元数据与可执行产物，避免热更新时出现版本错配。
     builder.onResolve({ filter: /^zerror-runtime-metadata$/ }, () => ({ path: 'metadata', namespace: 'runtime-metadata' }))
     builder.onLoad({ filter: /.*/, namespace: 'runtime-metadata' }, () => ({
-      contents: "export {tools} from './src/runtime/tools.js'; export {automations} from './src/runtime/rules.js';",
+      contents: `export {tools} from './${source}/tools.js'; export {automations} from './${source}/rules.js';`,
       resolveDir: root, loader: 'js',
     }))
     builder.onEnd(async result => {
@@ -74,7 +81,7 @@ else {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }).end(bytes)
     } catch { res.writeHead(500).end(JSON.stringify({ error: 'Unable to read website runtime' })) }
   })
-  server.listen(Number(process.env.ZERROR_SCRIPT_PORT || 8819), '127.0.0.1', () => console.log(`http://127.0.0.1:${server.address().port}/experience.json`))
+  server.listen(Number(process.env.ZERROR_SCRIPT_PORT || (learning ? 8821 : 8819)), '127.0.0.1', () => console.log(`http://127.0.0.1:${server.address().port}/experience.json`))
   const stop = async () => { server.close(); await builder.dispose() }
   server.once('error', async error => { console.error(error.message); await stop(); process.exitCode = 1 })
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, stop)

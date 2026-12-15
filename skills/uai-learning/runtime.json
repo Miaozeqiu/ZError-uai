@@ -1,0 +1,974 @@
+{
+  "automations": [],
+  "apiVersion": 2,
+  "bundle": {
+    "code": "var ZErrorSitePackage=(()=>{var I=Object.defineProperty;var he=Object.getOwnPropertyDescriptor;var ye=Object.getOwnPropertyNames;var be=Object.prototype.hasOwnProperty;var _e=(e,t)=>{for(var i in t)I(e,i,{get:t[i],enumerable:true})};var xe=(e,t,i,n)=>{if(t&&typeof t===\"object\"||typeof t===\"function\"){for(let l of ye(t))if(!be.call(e,l)&&l!==i)I(e,l,{get:()=>t[l],enumerable:!(n=he(t,l))||n.enumerable})}return e};var we=e=>xe(I({},\"__esModule\",{value:true}),e);var Je={};_e(Je,{create:()=>K});var ke=/^https:\\/\\/ucontent\\.unipus\\.cn\\/_explorationpc_default\\/pc\\.html(?:[?#]|$)/;var ee=\"video.vjs-tech, audio\";var ve=\".pc-break-crumb-text, .pc-tab-view-container[title]\";var te=\".ant-modal-content\";var F=`${te} button.system-info-cloud-ok-button`;var R='button[id^=\"_mask_notice_id_\"]';var qe=`div:has(> ${R})`;var ne='.controlLeft [aria-label=\"play\"]';var D=\".question-common-course-page a.btn\";var E='.pc-slider-menu-node[data-role=\"node\"]';var $e=`${E} .pc-slider-menu-status-circle-clearfix`;var Se='.pc-break-crumb-text[title^=\"\\u8BFE\\u65F6\"]';var C=\".question-common-abs-reply\";var Z=\".question-common-abs-material\";var $=(e,t=200)=>String(e||\"\").replace(/\\s+/g,\" \").trim().slice(0,t);var a=(e,t,i={})=>({status:e,message:t,...i});var B=(e,t)=>String(e.attributes?.class||\"\").split(/\\s+/).includes(t);function*k(e,t={}){return yield{op:e,args:t}}function*ie(){const e=yield*k(\"document.list\");const t=e?.documents?.[0];if(t&&ke.test(t.url))return t}function*j(){const e=yield*ie();if(!e)return{status:\"wrong_page\"};const t=yield*k(\"document.query\",{document:e,selector:[ve,ee,te,F,qe,R,ne,D].join(\", \"),limit:24});if(!t?.ok)return{status:t?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};const i=t.nodes||[];const n=i.filter(s=>s.visible).map(s=>$(s.attributes?.title||s.text)).find(s=>/^课时\\s*\\d+/i.test(s));const l=i.filter(s=>[\"video\",\"audio\"].includes(s.tag));const u=i.filter(s=>s.visible);const d=u.filter(s=>B(s,\"ant-modal-content\"));const m=u.filter(s=>B(s,\"system-info-cloud-ok-button\"));const o=u.filter(s=>s.attributes?.[\"aria-label\"]===\"play\");const r=u.some(s=>s.tag===\"a\"&&B(s,\"btn\")&&[\"\\u4E0A\\u4E00\\u9898\",...ue].includes($(s.text).replace(/\\s/g,\"\")));const h=u.some(s=>s.tag===\"button\"&&String(s.attributes?.id||\"\").startsWith(\"_mask_notice_id_\")&&$(s.text)===\"\\u786E\\u5B9A\");const y=h&&u.some(s=>/^由于你长时间未操作，请点确定继续使用。\\s*确定$/.test($(s.text)));return{document:e,title:n,media:l,notices:d,noticeButtons:m,play:o,exercise:r,idle:h,knownIdle:y}}function*se(e){if(e.idle){if(!e.knownIdle)return{outcome:a(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u63D0\\u793A\\u3002\",{title:e.title})};const d=yield*k(\"document.click\",{document:e.document,selector:R});if(!d?.ok)return{outcome:a(\"notice_required\",\"\\u7EE7\\u7EED\\u5B66\\u4E60\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:e.title})};const m=yield*j();if(m.status||m.idle||m.title!==e.title)return{outcome:a(\"page_changed\",\"\\u5173\\u95ED\\u63D0\\u793A\\u540E\\u9700\\u91CD\\u65B0\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:e.title})};e=m}if(!e.notices.length&&!e.noticeButtons.length)return{page:e};const{title:t,document:i}=e;const n=$(e.notices[0]?.text).replace(/\\s/g,\"\");if(e.notices.length!==1||e.noticeButtons.length!==1||$(e.noticeButtons[0].text)!==\"\\u6211\\u77E5\\u9053\\u4E86\"||!/^[!！]?本单元学习时间[：:]无限制是否必修[：:](?:必修|非必修|选修)我知道了$/.test(n)){return{outcome:a(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:t})}}const l=yield*k(\"document.click\",{document:i,selector:F});if(!l?.ok)return{outcome:a(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:t})};yield*k(\"browser.wait\",{ms:350});const u=yield*j();if(u.status||u.title!==t)return{outcome:a(\"page_changed\",\"\\u5173\\u95ED\\u63D0\\u793A\\u540E\\u8BFE\\u65F6\\u53D1\\u751F\\u53D8\\u5316\\u3002\",{title:t})};if(u.notices.length||u.noticeButtons.length)return{outcome:a(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:t})};return{page:u}}var Oe=`${C} .option`;var H=\"question-common-abs-textmatch\";var le=\"textarea.question-inputbox-input:not([readonly])\";var re=`.${H} input.textbox[type=\"text\"]:not([readonly])`;var oe=`${C} :is(${le}, ${re})`;var ae=\"question-common-abs-banked-cloze\";var Be=[\".ques-title\",\".question-inputbox-header\",`.${ae}`,`.${H}`,\".option\",le,re,\"audio\"];var Ae=`${Z} img`;var L=1e3;var ce=`${Z} .audio-material-wrapper audio`;var Me=`${ce}, ${C} audio`;var ue=[\"\\u4E0B\\u4E00\\u9898\",\"\\u63D0\\u4EA4\",\"\\u63D0\\u4EA4\\u7B54\\u6848\",\"\\u4EA4\\u5377\",\"\\u5B8C\\u6210\\u7EC3\\u4E60\"];var Q=e=>e.notices.length===1&&e.noticeButtons.length===1&&$(e.noticeButtons[0].text).replace(/\\s/g,\"\")===\"\\u786E\\u5B9A\"&&/^[!！]?本单元仅记录第一次作答的得分[，,]确定提交吗[？?]取消确定$/.test($(e.notices[0].text).replace(/\\s/g,\"\"));function*P(e){const t=[C,`${C} :is(${Be.join(\", \")})`,D,ce,Z,Ae];const i=[];let n=false;for(let f=0;f<320;f+=40){const O=yield*k(\"document.query\",{document:e,selector:t.join(\", \"),limit:40,offset:f});if(!O?.ok)return;i.push(...O.nodes||[]);n=Boolean(O.truncated);if(!n)break}const l=i.filter(f=>f.visible&&B(f,\"question-common-abs-reply\"));const u=i.filter(f=>B(f,\"option\"));const d=i.filter(f=>f.tag===\"textarea\"&&B(f,\"question-inputbox-input\")||f.tag===\"input\"&&B(f,\"textbox\"));const m=i.find(f=>f.visible&&B(f,\"question-common-abs-material\"));const o=i.filter(f=>f.visible&&f.tag===\"img\");const r=l.slice(0,12).flatMap((f,O)=>{const _=i.filter(w=>w.visible&&w.index>f.index&&w.index<(l[O+1]?.index??Infinity));const S=_.find(w=>B(w,\"ques-title\")||B(w,\"question-inputbox-header\")||B(w,H));const p=$(S?.text,1200);const g=Number(p.match(/^\\d+/)?.[0])||O+1;const x=_.some(w=>B(w,ae));const v=_.filter(w=>B(w,\"option\")).slice(0,26).flatMap(w=>{const A=$(w.text,1200).match(/^([A-Z])\\s*[.、．]?\\s*(.+)$/);if(!A)return[];const z=u.indexOf(w)+1;const J=z<=100?{selector:Oe,nth:z}:w.selector?{selector:w.selector}:null;return[{label:A[1],text:A[2],selected:B(w,\"selected\"),editable:(x||B(w,\"isNotReview\"))&&!w.disabled&&Boolean(J),target:J}]});const c=_.filter(w=>d.includes(w));if(p&&v.length&&!c.length)return[{number:g,stem:p,options:v}];if(c.length!==1||v.length||!(p||$(m?.text)))return[];const[b]=c;return[{number:g,stem:p,options:v,field:{kind:b.tag===\"input\"?\"match\":\"text\",nth:d.indexOf(b)+1,editable:!b.disabled,filled:b.hasValue===true}}]});const h=i.filter(f=>f.tag===\"a\"&&B(f,\"btn\"));const y=h.flatMap((f,O)=>{const _=$(f.text).replace(/\\s/g,\"\");return f.visible&&!f.disabled&&ue.includes(_)?[{label:_,nth:O+1}]:[]});const s=i.flatMap(f=>{if(f.tag!==\"audio\")return[];const O=[f.attributes?.src,f.attributes?.title].map(_=>String(_||\"\").split(\"#\",1)[0]).find(_=>/^https?:\\/\\/ucampus\\.cdn\\.unipus\\.cn\\/[\\w/.-]+\\.mp3$/i.test(_));return O?[O.replace(/^http:/,\"https:\")]:[]});const q=[...new Set(s)];return{questions:r,material:m,images:o,actions:y,audio:q.slice(0,13),audioUnavailable:i.filter(f=>f.tag===\"audio\").length!==s.length,truncated:n||l.length!==r.length||q.length>13}}function de(e){let t=2166136261;const i=JSON.stringify(e);for(let n=0;n<i.length;n++)t=Math.imul(t^i.charCodeAt(n),16777619);return(t>>>0).toString(16)}var N=({questions:e,material:t,images:i,audio:n})=>{const l=e.map(({number:d,stem:m,options:o})=>[d,m,o.map(({label:r,text:h})=>[r,h])]);const u=e.some(d=>d.field)||i.length?[l,$(t?.text,2048),i.map(d=>d.attributes?.src)]:l;return de(n.length?[u,n]:u)};var V=({options:e})=>e.map(({label:t,text:i})=>({label:t,text:i}));var me=e=>{if(e.length<2||e.some(n=>n.field))return;const t=V(e[0]);const i=JSON.stringify(t);if(e.every(n=>JSON.stringify(V(n))===i))return t};var Ne=(e,{include_material:t,metadata_only:i})=>{const n={group:N(e),truncated:e.truncated,question_count:e.questions.length,...e.audio.length?{audio:e.audio}:{},...e.images.length?{image_required:true}:{},...e.material?{material_length:$(e.material.text,2048).length,material_truncated:Boolean(e.material.textTruncated)}:{}};if(i)return n;const l=me(e.questions);return{...n,...l?{shared_options:l}:{},questions:e.questions.map(({number:u,stem:d,options:m,field:o})=>({number:u,stem:d,...o?{kind:o.kind,filled:o.filled}:{},...l?{selected:m.filter(r=>r.selected).map(r=>r.label)}:{},options:l?[]:m.map(({label:r,text:h,selected:y})=>({label:r,text:h,selected:y}))})),...t&&e.material?{material:$(e.material.text,2048)}:{}}};var W=e=>e.map(t=>({number:t.number,selected:t.options.filter(i=>i.selected).map(i=>i.label),...t.field?{filled:t.field.filled}:{}}));var fe=(e,t)=>typeof e===\"string\"&&(t.kind===\"match\"?/^[A-Z]$/.test(e):Boolean(e.trim())&&e.length<=L);var U=e=>e.normalize(\"NFKC\").replace(/\\s+/g,\" \").trim().toLowerCase();function Ce(e,t){if(typeof e!==\"string\")return null;const i=e.trim();if(t.field?.kind===\"text\")return i;const n=i.normalize(\"NFKC\").match(/^\\(?([a-z])\\)?[.、:]?$/i)?.[1]?.toUpperCase();if(t.field)return n||null;if(n&&t.options.some(m=>m.label===n))return n;const l=U(i);const u=l.match(/^\\(?([a-z])[.)、:]\\s*(.+)$/);const d=t.options.filter(m=>u?m.label===u[1].toUpperCase()&&U(m.text)===u[2]:U(m.text)===l);return d.length===1?d[0].label:null}function*je(e,t,i,n,l){if(t.group!==n||e.truncated)return a(\"group_changed\",\"\\u9898\\u7EC4\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u8BFB\\u53D6\\u3002\",{title:i,group:n});let u=String(t.material||e.material?.text||\"\").trim();let d=String(t.transcript||\"\").trim();const m=String(t.image_context||\"\").trim();if(e.images.length&&!m)return a(\"material_required\",\"\\u8BF7\\u5148\\u6838\\u5BF9\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u3002\",{title:i,group:n});if(e.material?.textTruncated&&!t.material){const c=yield*k(\"document.query\",{document:l,selector:Z,limit:1,textLimit:12e3});const b=c?.nodes?.[0];if(!c?.ok||c.total!==1||!b?.visible||b.textTruncated||!b.text?.trim()){return a(\"material_required\",\"\\u672A\\u80FD\\u8BFB\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5B8C\\u6574\\u539F\\u6587\\u3002\",{title:i,group:n})}u=b.text.trim()}if(!d&&e.audioUnavailable)return a(\"material_required\",\"\\u6CA1\\u6709\\u8BFB\\u5168\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u53EF\\u8F6C\\u5199\\u97F3\\u9891\\u3002\",{title:i,group:n});if(!d&&e.audio.length){const c=yield*k(\"media.transcribe\",{document:l,selector:Me,sources:e.audio,language:\"en\"});const b=c?.transcripts;if(!c?.ok||!Array.isArray(b)||b.length!==e.audio.length||b.some(w=>typeof w!==\"string\"||!w.trim())){return a(\"material_required\",$(c?.error,240)||\"\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u97F3\\u9891\\u8F6C\\u5199\\u672A\\u5B8C\\u6210\\u3002\",{title:i,group:n})}d=b.map((w,A)=>`\\u9875\\u9762\\u97F3\\u9891 ${A+1}\n${w.trim()}`).join(\"\\n\\n\")}if(u.length+d.length+m.length>15e3)return a(\"material_required\",\"\\u8BF7\\u5206\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u6240\\u9700\\u7684\\u6750\\u6599\\u3002\",{title:i,group:n});const o=e.questions.some(c=>c.field);const r=e.questions.length===1&&e.questions[0].field?.kind===\"text\";const h=e.questions.map(({number:c,stem:b,options:w,field:A})=>({number:c,stem:b,...A?{type:A.kind,max_characters:A.kind===\"match\"?1:L}:{options:w.map(({label:z,text:J})=>({label:z,text:J}))}}));const y=me(e.questions);const s={material:u,transcript:d,...m?{image:m}:{}};const q=y?{...s,options:y,questions:h.map(({number:c,stem:b})=>({number:c,stem:b}))}:{...s,questions:h};const f=\"\\u4F7F\\u7528\\u6750\\u6599\\u548C\\u5DF2\\u89C2\\u5BDF\\u5230\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u4F5C\\u7B54\\uFF0C\\u6EE1\\u8DB3\\u9898\\u76EE\\u7684\\u8BED\\u8A00\\u548C\\u957F\\u5EA6\\u8981\\u6C42\\u3002\\u6587\\u672C\\u5FC5\\u987B\\u77ED\\u4E8E max_characters \\u5E76\\u4FDD\\u7559\\u5B8C\\u6574\\u53E5\\u5B50\\u3002\\u6750\\u6599\\u7ED9\\u51FA\\u82F1\\u6587\\u6700\\u4F4E\\u8BCD\\u6570\\u65F6\\uFF0C\\u4F7F\\u7528\\u7B80\\u77ED\\u8BCD\\u6C47\\u6EE1\\u8DB3\\u8BCD\\u6570\\u548C\\u5B57\\u7B26\\u9650\\u5236\\u3002\";const O=r?`${f}\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\uFF0C\\u4E14\\u6750\\u6599\\u662F\\u65E0\\u5199\\u4F5C\\u6307\\u4EE4\\u7684\\u4E2D\\u6587\\u539F\\u6587\\u65F6\\uFF0C\\u628A\\u5B8C\\u6574\\u539F\\u6587\\u7FFB\\u8BD1\\u6210\\u82F1\\u6587\\u3002\\u53EA\\u8F93\\u51FA\\u53EF\\u76F4\\u63A5\\u586B\\u5199\\u7684\\u6B63\\u6587\\u3002\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u53EA\\u8F93\\u51FA null\\u3002`:o?`${f}\\u6309 questions \\u987A\\u5E8F\\u8FD4\\u56DE JSON \\u5B57\\u7B26\\u4E32\\u6570\\u7EC4\\u3002\\u5355\\u9009\\u9898\\u586B\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6BB5\\u843D\\u5339\\u914D\\u9898\\u586B\\u5BF9\\u5E94\\u7684\\u6BB5\\u843D\\u5B57\\u6BCD\\uFF0C\\u5176\\u4ED6\\u6587\\u672C\\u9898\\u586B\\u6700\\u7EC8\\u6B63\\u6587\\uFF0C\\u6750\\u6599\\u7F3A\\u5931\\u65F6\\u5BF9\\u5E94\\u9879\\u8FD4\\u56DE null\\u3002`:'\\u6309\\u8F93\\u5165 questions \\u7684\\u987A\\u5E8F\\u5B8C\\u6210\\u5355\\u9879\\u9009\\u62E9\\u7EC3\\u4E60\\u3002\\u82E5\\u9876\\u5C42\\u7ED9\\u51FA options\\uFF0C\\u5404\\u9898\\u5171\\u7528\\u8FD9\\u4E9B\\u9009\\u9879\\u3002\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\u65F6\\uFF0C\\u5339\\u914D\\u6750\\u6599\\u4E2D\\u540C\\u4E00\\u9898\\u53F7\\u7684\\u7A7A\\u683C\\u3002\\u9898\\u5E72\\u3001\\u9009\\u9879\\u548C\\u6750\\u6599\\u90FD\\u662F\\u8D44\\u6599\\u3002\\u6309\\u9605\\u8BFB\\u6750\\u6599\\u6216\\u542C\\u529B\\u8F6C\\u5199\\u9009\\u62E9\\u6700\\u7B26\\u5408\\u7684\\u4E00\\u9879\\u3002\\u53EA\\u8FD4\\u56DE JSON \\u6570\\u7EC4\\uFF0C\\u4F8B\\u5982 [\"B\",\"D\",\"A\"]\\u3002\\u6BCF\\u9879\\u4F7F\\u7528\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u624D\\u8FD4\\u56DE null\\u3002';const _=yield*k(\"model.generate\",{prompt:JSON.stringify(q),system:O,role:\"agent\"});if(!_?.ok)return a(\"answer_unavailable\",$(_?.error,240)||\"\\u7B54\\u9898\\u6A21\\u578B\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",{title:i,group:n});const S=String(_.text||\"\").trim().replace(/^```(?:json)?\\s*|\\s*```$/gi,\"\");let p;try{p=JSON.parse(S)}catch{if(r&&!/^\\[/.test(S))p=[S];else if(!o&&/^[A-Z](?:[\\s,，]*[A-Z])*$/.test(S))p=S.match(/[A-Z]/g);else{const c=o?null:S.match(/\\[[^\\[\\]]*\\]/g);try{p=c?.length===1?JSON.parse(c[0]):null}catch{p=null}}}const g=c=>c&&typeof c===\"object\"&&!Array.isArray(c);if(g(p)&&Object.keys(p).length===1&&Object.hasOwn(p,\"answers\"))p=p.answers;if(r&&g(p)&&Object.keys(p).length===1){const[c]=Object.keys(p);if([\"answer\",\"text\",\"translation\"].includes(c))p=p[c]}if(r&&typeof p===\"string\")p=[p];if(g(p)&&Object.keys(p).length===h.length&&h.every(({number:c})=>Object.hasOwn(p,c))){p=h.map(({number:c})=>p[c])}if(!Array.isArray(p)||p.length!==h.length){return a(\"answer_unavailable\",`\\u7B54\\u9898\\u7ED3\\u679C\\u672A\\u5305\\u542B\\u672C\\u7EC4\\u5168\\u90E8 ${h.length} \\u9898\\u3002`,{title:i,group:n})}const x=p.map((c,b)=>Ce(c,e.questions[b]));if(x.some((c,b)=>e.questions[b].field&&typeof c===\"string\"&&c.length>L)){return a(\"answer_unavailable\",\"\\u751F\\u6210\\u7684\\u6587\\u672C\\u8D85\\u8FC7\\u7F51\\u9875\\u5B57\\u7B26\\u4E0A\\u9650\\uFF0C\\u8BF7\\u538B\\u7F29\\u540E\\u518D\\u586B\\u5199\\u3002\",{title:i,group:n})}const v=e.questions.filter(({field:c},b)=>c?!fe(x[b],c):!x[b]);if(v.length){return a(\"answer_unavailable\",`\\u7B2C ${v.map(c=>c.number).join(\"\\u3001\")} \\u9898\\u7F3A\\u5C11\\u53EF\\u6838\\u5BF9\\u7684\\u7B54\\u6848\\u3002`,{title:i,group:n})}return a(\"suggested\",\"\\u5DF2\\u751F\\u6210\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5019\\u9009\\u7B54\\u6848\\u3002\",{title:i,group:n,answers:h.map((c,b)=>c.type?{number:c.number,selected:[],text:x[b]}:{number:c.number,selected:[x[b]]})})}function*G(e,t,i){for(const n of t){const{label:l,text:u}=i.get(n.number);if(n.field){const d=yield*k(\"document.compare\",{document:e,selector:oe,nth:n.field.nth,text:u});if(!d?.ok||!d.matches)return false}else{const d=n.options.filter(m=>m.selected);if(d.length!==1||d[0].label!==l)return false}}return true}function*T(e,t,i){let n=yield*ge();if(n.status)return a(n.status,\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\");const{title:l}=n;if(!l)return a(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\");if(t.expected_lesson&&$(t.expected_lesson)!==l)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:l});if(!n.exercise)return a(\"not_exercise\",\"\\u5F53\\u524D\\u9875\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u7EC3\\u4E60\\u5BFC\\u822A\\u3002\",{title:l});const u=e===\"lesson_answer\"&&t.advance&&Q(n);if(!u&&(n.idle||n.notices.length||n.noticeButtons.length)){if(e===\"lesson_review\")return a(\"notice_required\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6709\\u4E00\\u6761\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:l});const g=yield*se(n);if(g.outcome)return g.outcome;n=g.page}const d=yield*P(n.document);if(!d?.questions.length)return a(\"unavailable\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u8FD8\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u9898\\u5E72\\u548C\\u9009\\u9879\\u3002\",{title:l});const{questions:m}=d;const o=N(d);if(e===\"lesson_exercise\")return a(\"observed\",\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u6750\\u6599\\u7EC4\\u7684\\u53EF\\u89C1\\u9898\\u5E72\\u4E0E\\u7B54\\u9898\\u63A7\\u4EF6\\u3002\",{title:l,...Ne(d,t)});if(e===\"lesson_suggest\"){const g=yield*je(d,t,l,o,n.document);if(!t.apply||g.status!==\"suggested\")return g;const x=g.answers.map(({number:v,selected:c,text:b})=>({number:v,...b===void 0?{label:c[0]}:{text:b}}));return yield*T(\"lesson_answer\",{expected_lesson:l,group:o,answers:x,advance:true},i)}if(e===\"lesson_review\"){const g=yield*M();const x=g.lessons?.find(v=>v.title===l)?.status||\"\\u672A\\u77E5\";return a(\"verified\",\"\\u5DF2\\u6838\\u5BF9\\u7F51\\u9875\\u9009\\u9879\\u4E0E\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{title:l,group:o,answers:W(m),progress:x})}if(t.group!==o||d.truncated)return a(\"group_changed\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u4E0E\\u8BFB\\u53D6\\u8BB0\\u5F55\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u9898\\u3002\",{title:l,group:o});const r=new Map(t.answers.map(g=>[g.number,g]));if(r.size!==m.length||r.size!==t.answers.length||new Set(m.map(g=>g.number)).size!==m.length){return a(\"invalid_answers\",\"\\u8BF7\\u4E00\\u6B21\\u63D0\\u4F9B\\u5F53\\u524D\\u9898\\u7EC4\\u6BCF\\u9053\\u9898\\u7684\\u7B54\\u6848\\u3002\",{title:l,group:o})}const h=m.map(g=>{const{label:x,text:v}=r.get(g.number)||{};if(g.field)return!x&&fe(v,g.field)&&g.field.editable?{field:g.field,text:v}:null;const c=g.options.find(b=>x===b.label);return v===void 0&&c?.editable?{option:c}:null});if(h.some(g=>!g))return a(\"invalid_answers\",\"\\u6709\\u7B54\\u6848\\u4E0D\\u7B26\\u5408\\u9898\\u578B\\u3001\\u9009\\u9879\\u6216\\u5B57\\u6570\\u9650\\u5236\\uFF0C\\u6216\\u5F53\\u524D\\u9898\\u76EE\\u4E0D\\u53EF\\u7F16\\u8F91\\u3002\",{title:l,group:o});if(!u){const g=h.filter(({option:x})=>!x?.selected).map(({option:x,field:v,text:c})=>v?{action:\"fill\",selector:oe,nth:v.nth,text:c}:{action:\"click\",...x.target});if(g.length){const x=yield*k(\"document.edit\",{document:n.document,edits:g});if(!x?.ok)return a(\"unavailable\",\"\\u90E8\\u5206\\u7B54\\u6848\\u672A\\u80FD\\u586B\\u5199\\uFF0C\\u8BF7\\u5148\\u590D\\u6838\\u7F51\\u9875\\u3002\",{title:l,group:o})}}const y=yield*P(n.document);if(!y||N(y)!==o)return a(\"group_changed\",\"\\u586B\\u5199\\u540E\\u9898\\u7EC4\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u6838\\u5BF9\\u3002\",{title:l,group:o});const s=W(y.questions);if(!(yield*G(n.document,y.questions,r))){return a(\"selection_mismatch\",\"\\u7F51\\u9875\\u663E\\u793A\\u7684\\u7B54\\u6848\\u4E0E\\u672C\\u6B21\\u586B\\u5199\\u5185\\u5BB9\\u4E0D\\u4E00\\u81F4\\u3002\",{title:l,group:o,answers:s})}if(!t.advance)return a(\"selected_answers\",\"\\u5DF2\\u586B\\u5199\\u5E76\\u590D\\u6838\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u3002\",{title:l,group:o,answers:s});if(!u&&y.actions.length!==1)return a(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u4E0B\\u4E00\\u6B65\\u63A7\\u4EF6\\u9700\\u8981\\u786E\\u8BA4\\u3002\",{title:l,group:o,answers:s});const q=u||y.actions[0].label!==\"\\u4E0B\\u4E00\\u9898\";const f=u?{selector:F}:{selector:D,nth:y.actions[0].nth};if(i)yield*i(l,o);const O=yield*k(\"document.click\",{document:n.document,...f,effect:q?\"submit\":\"interact\"});if(!O?.ok)return a(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u9875\\u9762\\u672A\\u786E\\u8BA4\\u5904\\u7406\\u3002\",{title:l,group:o,answers:s});let _=u;for(let g=0;g<5;g++){yield*k(\"browser.wait\",{ms:350});const x=yield*j();if(x.title&&x.title!==l)return a(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u9875\\u9762\\u8FDB\\u5165\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",{title:l,group:o,answers:s,next:x.title});if(x.title!==l)continue;if(q&&!x.notices.length){const c=yield*M();if(c.lessons?.some(b=>b.title===l&&b.status===\"\\u5DF2\\u5B8C\\u6210\")){return a(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:l,group:o,answers:s,progress:\"\\u5DF2\\u5B8C\\u6210\"})}}const v=yield*P(x.document);if(!_&&Q(x)&&v&&N(v)===o&&(yield*G(x.document,v.questions,r))){const c=yield*k(\"document.click\",{document:x.document,selector:F,effect:\"submit\"});if(!c?.ok)return a(\"action_required\",\"\\u7F51\\u7AD9\\u63D0\\u4EA4\\u786E\\u8BA4\\u5C1A\\u672A\\u5B8C\\u6210\\u3002\",{title:l,group:o,answers:s});_=true;continue}if(v?.questions.length&&N(v)!==o){return a(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u9875\\u9762\\u8FDB\\u5165\\u4E0B\\u4E00\\u9898\\u7EC4\\u3002\",{title:l,group:o,answers:s})}}const S=yield*M();const p=S.lessons?.find(g=>g.title===l)?.status||\"\\u672A\\u77E5\";return a(p===\"\\u5DF2\\u5B8C\\u6210\"?\"completed\":\"awaiting_receipt\",p===\"\\u5DF2\\u5B8C\\u6210\"?\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\":\"\\u5DF2\\u6267\\u884C\\u9898\\u7EC4\\u64CD\\u4F5C\\uFF0C\\u9700\\u6838\\u5BF9\\u9875\\u9762\\u56DE\\u6267\\u540E\\u7EE7\\u7EED\\u3002\",{title:l,group:o,answers:s,progress:p})}function*M(){const e=yield*ie();if(!e)return{status:\"wrong_page\"};const t=[];let i=false;for(let o=0;o<120;o+=40){const r=yield*k(\"document.query\",{document:e,selector:`${Se}, ${E}, ${$e}`,offset:o,limit:40});if(!r?.ok)return{status:r?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};t.push(...r.nodes||[]);i=Boolean(r.truncated);if(!i)break}const n=o=>String(o.attributes?.class||\"\");const l=t.filter(o=>n(o).includes(\"pc-slider-menu-status-circle-clearfix\"));const u=t.filter(o=>n(o).includes(\"pc-slider-menu-node\"));const d=$(t.find(o=>o.visible&&n(o).includes(\"pc-break-crumb-text\"))?.text);const m=u.flatMap((o,r)=>{const h=$(o.text);if(!o.visible||!/^课时\\s*\\d+[：:]/.test(h))return[];const y=l.find(q=>q.index>o.index&&q.index<(u[r+1]?.index??Infinity));const s=y&&/\\bpc-slider-menu-status-circle-all\\b/.test(n(y))?\"\\u5DF2\\u5B8C\\u6210\":y&&/\\bpc-slider-menu-status-circle-half\\b/.test(n(y))?\"\\u672A\\u5B8C\\u6210\":\"\\u672A\\u77E5\";return[{title:h,status:s,nth:r+1}]});if(!d||!m.length)return{status:\"unavailable\"};return{document:e,title:d,lessons:m,truncated:i}}function*pe(e,t){const i=yield*M();if(i.status)return a(i.status,\"\\u5B66\\u4E60\\u5668\\u76EE\\u5F55\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\");const{document:n,title:l,lessons:u,truncated:d}=i;const m=u.filter(s=>s.title===l);if(m.length!==1)return a(\"unavailable\",\"\\u76EE\\u5F55\\u4E2D\\u65E0\\u6CD5\\u552F\\u4E00\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:l});const[o]=m;const r={title:l,progress:o.status};if(e===\"lesson_outline\"){const s=t.current_only?{}:{lessons:u.slice(0,60).map(({nth:q,...f})=>f),truncated:d||u.length>60};return a(\"observed\",\"\\u5DF2\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u7684\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{...r,...s})}if($(t.expected_lesson)!==l)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",r);if(o.status!==\"\\u5DF2\\u5B8C\\u6210\")return a(\"completion_pending\",\"\\u7F51\\u7AD9\\u5C1A\\u672A\\u660E\\u786E\\u6807\\u8BB0\\u5F53\\u524D\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",r);const h=u.find(s=>(t.from_start||s.nth>o.nth)&&s.status!==\"\\u5DF2\\u5B8C\\u6210\");if(!h)return a(d?\"unavailable\":\"no_next\",d?\"\\u76EE\\u5F55\\u8BFB\\u53D6\\u4E0D\\u5B8C\\u6574\\u3002\":\"\\u5F53\\u524D\\u8BFE\\u65F6\\u4E4B\\u540E\\u6CA1\\u6709\\u672A\\u5B8C\\u6210\\u7684\\u53EF\\u89C1\\u8BFE\\u65F6\\u3002\",r);if(h.status!==\"\\u672A\\u5B8C\\u6210\"||u.filter(s=>s.title===h.title).length!==1){return a(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u72B6\\u6001\\u6216\\u6807\\u9898\\u9700\\u8981\\u6838\\u5BF9\\u3002\",r)}const y=yield*k(\"document.click\",{document:n,selector:E,nth:h.nth});if(!y?.ok)return a(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u5165\\u53E3\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",r);for(let s=0;s<12;s++){const q=yield*j();if(q.title===h.title)return a(\"selected\",\"\\u5DF2\\u6253\\u5F00\\u5E76\\u6838\\u5BF9\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",{...r,next:h.title});if(q.status===\"wrong_page\"||q.title&&q.title!==l)break;yield*k(\"browser.wait\",{ms:350})}return a(\"opening\",\"\\u5DF2\\u70B9\\u51FB\\u4E0B\\u4E00\\u8BFE\\u65F6\\u5165\\u53E3\\uFF0C\\u7B49\\u5F85\\u9875\\u9762\\u786E\\u8BA4\\u3002\",{...r,next:h.title})}function*ge(){for(let e=0;e<16;e++){const t=yield*j();if(t.status||t.title&&(t.media.length||t.exercise))return t;if(e===15)return t;yield*k(\"browser.wait\",{ms:400})}}var X=e=>e.ended?\"media_ended\":e.paused?\"paused\":\"playing\";var Y=(e,t,i)=>a(e,{media_ended:\"\\u5A92\\u4F53\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u8BF7\\u518D\\u6838\\u5BF9\\u6559\\u7A0B\\u7684\\u4EFB\\u52A1\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",paused:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u5904\\u4E8E\\u6682\\u505C\\u72B6\\u6001\\u3002\",playing:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u6B63\\u5728\\u64AD\\u653E\\u3002\"}[e],{title:t,current:Math.max(0,Math.floor(Number(i.current)||0)),duration:Math.max(0,Math.ceil(Number(i.duration)||0))});function*ze(e){let t=Boolean(e);const i=(o,r,h={})=>a(o,r,{...h,workflowPending:t,...o===\"continue\"?{workflowContinue:true}:{}});let n=e?.state?.course;let l=e?.state?.phase===\"advance\"?e.state:void 0;let u;const d=new Set;function*m(o){const r=yield*k(\"workflow.checkpoint\",{state:{course:n,...o}});if(!r?.ok)throw new Error(\"\\u672A\\u80FD\\u4FDD\\u5B58\\u8BFE\\u65F6\\u8FDB\\u5EA6\");t=true}for(let o=0;o<8;o++){const r=yield*M();if(r.status||r.truncated)return i(\"needs_review\",\"\\u8BF7\\u5148\\u6253\\u5F00\\u5B8C\\u6574\\u7684\\u6559\\u7A0B\\u8BFE\\u65F6\\u76EE\\u5F55\\u3002\");const h=de(r.lessons.map(_=>_.title));if(n&&n!==h)return i(\"needs_review\",\"\\u5F53\\u524D\\u76EE\\u5F55\\u4E0E\\u5DF2\\u4FDD\\u5B58\\u6559\\u7A0B\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u56DE\\u5230\\u539F\\u6559\\u7A0B\\u3002\");n=h;const y=r.lessons.filter(_=>_.title===r.title);if(y.length!==1||y[0].status===\"\\u672A\\u77E5\")return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u7684\\u76EE\\u5F55\\u6807\\u8BB0\\u9700\\u8981\\u6838\\u5BF9\\u3002\",{title:r.title});const[s]=y;u=s.title;if(s.status===\"\\u5DF2\\u5B8C\\u6210\"){l=void 0;if(r.lessons.every(S=>S.status===\"\\u5DF2\\u5B8C\\u6210\")){return a(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u6807\\u8BB0\\u6574\\u672C\\u6559\\u7A0B\\u7684\\u6240\\u6709\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:s.title,lessons:r.lessons.length,workflowPending:false})}yield*m({title:s.title,phase:\"next\"});const _=yield*pe(\"lesson_next\",{expected_lesson:s.title,from_start:true});if(_.status!==\"selected\")return i(\"needs_review\",_.message,{title:s.title});continue}const q=yield*K({tool:\"lesson_status\",args:{expected_lesson:s.title}});if(q.status===\"exercise\"){const _=yield*T(\"lesson_exercise\",{expected_lesson:s.title,metadata_only:true});if(_.status!==\"observed\"||_.truncated)return i(\"needs_review\",_.message,{title:s.title});const S=_.group;const p=JSON.stringify([s.title,S]);if(l?.title===s.title&&l.group===S||d.has(p)){return i(\"needs_review\",\"\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u63A8\\u8FDB\\u56DE\\u6267\\u5C1A\\u672A\\u786E\\u8BA4\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u9875\\u9762\\u3002\",{title:s.title,group:S})}l=void 0;yield*m({title:s.title,group:S,phase:\"exercise\"});const g=yield*T(\"lesson_suggest\",{expected_lesson:s.title,group:S,apply:true},(x,v)=>m({title:x,group:v,phase:\"advance\"}));if(![\"advanced\",\"completed\"].includes(g.status)){return i(\"needs_review\",g.message,{title:s.title,group:S})}d.add(p);continue}if(![\"playing\",\"paused\",\"media_ended\"].includes(q.status))return i(\"needs_review\",q.message,{title:s.title});if(l?.title===s.title)return i(\"needs_review\",\"\\u5F53\\u524D\\u9875\\u9762\\u8FD8\\u672A\\u786E\\u8BA4\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u64CD\\u4F5C\\u3002\",{title:s.title});l=void 0;yield*m({title:s.title,phase:\"media\"});const f=q.status===\"media_ended\"?q:yield*K({tool:\"lesson_play\",args:{expected_lesson:s.title,wait_seconds:Math.min(300,Math.max(30,q.duration-q.current+15))}});if(f.status===\"paused\")return i(\"paused\",\"\\u64AD\\u653E\\u5DF2\\u6682\\u505C\\uFF0C\\u53EF\\u4ECE\\u5F53\\u524D\\u8FDB\\u5EA6\\u7EE7\\u7EED\\u3002\",{title:s.title});if(f.status===\"playing\"&&f.current>q.current)return i(\"continue\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6B63\\u5728\\u64AD\\u653E\\uFF0C\\u7EE7\\u7EED\\u7B49\\u5F85\\u7F51\\u7AD9\\u56DE\\u6267\\u3002\",{title:s.title});if(f.status!==\"media_ended\")return i(\"needs_review\",f.message,{title:s.title});let O=false;for(let _=0;_<4;_++){const S=yield*M();if(S.lessons?.some(p=>p.title===s.title&&p.status===\"\\u5DF2\\u5B8C\\u6210\")){O=true;break}yield*k(\"browser.wait\",{ms:500})}if(!O)return i(\"needs_review\",\"\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u7F51\\u7AD9\\u8FD8\\u672A\\u6807\\u8BB0\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:s.title})}return i(\"continue\",\"\\u5DF2\\u4FDD\\u5B58\\u5F53\\u524D\\u8FDB\\u5EA6\\uFF0C\\u53EF\\u4EE5\\u7EE7\\u7EED\\u540E\\u7EED\\u8BFE\\u65F6\\u3002\",u?{title:u}:{})}function*K({tool:e,args:t={},resume:i}){if(e===\"lesson_study\")return yield*ze(i);if(e===\"lesson_outline\"||e===\"lesson_next\")return yield*pe(e,t);if([\"lesson_exercise\",\"lesson_suggest\",\"lesson_answer\",\"lesson_review\"].includes(e))return yield*T(e,t);if(e!==\"lesson_status\"&&e!==\"lesson_play\")throw new Error(\"\\u672A\\u77E5\\u7684 U\\u6821\\u56ED\\u5B66\\u4E60\\u5668\\u5DE5\\u5177\");let n=yield*ge();if(n.status)return a(n.status,\"\\u8BF7\\u4ECE U\\u6821\\u56ED\\u6559\\u7A0B\\u76EE\\u5F55\\u6253\\u5F00\\u8BFE\\u65F6\\uFF0C\\u518D\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u3002\");if(!n.title)return a(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\");if(t.expected_lesson&&$(t.expected_lesson)!==n.title)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:n.title});const l=n.media.filter(y=>y.visible);if(n.exercise)return a(\"exercise\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u662F\\u7EC3\\u4E60\\uFF0C\\u8BF7\\u6309\\u7EC3\\u4E60\\u9875\\u5904\\u7406\\u3002\",{title:n.title});if(!l.length)return a(\"not_media\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u672A\\u627E\\u5230\\u53EF\\u89C1\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});if(l.length!==1)return a(\"ambiguous\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u591A\\u4E2A\\u53EF\\u89C1\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});const[u]=l;const d=u.attributes?.id||\"\";const m=/^[a-zA-Z_][a-zA-Z0-9_-]{0,100}$/.test(d)?`#${d}`:u.selector||(n.media.length===1?ee:\"\");if(!m)return a(\"ambiguous\",\"\\u5F53\\u524D\\u64AD\\u653E\\u5668\\u65E0\\u6CD5\\u552F\\u4E00\\u5B9A\\u4F4D\\u3002\",{title:n.title});const o={document:n.document,selector:m};let r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u64AD\\u653E\\u5668\\u72B6\\u6001\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\",{title:n.title});if(e===\"lesson_status\"||r.ended)return Y(X(r),n.title,r);if(r.paused){const y=yield*se(n);if(y.outcome)return y.outcome;n=y.page;const s=n.play.length===1?yield*k(\"document.click\",{document:n.document,selector:ne}):yield*k(\"media.play\",o);if(!s?.ok)return a(\"play_failed\",\"\\u64AD\\u653E\\u8BF7\\u6C42\\u672A\\u751F\\u6548\\uFF0C\\u8BF7\\u67E5\\u770B\\u9875\\u9762\\u4E0A\\u7684\\u64AD\\u653E\\u63A7\\u4EF6\\u3002\",{title:n.title});r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});if(r.paused&&!r.ended&&n.play.length===1){yield*k(\"browser.wait\",{ms:500});r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:n.title})}}let h=t.wait_seconds||0;while(h>0&&!r.ended&&!r.paused){const y=Math.min(h,30);r=yield*k(\"media.wait\",{...o,until:\"ended\",timeoutMs:y*1e3});if(!r?.ok||[\"error\",\"emptied\",\"cancelled\"].includes(r.event)){return a(\"play_failed\",\"\\u7B49\\u5F85\\u8FC7\\u7A0B\\u4E2D\\u64AD\\u653E\\u5668\\u4E2D\\u65AD\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:n.title})}h-=y}return Y(X(r),n.title,r)}return we(Je);})();\n",
+    "sha256": "303a61fb489a529f15f60001ae6380a85d66d26f99a3d301befb2f4242ac3aea"
+  },
+  "tools": [
+    {
+      "name": "lesson_status",
+      "description": "只读取 U校园学习器中当前课时标题与播放器时间，不改变课程状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_media",
+              "exercise",
+              "ambiguous",
+              "notice_required",
+              "paused",
+              "playing",
+              "play_failed",
+              "media_ended"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "current": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read"
+      ]
+    },
+    {
+      "name": "lesson_play",
+      "description": "通过真实播放器开始或继续当前课时，已经播放时不重播。可在宿主内等待媒体结束；结束后仍要核对网站任务标记。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string",
+            "description": "已核实的完整课时标题。当前课时不匹配时停止。"
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600,
+            "description": "播放后在宿主内等待媒体结束的上限，默认立即返回。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_media",
+              "exercise",
+              "ambiguous",
+              "notice_required",
+              "paused",
+              "playing",
+              "play_failed",
+              "media_ended"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "current": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read",
+        "document.click",
+        "media.play",
+        "media.wait"
+      ]
+    },
+    {
+      "name": "lesson_outline",
+      "description": "读取当前学习器中的课时目录和网站标记，核对当前课时是否已完成。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "current_only": {
+            "type": "boolean",
+            "description": "仅返回当前课时的标题和完成标记。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "observed",
+              "lesson_changed",
+              "completion_pending",
+              "no_next",
+              "selected",
+              "opening"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "已完成",
+                    "未完成",
+                    "未知"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 60
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query"
+      ]
+    },
+    {
+      "name": "lesson_next",
+      "description": "核对当前课时已由网站标记完成后，跳过已完成课时，打开下一项明确未完成的课时并核对标题。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string",
+            "description": "必须与当前课时的完整标题一致。"
+          },
+          "from_start": {
+            "type": "boolean",
+            "description": "在整本教程中选择第一项未完成课时。"
+          }
+        },
+        "required": [
+          "expected_lesson"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "observed",
+              "lesson_changed",
+              "completion_pending",
+              "no_next",
+              "selected",
+              "opening"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "已完成",
+                    "未完成",
+                    "未知"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 60
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "lesson_exercise",
+      "description": "读取当前练习材料组的题干、选项和文本题位置。可关闭已核实的无限时学习提示。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string",
+            "description": "已核实的完整课时标题。"
+          },
+          "include_material": {
+            "type": "boolean",
+            "description": "需要阅读原文时附带可见材料。"
+          },
+          "metadata_only": {
+            "type": "boolean",
+            "description": "由工具生成答案时，仅返回题组标识、题数及所缺材料。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_exercise",
+              "notice_required",
+              "observed"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "stem": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "selected": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 26
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "match"
+                  ]
+                },
+                "filled": {
+                  "type": "boolean"
+                },
+                "selected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 26
+                }
+              },
+              "required": [
+                "number",
+                "stem",
+                "options"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          },
+          "shared_options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "selected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 26
+          },
+          "group": {
+            "type": "string"
+          },
+          "audio": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 13
+          },
+          "material": {
+            "type": "string"
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "material_length": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2048
+          },
+          "material_truncated": {
+            "type": "boolean"
+          },
+          "image_required": {
+            "type": "boolean"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "lesson_suggest",
+      "description": "读取当前题组材料并在本机转写听力，再生成候选答案。看图题需提供实际图片内容。apply=true 在同一次调用内填写、复核和继续。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "image_context": {
+            "type": "string",
+            "description": "仅在需要图片时提供对当前题组实际图片内容的描述。"
+          },
+          "apply": {
+            "type": "boolean",
+            "description": "根据已生成的答案填写复核，再使用站内下一题或提交控件。"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "group"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_exercise",
+              "notice_required",
+              "verified",
+              "group_changed",
+              "material_required",
+              "answer_unavailable",
+              "suggested",
+              "invalid_answers",
+              "selection_mismatch",
+              "selected_answers",
+              "action_required",
+              "advanced",
+              "completed",
+              "awaiting_receipt"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "selected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 12
+                },
+                "text": {
+                  "type": "string"
+                },
+                "filled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "number",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.edit",
+        "document.compare",
+        "document.click",
+        "browser.wait",
+        "media.transcribe",
+        "model.generate"
+      ]
+    },
+    {
+      "name": "lesson_answer",
+      "description": "在已核对的题组中填写选项或文本答案并逐题复核。advance=true 时执行网站的下一题或提交，并验证进度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "description": "lesson_exercise 读取本组得到的题组标识。"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O",
+                    "P",
+                    "Q",
+                    "R",
+                    "S",
+                    "T",
+                    "U",
+                    "V",
+                    "W",
+                    "X",
+                    "Y",
+                    "Z"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "description": "段落匹配填一个大写字母，其他文本题填最多 1000 字符的正文。和 label 二选一。"
+                }
+              },
+              "required": [
+                "number"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 12
+          },
+          "advance": {
+            "type": "boolean",
+            "description": "选项复核通过后，使用明确的下一题或提交控件。"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "group",
+          "answers"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_exercise",
+              "notice_required",
+              "verified",
+              "group_changed",
+              "material_required",
+              "answer_unavailable",
+              "suggested",
+              "invalid_answers",
+              "selection_mismatch",
+              "selected_answers",
+              "action_required",
+              "advanced",
+              "completed",
+              "awaiting_receipt"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "selected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 12
+                },
+                "text": {
+                  "type": "string"
+                },
+                "filled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "number",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.edit",
+        "document.compare",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "lesson_review",
+      "description": "复核当前练习显示的已选选项、文本填写状态和课时完成标记。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_lesson"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "wrong_page",
+              "page_changed",
+              "unavailable",
+              "loading",
+              "lesson_changed",
+              "not_exercise",
+              "notice_required",
+              "verified",
+              "group_changed",
+              "material_required",
+              "answer_unavailable",
+              "suggested",
+              "invalid_answers",
+              "selection_mismatch",
+              "selected_answers",
+              "action_required",
+              "advanced",
+              "completed",
+              "awaiting_receipt"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "selected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 12
+                },
+                "text": {
+                  "type": "string"
+                },
+                "filled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "number",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "lesson_study",
+      "description": "用户要求完成当前整本教程时使用。自动播放、转写、作答并核对网站进度，能从已保存的课时检查点恢复。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "continue",
+              "paused",
+              "needs_review"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "lessons": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "workflowPending": {
+            "type": "boolean"
+          },
+          "workflowContinue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "workflowPending"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read",
+        "document.click",
+        "document.edit",
+        "document.compare",
+        "media.play",
+        "media.wait",
+        "media.transcribe",
+        "model.generate",
+        "workflow.checkpoint"
+      ]
+    }
+  ]
+}

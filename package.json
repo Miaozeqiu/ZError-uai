@@ -7,9 +7,11 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/build-scripts.mjs",
-    "build:publish": "node scripts/build-scripts.mjs --publish",
+    "build:learning": "node scripts/build-scripts.mjs --learning",
+    "build:publish": "node scripts/build-scripts.mjs --publish && node scripts/build-scripts.mjs --learning --publish",
     "dev": "node scripts/build-scripts.mjs --serve",
-    "test": "node scripts/validate.mjs && npm run build && node --test scripts/*.test.mjs"
+    "dev:learning": "node scripts/build-scripts.mjs --learning --serve",
+    "test": "node scripts/validate.mjs && npm run build && npm run build:learning && node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",

@@ -3,7 +3,7 @@
   "name": "U校园 AI 版",
   "host": "uai.unipus.cn",
   "hostPattern": "^https://uai\\.unipus\\.cn(?:/|$)",
-  "notes": ["以当前页面和宿主授权为准；课程与章节路由待实测后补充。"],
+  "notes": ["学习器位于独立域名 ucontent.unipus.cn。进入学习器后使用该域名对应的经验。"],
   "nodes": [
     {
       "id": "home", "title": "官网入口", "path": "/",
@@ -14,7 +14,21 @@
       "id": "login", "title": "登录", "path": "/portal/sso/login",
       "summary": "官网密码登录页。使用 browser_site_uai__login 和宿主安全凭据卡。",
       "row": 0, "col": 1, "patterns": ["/(?:portal/)?sso/login(?:[/?#]|$)"]
+    },
+    {
+      "id": "courses", "title": "校内课程", "path": "/app/cmgt/course-management",
+      "summary": "读取在学教程及任务进度，按教程标题打开详情。",
+      "row": 1, "col": 0, "patterns": ["/app/cmgt/course-management(?:[/?#]|$)"]
+    },
+    {
+      "id": "tutorial", "title": "教程详情", "path": "/app/cmgt/resource-detail/",
+      "summary": "读取章节和任务完成标记。从继续学习入口进入学习器。",
+      "row": 1, "col": 1, "patterns": ["/app/cmgt/resource-detail/\\d+(?:[/?#]|$)"]
     }
   ],
-  "edges": [{ "from": "home", "to": "login", "label": "页面登录入口", "kind": "forward" }]
+  "edges": [
+    { "from": "home", "to": "login", "label": "页面登录入口", "kind": "forward" },
+    { "from": "login", "to": "courses", "label": "登录后查看校内课程", "kind": "forward" },
+    { "from": "courses", "to": "tutorial", "label": "打开在学教程", "kind": "forward" }
+  ]
 }

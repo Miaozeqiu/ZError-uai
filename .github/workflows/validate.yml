@@ -16,4 +16,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:publish
-      - run: git diff --exit-code -- skills/uai/runtime.json
+      - run: git diff --exit-code -- skills/uai/runtime.json skills/uai-learning/runtime.json
