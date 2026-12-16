@@ -2,8 +2,8 @@
   "automations": [],
   "apiVersion": 2,
   "bundle": {
-    "code": "var ZErrorSitePackage=(()=>{var I=Object.defineProperty;var he=Object.getOwnPropertyDescriptor;var ye=Object.getOwnPropertyNames;var be=Object.prototype.hasOwnProperty;var _e=(e,t)=>{for(var i in t)I(e,i,{get:t[i],enumerable:true})};var xe=(e,t,i,n)=>{if(t&&typeof t===\"object\"||typeof t===\"function\"){for(let l of ye(t))if(!be.call(e,l)&&l!==i)I(e,l,{get:()=>t[l],enumerable:!(n=he(t,l))||n.enumerable})}return e};var we=e=>xe(I({},\"__esModule\",{value:true}),e);var Je={};_e(Je,{create:()=>K});var ke=/^https:\\/\\/ucontent\\.unipus\\.cn\\/_explorationpc_default\\/pc\\.html(?:[?#]|$)/;var ee=\"video.vjs-tech, audio\";var ve=\".pc-break-crumb-text, .pc-tab-view-container[title]\";var te=\".ant-modal-content\";var F=`${te} button.system-info-cloud-ok-button`;var R='button[id^=\"_mask_notice_id_\"]';var qe=`div:has(> ${R})`;var ne='.controlLeft [aria-label=\"play\"]';var D=\".question-common-course-page a.btn\";var E='.pc-slider-menu-node[data-role=\"node\"]';var $e=`${E} .pc-slider-menu-status-circle-clearfix`;var Se='.pc-break-crumb-text[title^=\"\\u8BFE\\u65F6\"]';var C=\".question-common-abs-reply\";var Z=\".question-common-abs-material\";var $=(e,t=200)=>String(e||\"\").replace(/\\s+/g,\" \").trim().slice(0,t);var a=(e,t,i={})=>({status:e,message:t,...i});var B=(e,t)=>String(e.attributes?.class||\"\").split(/\\s+/).includes(t);function*k(e,t={}){return yield{op:e,args:t}}function*ie(){const e=yield*k(\"document.list\");const t=e?.documents?.[0];if(t&&ke.test(t.url))return t}function*j(){const e=yield*ie();if(!e)return{status:\"wrong_page\"};const t=yield*k(\"document.query\",{document:e,selector:[ve,ee,te,F,qe,R,ne,D].join(\", \"),limit:24});if(!t?.ok)return{status:t?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};const i=t.nodes||[];const n=i.filter(s=>s.visible).map(s=>$(s.attributes?.title||s.text)).find(s=>/^课时\\s*\\d+/i.test(s));const l=i.filter(s=>[\"video\",\"audio\"].includes(s.tag));const u=i.filter(s=>s.visible);const d=u.filter(s=>B(s,\"ant-modal-content\"));const m=u.filter(s=>B(s,\"system-info-cloud-ok-button\"));const o=u.filter(s=>s.attributes?.[\"aria-label\"]===\"play\");const r=u.some(s=>s.tag===\"a\"&&B(s,\"btn\")&&[\"\\u4E0A\\u4E00\\u9898\",...ue].includes($(s.text).replace(/\\s/g,\"\")));const h=u.some(s=>s.tag===\"button\"&&String(s.attributes?.id||\"\").startsWith(\"_mask_notice_id_\")&&$(s.text)===\"\\u786E\\u5B9A\");const y=h&&u.some(s=>/^由于你长时间未操作，请点确定继续使用。\\s*确定$/.test($(s.text)));return{document:e,title:n,media:l,notices:d,noticeButtons:m,play:o,exercise:r,idle:h,knownIdle:y}}function*se(e){if(e.idle){if(!e.knownIdle)return{outcome:a(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u63D0\\u793A\\u3002\",{title:e.title})};const d=yield*k(\"document.click\",{document:e.document,selector:R});if(!d?.ok)return{outcome:a(\"notice_required\",\"\\u7EE7\\u7EED\\u5B66\\u4E60\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:e.title})};const m=yield*j();if(m.status||m.idle||m.title!==e.title)return{outcome:a(\"page_changed\",\"\\u5173\\u95ED\\u63D0\\u793A\\u540E\\u9700\\u91CD\\u65B0\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:e.title})};e=m}if(!e.notices.length&&!e.noticeButtons.length)return{page:e};const{title:t,document:i}=e;const n=$(e.notices[0]?.text).replace(/\\s/g,\"\");if(e.notices.length!==1||e.noticeButtons.length!==1||$(e.noticeButtons[0].text)!==\"\\u6211\\u77E5\\u9053\\u4E86\"||!/^[!！]?本单元学习时间[：:]无限制是否必修[：:](?:必修|非必修|选修)我知道了$/.test(n)){return{outcome:a(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:t})}}const l=yield*k(\"document.click\",{document:i,selector:F});if(!l?.ok)return{outcome:a(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:t})};yield*k(\"browser.wait\",{ms:350});const u=yield*j();if(u.status||u.title!==t)return{outcome:a(\"page_changed\",\"\\u5173\\u95ED\\u63D0\\u793A\\u540E\\u8BFE\\u65F6\\u53D1\\u751F\\u53D8\\u5316\\u3002\",{title:t})};if(u.notices.length||u.noticeButtons.length)return{outcome:a(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:t})};return{page:u}}var Oe=`${C} .option`;var H=\"question-common-abs-textmatch\";var le=\"textarea.question-inputbox-input:not([readonly])\";var re=`.${H} input.textbox[type=\"text\"]:not([readonly])`;var oe=`${C} :is(${le}, ${re})`;var ae=\"question-common-abs-banked-cloze\";var Be=[\".ques-title\",\".question-inputbox-header\",`.${ae}`,`.${H}`,\".option\",le,re,\"audio\"];var Ae=`${Z} img`;var L=1e3;var ce=`${Z} .audio-material-wrapper audio`;var Me=`${ce}, ${C} audio`;var ue=[\"\\u4E0B\\u4E00\\u9898\",\"\\u63D0\\u4EA4\",\"\\u63D0\\u4EA4\\u7B54\\u6848\",\"\\u4EA4\\u5377\",\"\\u5B8C\\u6210\\u7EC3\\u4E60\"];var Q=e=>e.notices.length===1&&e.noticeButtons.length===1&&$(e.noticeButtons[0].text).replace(/\\s/g,\"\")===\"\\u786E\\u5B9A\"&&/^[!！]?本单元仅记录第一次作答的得分[，,]确定提交吗[？?]取消确定$/.test($(e.notices[0].text).replace(/\\s/g,\"\"));function*P(e){const t=[C,`${C} :is(${Be.join(\", \")})`,D,ce,Z,Ae];const i=[];let n=false;for(let f=0;f<320;f+=40){const O=yield*k(\"document.query\",{document:e,selector:t.join(\", \"),limit:40,offset:f});if(!O?.ok)return;i.push(...O.nodes||[]);n=Boolean(O.truncated);if(!n)break}const l=i.filter(f=>f.visible&&B(f,\"question-common-abs-reply\"));const u=i.filter(f=>B(f,\"option\"));const d=i.filter(f=>f.tag===\"textarea\"&&B(f,\"question-inputbox-input\")||f.tag===\"input\"&&B(f,\"textbox\"));const m=i.find(f=>f.visible&&B(f,\"question-common-abs-material\"));const o=i.filter(f=>f.visible&&f.tag===\"img\");const r=l.slice(0,12).flatMap((f,O)=>{const _=i.filter(w=>w.visible&&w.index>f.index&&w.index<(l[O+1]?.index??Infinity));const S=_.find(w=>B(w,\"ques-title\")||B(w,\"question-inputbox-header\")||B(w,H));const p=$(S?.text,1200);const g=Number(p.match(/^\\d+/)?.[0])||O+1;const x=_.some(w=>B(w,ae));const v=_.filter(w=>B(w,\"option\")).slice(0,26).flatMap(w=>{const A=$(w.text,1200).match(/^([A-Z])\\s*[.、．]?\\s*(.+)$/);if(!A)return[];const z=u.indexOf(w)+1;const J=z<=100?{selector:Oe,nth:z}:w.selector?{selector:w.selector}:null;return[{label:A[1],text:A[2],selected:B(w,\"selected\"),editable:(x||B(w,\"isNotReview\"))&&!w.disabled&&Boolean(J),target:J}]});const c=_.filter(w=>d.includes(w));if(p&&v.length&&!c.length)return[{number:g,stem:p,options:v}];if(c.length!==1||v.length||!(p||$(m?.text)))return[];const[b]=c;return[{number:g,stem:p,options:v,field:{kind:b.tag===\"input\"?\"match\":\"text\",nth:d.indexOf(b)+1,editable:!b.disabled,filled:b.hasValue===true}}]});const h=i.filter(f=>f.tag===\"a\"&&B(f,\"btn\"));const y=h.flatMap((f,O)=>{const _=$(f.text).replace(/\\s/g,\"\");return f.visible&&!f.disabled&&ue.includes(_)?[{label:_,nth:O+1}]:[]});const s=i.flatMap(f=>{if(f.tag!==\"audio\")return[];const O=[f.attributes?.src,f.attributes?.title].map(_=>String(_||\"\").split(\"#\",1)[0]).find(_=>/^https?:\\/\\/ucampus\\.cdn\\.unipus\\.cn\\/[\\w/.-]+\\.mp3$/i.test(_));return O?[O.replace(/^http:/,\"https:\")]:[]});const q=[...new Set(s)];return{questions:r,material:m,images:o,actions:y,audio:q.slice(0,13),audioUnavailable:i.filter(f=>f.tag===\"audio\").length!==s.length,truncated:n||l.length!==r.length||q.length>13}}function de(e){let t=2166136261;const i=JSON.stringify(e);for(let n=0;n<i.length;n++)t=Math.imul(t^i.charCodeAt(n),16777619);return(t>>>0).toString(16)}var N=({questions:e,material:t,images:i,audio:n})=>{const l=e.map(({number:d,stem:m,options:o})=>[d,m,o.map(({label:r,text:h})=>[r,h])]);const u=e.some(d=>d.field)||i.length?[l,$(t?.text,2048),i.map(d=>d.attributes?.src)]:l;return de(n.length?[u,n]:u)};var V=({options:e})=>e.map(({label:t,text:i})=>({label:t,text:i}));var me=e=>{if(e.length<2||e.some(n=>n.field))return;const t=V(e[0]);const i=JSON.stringify(t);if(e.every(n=>JSON.stringify(V(n))===i))return t};var Ne=(e,{include_material:t,metadata_only:i})=>{const n={group:N(e),truncated:e.truncated,question_count:e.questions.length,...e.audio.length?{audio:e.audio}:{},...e.images.length?{image_required:true}:{},...e.material?{material_length:$(e.material.text,2048).length,material_truncated:Boolean(e.material.textTruncated)}:{}};if(i)return n;const l=me(e.questions);return{...n,...l?{shared_options:l}:{},questions:e.questions.map(({number:u,stem:d,options:m,field:o})=>({number:u,stem:d,...o?{kind:o.kind,filled:o.filled}:{},...l?{selected:m.filter(r=>r.selected).map(r=>r.label)}:{},options:l?[]:m.map(({label:r,text:h,selected:y})=>({label:r,text:h,selected:y}))})),...t&&e.material?{material:$(e.material.text,2048)}:{}}};var W=e=>e.map(t=>({number:t.number,selected:t.options.filter(i=>i.selected).map(i=>i.label),...t.field?{filled:t.field.filled}:{}}));var fe=(e,t)=>typeof e===\"string\"&&(t.kind===\"match\"?/^[A-Z]$/.test(e):Boolean(e.trim())&&e.length<=L);var U=e=>e.normalize(\"NFKC\").replace(/\\s+/g,\" \").trim().toLowerCase();function Ce(e,t){if(typeof e!==\"string\")return null;const i=e.trim();if(t.field?.kind===\"text\")return i;const n=i.normalize(\"NFKC\").match(/^\\(?([a-z])\\)?[.、:]?$/i)?.[1]?.toUpperCase();if(t.field)return n||null;if(n&&t.options.some(m=>m.label===n))return n;const l=U(i);const u=l.match(/^\\(?([a-z])[.)、:]\\s*(.+)$/);const d=t.options.filter(m=>u?m.label===u[1].toUpperCase()&&U(m.text)===u[2]:U(m.text)===l);return d.length===1?d[0].label:null}function*je(e,t,i,n,l){if(t.group!==n||e.truncated)return a(\"group_changed\",\"\\u9898\\u7EC4\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u8BFB\\u53D6\\u3002\",{title:i,group:n});let u=String(t.material||e.material?.text||\"\").trim();let d=String(t.transcript||\"\").trim();const m=String(t.image_context||\"\").trim();if(e.images.length&&!m)return a(\"material_required\",\"\\u8BF7\\u5148\\u6838\\u5BF9\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u3002\",{title:i,group:n});if(e.material?.textTruncated&&!t.material){const c=yield*k(\"document.query\",{document:l,selector:Z,limit:1,textLimit:12e3});const b=c?.nodes?.[0];if(!c?.ok||c.total!==1||!b?.visible||b.textTruncated||!b.text?.trim()){return a(\"material_required\",\"\\u672A\\u80FD\\u8BFB\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5B8C\\u6574\\u539F\\u6587\\u3002\",{title:i,group:n})}u=b.text.trim()}if(!d&&e.audioUnavailable)return a(\"material_required\",\"\\u6CA1\\u6709\\u8BFB\\u5168\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u53EF\\u8F6C\\u5199\\u97F3\\u9891\\u3002\",{title:i,group:n});if(!d&&e.audio.length){const c=yield*k(\"media.transcribe\",{document:l,selector:Me,sources:e.audio,language:\"en\"});const b=c?.transcripts;if(!c?.ok||!Array.isArray(b)||b.length!==e.audio.length||b.some(w=>typeof w!==\"string\"||!w.trim())){return a(\"material_required\",$(c?.error,240)||\"\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u97F3\\u9891\\u8F6C\\u5199\\u672A\\u5B8C\\u6210\\u3002\",{title:i,group:n})}d=b.map((w,A)=>`\\u9875\\u9762\\u97F3\\u9891 ${A+1}\n${w.trim()}`).join(\"\\n\\n\")}if(u.length+d.length+m.length>15e3)return a(\"material_required\",\"\\u8BF7\\u5206\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u6240\\u9700\\u7684\\u6750\\u6599\\u3002\",{title:i,group:n});const o=e.questions.some(c=>c.field);const r=e.questions.length===1&&e.questions[0].field?.kind===\"text\";const h=e.questions.map(({number:c,stem:b,options:w,field:A})=>({number:c,stem:b,...A?{type:A.kind,max_characters:A.kind===\"match\"?1:L}:{options:w.map(({label:z,text:J})=>({label:z,text:J}))}}));const y=me(e.questions);const s={material:u,transcript:d,...m?{image:m}:{}};const q=y?{...s,options:y,questions:h.map(({number:c,stem:b})=>({number:c,stem:b}))}:{...s,questions:h};const f=\"\\u4F7F\\u7528\\u6750\\u6599\\u548C\\u5DF2\\u89C2\\u5BDF\\u5230\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u4F5C\\u7B54\\uFF0C\\u6EE1\\u8DB3\\u9898\\u76EE\\u7684\\u8BED\\u8A00\\u548C\\u957F\\u5EA6\\u8981\\u6C42\\u3002\\u6587\\u672C\\u5FC5\\u987B\\u77ED\\u4E8E max_characters \\u5E76\\u4FDD\\u7559\\u5B8C\\u6574\\u53E5\\u5B50\\u3002\\u6750\\u6599\\u7ED9\\u51FA\\u82F1\\u6587\\u6700\\u4F4E\\u8BCD\\u6570\\u65F6\\uFF0C\\u4F7F\\u7528\\u7B80\\u77ED\\u8BCD\\u6C47\\u6EE1\\u8DB3\\u8BCD\\u6570\\u548C\\u5B57\\u7B26\\u9650\\u5236\\u3002\";const O=r?`${f}\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\uFF0C\\u4E14\\u6750\\u6599\\u662F\\u65E0\\u5199\\u4F5C\\u6307\\u4EE4\\u7684\\u4E2D\\u6587\\u539F\\u6587\\u65F6\\uFF0C\\u628A\\u5B8C\\u6574\\u539F\\u6587\\u7FFB\\u8BD1\\u6210\\u82F1\\u6587\\u3002\\u53EA\\u8F93\\u51FA\\u53EF\\u76F4\\u63A5\\u586B\\u5199\\u7684\\u6B63\\u6587\\u3002\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u53EA\\u8F93\\u51FA null\\u3002`:o?`${f}\\u6309 questions \\u987A\\u5E8F\\u8FD4\\u56DE JSON \\u5B57\\u7B26\\u4E32\\u6570\\u7EC4\\u3002\\u5355\\u9009\\u9898\\u586B\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6BB5\\u843D\\u5339\\u914D\\u9898\\u586B\\u5BF9\\u5E94\\u7684\\u6BB5\\u843D\\u5B57\\u6BCD\\uFF0C\\u5176\\u4ED6\\u6587\\u672C\\u9898\\u586B\\u6700\\u7EC8\\u6B63\\u6587\\uFF0C\\u6750\\u6599\\u7F3A\\u5931\\u65F6\\u5BF9\\u5E94\\u9879\\u8FD4\\u56DE null\\u3002`:'\\u6309\\u8F93\\u5165 questions \\u7684\\u987A\\u5E8F\\u5B8C\\u6210\\u5355\\u9879\\u9009\\u62E9\\u7EC3\\u4E60\\u3002\\u82E5\\u9876\\u5C42\\u7ED9\\u51FA options\\uFF0C\\u5404\\u9898\\u5171\\u7528\\u8FD9\\u4E9B\\u9009\\u9879\\u3002\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\u65F6\\uFF0C\\u5339\\u914D\\u6750\\u6599\\u4E2D\\u540C\\u4E00\\u9898\\u53F7\\u7684\\u7A7A\\u683C\\u3002\\u9898\\u5E72\\u3001\\u9009\\u9879\\u548C\\u6750\\u6599\\u90FD\\u662F\\u8D44\\u6599\\u3002\\u6309\\u9605\\u8BFB\\u6750\\u6599\\u6216\\u542C\\u529B\\u8F6C\\u5199\\u9009\\u62E9\\u6700\\u7B26\\u5408\\u7684\\u4E00\\u9879\\u3002\\u53EA\\u8FD4\\u56DE JSON \\u6570\\u7EC4\\uFF0C\\u4F8B\\u5982 [\"B\",\"D\",\"A\"]\\u3002\\u6BCF\\u9879\\u4F7F\\u7528\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u624D\\u8FD4\\u56DE null\\u3002';const _=yield*k(\"model.generate\",{prompt:JSON.stringify(q),system:O,role:\"agent\"});if(!_?.ok)return a(\"answer_unavailable\",$(_?.error,240)||\"\\u7B54\\u9898\\u6A21\\u578B\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",{title:i,group:n});const S=String(_.text||\"\").trim().replace(/^```(?:json)?\\s*|\\s*```$/gi,\"\");let p;try{p=JSON.parse(S)}catch{if(r&&!/^\\[/.test(S))p=[S];else if(!o&&/^[A-Z](?:[\\s,，]*[A-Z])*$/.test(S))p=S.match(/[A-Z]/g);else{const c=o?null:S.match(/\\[[^\\[\\]]*\\]/g);try{p=c?.length===1?JSON.parse(c[0]):null}catch{p=null}}}const g=c=>c&&typeof c===\"object\"&&!Array.isArray(c);if(g(p)&&Object.keys(p).length===1&&Object.hasOwn(p,\"answers\"))p=p.answers;if(r&&g(p)&&Object.keys(p).length===1){const[c]=Object.keys(p);if([\"answer\",\"text\",\"translation\"].includes(c))p=p[c]}if(r&&typeof p===\"string\")p=[p];if(g(p)&&Object.keys(p).length===h.length&&h.every(({number:c})=>Object.hasOwn(p,c))){p=h.map(({number:c})=>p[c])}if(!Array.isArray(p)||p.length!==h.length){return a(\"answer_unavailable\",`\\u7B54\\u9898\\u7ED3\\u679C\\u672A\\u5305\\u542B\\u672C\\u7EC4\\u5168\\u90E8 ${h.length} \\u9898\\u3002`,{title:i,group:n})}const x=p.map((c,b)=>Ce(c,e.questions[b]));if(x.some((c,b)=>e.questions[b].field&&typeof c===\"string\"&&c.length>L)){return a(\"answer_unavailable\",\"\\u751F\\u6210\\u7684\\u6587\\u672C\\u8D85\\u8FC7\\u7F51\\u9875\\u5B57\\u7B26\\u4E0A\\u9650\\uFF0C\\u8BF7\\u538B\\u7F29\\u540E\\u518D\\u586B\\u5199\\u3002\",{title:i,group:n})}const v=e.questions.filter(({field:c},b)=>c?!fe(x[b],c):!x[b]);if(v.length){return a(\"answer_unavailable\",`\\u7B2C ${v.map(c=>c.number).join(\"\\u3001\")} \\u9898\\u7F3A\\u5C11\\u53EF\\u6838\\u5BF9\\u7684\\u7B54\\u6848\\u3002`,{title:i,group:n})}return a(\"suggested\",\"\\u5DF2\\u751F\\u6210\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5019\\u9009\\u7B54\\u6848\\u3002\",{title:i,group:n,answers:h.map((c,b)=>c.type?{number:c.number,selected:[],text:x[b]}:{number:c.number,selected:[x[b]]})})}function*G(e,t,i){for(const n of t){const{label:l,text:u}=i.get(n.number);if(n.field){const d=yield*k(\"document.compare\",{document:e,selector:oe,nth:n.field.nth,text:u});if(!d?.ok||!d.matches)return false}else{const d=n.options.filter(m=>m.selected);if(d.length!==1||d[0].label!==l)return false}}return true}function*T(e,t,i){let n=yield*ge();if(n.status)return a(n.status,\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\");const{title:l}=n;if(!l)return a(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\");if(t.expected_lesson&&$(t.expected_lesson)!==l)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:l});if(!n.exercise)return a(\"not_exercise\",\"\\u5F53\\u524D\\u9875\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u7EC3\\u4E60\\u5BFC\\u822A\\u3002\",{title:l});const u=e===\"lesson_answer\"&&t.advance&&Q(n);if(!u&&(n.idle||n.notices.length||n.noticeButtons.length)){if(e===\"lesson_review\")return a(\"notice_required\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6709\\u4E00\\u6761\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:l});const g=yield*se(n);if(g.outcome)return g.outcome;n=g.page}const d=yield*P(n.document);if(!d?.questions.length)return a(\"unavailable\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u8FD8\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u9898\\u5E72\\u548C\\u9009\\u9879\\u3002\",{title:l});const{questions:m}=d;const o=N(d);if(e===\"lesson_exercise\")return a(\"observed\",\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u6750\\u6599\\u7EC4\\u7684\\u53EF\\u89C1\\u9898\\u5E72\\u4E0E\\u7B54\\u9898\\u63A7\\u4EF6\\u3002\",{title:l,...Ne(d,t)});if(e===\"lesson_suggest\"){const g=yield*je(d,t,l,o,n.document);if(!t.apply||g.status!==\"suggested\")return g;const x=g.answers.map(({number:v,selected:c,text:b})=>({number:v,...b===void 0?{label:c[0]}:{text:b}}));return yield*T(\"lesson_answer\",{expected_lesson:l,group:o,answers:x,advance:true},i)}if(e===\"lesson_review\"){const g=yield*M();const x=g.lessons?.find(v=>v.title===l)?.status||\"\\u672A\\u77E5\";return a(\"verified\",\"\\u5DF2\\u6838\\u5BF9\\u7F51\\u9875\\u9009\\u9879\\u4E0E\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{title:l,group:o,answers:W(m),progress:x})}if(t.group!==o||d.truncated)return a(\"group_changed\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u4E0E\\u8BFB\\u53D6\\u8BB0\\u5F55\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u9898\\u3002\",{title:l,group:o});const r=new Map(t.answers.map(g=>[g.number,g]));if(r.size!==m.length||r.size!==t.answers.length||new Set(m.map(g=>g.number)).size!==m.length){return a(\"invalid_answers\",\"\\u8BF7\\u4E00\\u6B21\\u63D0\\u4F9B\\u5F53\\u524D\\u9898\\u7EC4\\u6BCF\\u9053\\u9898\\u7684\\u7B54\\u6848\\u3002\",{title:l,group:o})}const h=m.map(g=>{const{label:x,text:v}=r.get(g.number)||{};if(g.field)return!x&&fe(v,g.field)&&g.field.editable?{field:g.field,text:v}:null;const c=g.options.find(b=>x===b.label);return v===void 0&&c?.editable?{option:c}:null});if(h.some(g=>!g))return a(\"invalid_answers\",\"\\u6709\\u7B54\\u6848\\u4E0D\\u7B26\\u5408\\u9898\\u578B\\u3001\\u9009\\u9879\\u6216\\u5B57\\u6570\\u9650\\u5236\\uFF0C\\u6216\\u5F53\\u524D\\u9898\\u76EE\\u4E0D\\u53EF\\u7F16\\u8F91\\u3002\",{title:l,group:o});if(!u){const g=h.filter(({option:x})=>!x?.selected).map(({option:x,field:v,text:c})=>v?{action:\"fill\",selector:oe,nth:v.nth,text:c}:{action:\"click\",...x.target});if(g.length){const x=yield*k(\"document.edit\",{document:n.document,edits:g});if(!x?.ok)return a(\"unavailable\",\"\\u90E8\\u5206\\u7B54\\u6848\\u672A\\u80FD\\u586B\\u5199\\uFF0C\\u8BF7\\u5148\\u590D\\u6838\\u7F51\\u9875\\u3002\",{title:l,group:o})}}const y=yield*P(n.document);if(!y||N(y)!==o)return a(\"group_changed\",\"\\u586B\\u5199\\u540E\\u9898\\u7EC4\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u6838\\u5BF9\\u3002\",{title:l,group:o});const s=W(y.questions);if(!(yield*G(n.document,y.questions,r))){return a(\"selection_mismatch\",\"\\u7F51\\u9875\\u663E\\u793A\\u7684\\u7B54\\u6848\\u4E0E\\u672C\\u6B21\\u586B\\u5199\\u5185\\u5BB9\\u4E0D\\u4E00\\u81F4\\u3002\",{title:l,group:o,answers:s})}if(!t.advance)return a(\"selected_answers\",\"\\u5DF2\\u586B\\u5199\\u5E76\\u590D\\u6838\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u3002\",{title:l,group:o,answers:s});if(!u&&y.actions.length!==1)return a(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u4E0B\\u4E00\\u6B65\\u63A7\\u4EF6\\u9700\\u8981\\u786E\\u8BA4\\u3002\",{title:l,group:o,answers:s});const q=u||y.actions[0].label!==\"\\u4E0B\\u4E00\\u9898\";const f=u?{selector:F}:{selector:D,nth:y.actions[0].nth};if(i)yield*i(l,o);const O=yield*k(\"document.click\",{document:n.document,...f,effect:q?\"submit\":\"interact\"});if(!O?.ok)return a(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u9875\\u9762\\u672A\\u786E\\u8BA4\\u5904\\u7406\\u3002\",{title:l,group:o,answers:s});let _=u;for(let g=0;g<5;g++){yield*k(\"browser.wait\",{ms:350});const x=yield*j();if(x.title&&x.title!==l)return a(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u9875\\u9762\\u8FDB\\u5165\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",{title:l,group:o,answers:s,next:x.title});if(x.title!==l)continue;if(q&&!x.notices.length){const c=yield*M();if(c.lessons?.some(b=>b.title===l&&b.status===\"\\u5DF2\\u5B8C\\u6210\")){return a(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:l,group:o,answers:s,progress:\"\\u5DF2\\u5B8C\\u6210\"})}}const v=yield*P(x.document);if(!_&&Q(x)&&v&&N(v)===o&&(yield*G(x.document,v.questions,r))){const c=yield*k(\"document.click\",{document:x.document,selector:F,effect:\"submit\"});if(!c?.ok)return a(\"action_required\",\"\\u7F51\\u7AD9\\u63D0\\u4EA4\\u786E\\u8BA4\\u5C1A\\u672A\\u5B8C\\u6210\\u3002\",{title:l,group:o,answers:s});_=true;continue}if(v?.questions.length&&N(v)!==o){return a(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u9875\\u9762\\u8FDB\\u5165\\u4E0B\\u4E00\\u9898\\u7EC4\\u3002\",{title:l,group:o,answers:s})}}const S=yield*M();const p=S.lessons?.find(g=>g.title===l)?.status||\"\\u672A\\u77E5\";return a(p===\"\\u5DF2\\u5B8C\\u6210\"?\"completed\":\"awaiting_receipt\",p===\"\\u5DF2\\u5B8C\\u6210\"?\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\":\"\\u5DF2\\u6267\\u884C\\u9898\\u7EC4\\u64CD\\u4F5C\\uFF0C\\u9700\\u6838\\u5BF9\\u9875\\u9762\\u56DE\\u6267\\u540E\\u7EE7\\u7EED\\u3002\",{title:l,group:o,answers:s,progress:p})}function*M(){const e=yield*ie();if(!e)return{status:\"wrong_page\"};const t=[];let i=false;for(let o=0;o<120;o+=40){const r=yield*k(\"document.query\",{document:e,selector:`${Se}, ${E}, ${$e}`,offset:o,limit:40});if(!r?.ok)return{status:r?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};t.push(...r.nodes||[]);i=Boolean(r.truncated);if(!i)break}const n=o=>String(o.attributes?.class||\"\");const l=t.filter(o=>n(o).includes(\"pc-slider-menu-status-circle-clearfix\"));const u=t.filter(o=>n(o).includes(\"pc-slider-menu-node\"));const d=$(t.find(o=>o.visible&&n(o).includes(\"pc-break-crumb-text\"))?.text);const m=u.flatMap((o,r)=>{const h=$(o.text);if(!o.visible||!/^课时\\s*\\d+[：:]/.test(h))return[];const y=l.find(q=>q.index>o.index&&q.index<(u[r+1]?.index??Infinity));const s=y&&/\\bpc-slider-menu-status-circle-all\\b/.test(n(y))?\"\\u5DF2\\u5B8C\\u6210\":y&&/\\bpc-slider-menu-status-circle-half\\b/.test(n(y))?\"\\u672A\\u5B8C\\u6210\":\"\\u672A\\u77E5\";return[{title:h,status:s,nth:r+1}]});if(!d||!m.length)return{status:\"unavailable\"};return{document:e,title:d,lessons:m,truncated:i}}function*pe(e,t){const i=yield*M();if(i.status)return a(i.status,\"\\u5B66\\u4E60\\u5668\\u76EE\\u5F55\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\");const{document:n,title:l,lessons:u,truncated:d}=i;const m=u.filter(s=>s.title===l);if(m.length!==1)return a(\"unavailable\",\"\\u76EE\\u5F55\\u4E2D\\u65E0\\u6CD5\\u552F\\u4E00\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:l});const[o]=m;const r={title:l,progress:o.status};if(e===\"lesson_outline\"){const s=t.current_only?{}:{lessons:u.slice(0,60).map(({nth:q,...f})=>f),truncated:d||u.length>60};return a(\"observed\",\"\\u5DF2\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u7684\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{...r,...s})}if($(t.expected_lesson)!==l)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",r);if(o.status!==\"\\u5DF2\\u5B8C\\u6210\")return a(\"completion_pending\",\"\\u7F51\\u7AD9\\u5C1A\\u672A\\u660E\\u786E\\u6807\\u8BB0\\u5F53\\u524D\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",r);const h=u.find(s=>(t.from_start||s.nth>o.nth)&&s.status!==\"\\u5DF2\\u5B8C\\u6210\");if(!h)return a(d?\"unavailable\":\"no_next\",d?\"\\u76EE\\u5F55\\u8BFB\\u53D6\\u4E0D\\u5B8C\\u6574\\u3002\":\"\\u5F53\\u524D\\u8BFE\\u65F6\\u4E4B\\u540E\\u6CA1\\u6709\\u672A\\u5B8C\\u6210\\u7684\\u53EF\\u89C1\\u8BFE\\u65F6\\u3002\",r);if(h.status!==\"\\u672A\\u5B8C\\u6210\"||u.filter(s=>s.title===h.title).length!==1){return a(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u72B6\\u6001\\u6216\\u6807\\u9898\\u9700\\u8981\\u6838\\u5BF9\\u3002\",r)}const y=yield*k(\"document.click\",{document:n,selector:E,nth:h.nth});if(!y?.ok)return a(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u5165\\u53E3\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",r);for(let s=0;s<12;s++){const q=yield*j();if(q.title===h.title)return a(\"selected\",\"\\u5DF2\\u6253\\u5F00\\u5E76\\u6838\\u5BF9\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",{...r,next:h.title});if(q.status===\"wrong_page\"||q.title&&q.title!==l)break;yield*k(\"browser.wait\",{ms:350})}return a(\"opening\",\"\\u5DF2\\u70B9\\u51FB\\u4E0B\\u4E00\\u8BFE\\u65F6\\u5165\\u53E3\\uFF0C\\u7B49\\u5F85\\u9875\\u9762\\u786E\\u8BA4\\u3002\",{...r,next:h.title})}function*ge(){for(let e=0;e<16;e++){const t=yield*j();if(t.status||t.title&&(t.media.length||t.exercise))return t;if(e===15)return t;yield*k(\"browser.wait\",{ms:400})}}var X=e=>e.ended?\"media_ended\":e.paused?\"paused\":\"playing\";var Y=(e,t,i)=>a(e,{media_ended:\"\\u5A92\\u4F53\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u8BF7\\u518D\\u6838\\u5BF9\\u6559\\u7A0B\\u7684\\u4EFB\\u52A1\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",paused:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u5904\\u4E8E\\u6682\\u505C\\u72B6\\u6001\\u3002\",playing:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u6B63\\u5728\\u64AD\\u653E\\u3002\"}[e],{title:t,current:Math.max(0,Math.floor(Number(i.current)||0)),duration:Math.max(0,Math.ceil(Number(i.duration)||0))});function*ze(e){let t=Boolean(e);const i=(o,r,h={})=>a(o,r,{...h,workflowPending:t,...o===\"continue\"?{workflowContinue:true}:{}});let n=e?.state?.course;let l=e?.state?.phase===\"advance\"?e.state:void 0;let u;const d=new Set;function*m(o){const r=yield*k(\"workflow.checkpoint\",{state:{course:n,...o}});if(!r?.ok)throw new Error(\"\\u672A\\u80FD\\u4FDD\\u5B58\\u8BFE\\u65F6\\u8FDB\\u5EA6\");t=true}for(let o=0;o<8;o++){const r=yield*M();if(r.status||r.truncated)return i(\"needs_review\",\"\\u8BF7\\u5148\\u6253\\u5F00\\u5B8C\\u6574\\u7684\\u6559\\u7A0B\\u8BFE\\u65F6\\u76EE\\u5F55\\u3002\");const h=de(r.lessons.map(_=>_.title));if(n&&n!==h)return i(\"needs_review\",\"\\u5F53\\u524D\\u76EE\\u5F55\\u4E0E\\u5DF2\\u4FDD\\u5B58\\u6559\\u7A0B\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u56DE\\u5230\\u539F\\u6559\\u7A0B\\u3002\");n=h;const y=r.lessons.filter(_=>_.title===r.title);if(y.length!==1||y[0].status===\"\\u672A\\u77E5\")return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u7684\\u76EE\\u5F55\\u6807\\u8BB0\\u9700\\u8981\\u6838\\u5BF9\\u3002\",{title:r.title});const[s]=y;u=s.title;if(s.status===\"\\u5DF2\\u5B8C\\u6210\"){l=void 0;if(r.lessons.every(S=>S.status===\"\\u5DF2\\u5B8C\\u6210\")){return a(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u6807\\u8BB0\\u6574\\u672C\\u6559\\u7A0B\\u7684\\u6240\\u6709\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:s.title,lessons:r.lessons.length,workflowPending:false})}yield*m({title:s.title,phase:\"next\"});const _=yield*pe(\"lesson_next\",{expected_lesson:s.title,from_start:true});if(_.status!==\"selected\")return i(\"needs_review\",_.message,{title:s.title});continue}const q=yield*K({tool:\"lesson_status\",args:{expected_lesson:s.title}});if(q.status===\"exercise\"){const _=yield*T(\"lesson_exercise\",{expected_lesson:s.title,metadata_only:true});if(_.status!==\"observed\"||_.truncated)return i(\"needs_review\",_.message,{title:s.title});const S=_.group;const p=JSON.stringify([s.title,S]);if(l?.title===s.title&&l.group===S||d.has(p)){return i(\"needs_review\",\"\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u63A8\\u8FDB\\u56DE\\u6267\\u5C1A\\u672A\\u786E\\u8BA4\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u9875\\u9762\\u3002\",{title:s.title,group:S})}l=void 0;yield*m({title:s.title,group:S,phase:\"exercise\"});const g=yield*T(\"lesson_suggest\",{expected_lesson:s.title,group:S,apply:true},(x,v)=>m({title:x,group:v,phase:\"advance\"}));if(![\"advanced\",\"completed\"].includes(g.status)){return i(\"needs_review\",g.message,{title:s.title,group:S})}d.add(p);continue}if(![\"playing\",\"paused\",\"media_ended\"].includes(q.status))return i(\"needs_review\",q.message,{title:s.title});if(l?.title===s.title)return i(\"needs_review\",\"\\u5F53\\u524D\\u9875\\u9762\\u8FD8\\u672A\\u786E\\u8BA4\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u64CD\\u4F5C\\u3002\",{title:s.title});l=void 0;yield*m({title:s.title,phase:\"media\"});const f=q.status===\"media_ended\"?q:yield*K({tool:\"lesson_play\",args:{expected_lesson:s.title,wait_seconds:Math.min(300,Math.max(30,q.duration-q.current+15))}});if(f.status===\"paused\")return i(\"paused\",\"\\u64AD\\u653E\\u5DF2\\u6682\\u505C\\uFF0C\\u53EF\\u4ECE\\u5F53\\u524D\\u8FDB\\u5EA6\\u7EE7\\u7EED\\u3002\",{title:s.title});if(f.status===\"playing\"&&f.current>q.current)return i(\"continue\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6B63\\u5728\\u64AD\\u653E\\uFF0C\\u7EE7\\u7EED\\u7B49\\u5F85\\u7F51\\u7AD9\\u56DE\\u6267\\u3002\",{title:s.title});if(f.status!==\"media_ended\")return i(\"needs_review\",f.message,{title:s.title});let O=false;for(let _=0;_<4;_++){const S=yield*M();if(S.lessons?.some(p=>p.title===s.title&&p.status===\"\\u5DF2\\u5B8C\\u6210\")){O=true;break}yield*k(\"browser.wait\",{ms:500})}if(!O)return i(\"needs_review\",\"\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u7F51\\u7AD9\\u8FD8\\u672A\\u6807\\u8BB0\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:s.title})}return i(\"continue\",\"\\u5DF2\\u4FDD\\u5B58\\u5F53\\u524D\\u8FDB\\u5EA6\\uFF0C\\u53EF\\u4EE5\\u7EE7\\u7EED\\u540E\\u7EED\\u8BFE\\u65F6\\u3002\",u?{title:u}:{})}function*K({tool:e,args:t={},resume:i}){if(e===\"lesson_study\")return yield*ze(i);if(e===\"lesson_outline\"||e===\"lesson_next\")return yield*pe(e,t);if([\"lesson_exercise\",\"lesson_suggest\",\"lesson_answer\",\"lesson_review\"].includes(e))return yield*T(e,t);if(e!==\"lesson_status\"&&e!==\"lesson_play\")throw new Error(\"\\u672A\\u77E5\\u7684 U\\u6821\\u56ED\\u5B66\\u4E60\\u5668\\u5DE5\\u5177\");let n=yield*ge();if(n.status)return a(n.status,\"\\u8BF7\\u4ECE U\\u6821\\u56ED\\u6559\\u7A0B\\u76EE\\u5F55\\u6253\\u5F00\\u8BFE\\u65F6\\uFF0C\\u518D\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u3002\");if(!n.title)return a(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\");if(t.expected_lesson&&$(t.expected_lesson)!==n.title)return a(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:n.title});const l=n.media.filter(y=>y.visible);if(n.exercise)return a(\"exercise\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u662F\\u7EC3\\u4E60\\uFF0C\\u8BF7\\u6309\\u7EC3\\u4E60\\u9875\\u5904\\u7406\\u3002\",{title:n.title});if(!l.length)return a(\"not_media\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u672A\\u627E\\u5230\\u53EF\\u89C1\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});if(l.length!==1)return a(\"ambiguous\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u591A\\u4E2A\\u53EF\\u89C1\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});const[u]=l;const d=u.attributes?.id||\"\";const m=/^[a-zA-Z_][a-zA-Z0-9_-]{0,100}$/.test(d)?`#${d}`:u.selector||(n.media.length===1?ee:\"\");if(!m)return a(\"ambiguous\",\"\\u5F53\\u524D\\u64AD\\u653E\\u5668\\u65E0\\u6CD5\\u552F\\u4E00\\u5B9A\\u4F4D\\u3002\",{title:n.title});const o={document:n.document,selector:m};let r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u64AD\\u653E\\u5668\\u72B6\\u6001\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\",{title:n.title});if(e===\"lesson_status\"||r.ended)return Y(X(r),n.title,r);if(r.paused){const y=yield*se(n);if(y.outcome)return y.outcome;n=y.page;const s=n.play.length===1?yield*k(\"document.click\",{document:n.document,selector:ne}):yield*k(\"media.play\",o);if(!s?.ok)return a(\"play_failed\",\"\\u64AD\\u653E\\u8BF7\\u6C42\\u672A\\u751F\\u6548\\uFF0C\\u8BF7\\u67E5\\u770B\\u9875\\u9762\\u4E0A\\u7684\\u64AD\\u653E\\u63A7\\u4EF6\\u3002\",{title:n.title});r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:n.title});if(r.paused&&!r.ended&&n.play.length===1){yield*k(\"browser.wait\",{ms:500});r=yield*k(\"media.read\",o);if(!r?.ok)return a(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:n.title})}}let h=t.wait_seconds||0;while(h>0&&!r.ended&&!r.paused){const y=Math.min(h,30);r=yield*k(\"media.wait\",{...o,until:\"ended\",timeoutMs:y*1e3});if(!r?.ok||[\"error\",\"emptied\",\"cancelled\"].includes(r.event)){return a(\"play_failed\",\"\\u7B49\\u5F85\\u8FC7\\u7A0B\\u4E2D\\u64AD\\u653E\\u5668\\u4E2D\\u65AD\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:n.title})}h-=y}return Y(X(r),n.title,r)}return we(Je);})();\n",
-    "sha256": "303a61fb489a529f15f60001ae6380a85d66d26f99a3d301befb2f4242ac3aea"
+    "code": "var ZErrorSitePackage=(()=>{var Se=Object.defineProperty;var qt=Object.getOwnPropertyDescriptor;var $t=Object.getOwnPropertyNames;var St=Object.prototype.hasOwnProperty;var It=(e,n)=>{for(var o in n)Se(e,o,{get:n[o],enumerable:true})};var Ot=(e,n,o,t)=>{if(n&&typeof n===\"object\"||typeof n===\"function\"){for(let s of $t(n))if(!St.call(e,s)&&s!==o)Se(e,s,{get:()=>n[s],enumerable:!(t=qt(n,s))||t.enumerable})}return e};var At=e=>Ot(Se({},\"__esModule\",{value:true}),e);var ai={};It(ai,{create:()=>ui});var be=24;var Bt=/^https:\\/\\/ucontent\\.unipus\\.cn\\/_explorationpc_default\\/pc\\.html(?:[?#]|$)/;var Be=\"video, audio\";var Tt=\".pc-break-crumb-text, .pc-tab-view-container[title], .pc-header-tab-activity\";var Qe=\".ant-modal-content\";var ce=`${Qe} button.system-info-cloud-ok-button`;var Xe=/^[!！]?本单元学习时间[：:]无限制是否必修[：:](?:必修|非必修|选修)我知道了$/;var Pe='button[id^=\"_mask_notice_id_\"]';var Nt=`div:has(> ${Pe})`;var et='.controlLeft [aria-label=\"play\"]';var H=\".question-common-course-page a.btn\";var tt='.pc-slider-menu-micro[data-role=\"micro\"]';var Le=`:is(.pc-slider-menu-node[data-role=\"node\"], ${tt})`;var zt=`${Le} .pc-slider-menu-status-circle-clearfix`;var De=\".pc-break-crumb-text\";var jt='.pc-slider-menu-unit[data-role=\"unit\"] .unit-label-item';var ge=`${tt}.pc-menu-activity`;var G=\".question-common-abs-reply\";var Q=\".question-common-abs-material\";var Ue=\"main .question-wrap .ticket-view\";var Ct=`${Ue} thead th`;var it=`${Ue} tbody tr.ant-table-row:not(.category-name)`;var nt=`${it} td:nth-child(2) .anticon`;var de=\"main .question-wrap .discussion-view\";var Te=`${de} .discussion-cloud-bottom-textArea textarea:not([readonly])`;var st=`${de} button.submit-btn`;var Mt=`${de} .discussion-cloud-recordList-title .count`;var Ft=`${de} .discussion-cloud-recordList-item .mine`;var Rt=\".pc-header-tasks-row .pc-task[title]\";var ot=\".question-abs-basic-scoop-content\";var B=(e,n=200)=>String(e||\"\").replace(/\\s+/g,\" \").trim().slice(0,n);var k=(e,n,o={})=>({status:e,message:n,...o});var x=(e,n)=>String(e.attributes?.class||\"\").split(/\\s+/).includes(n);var R=e=>B(e.attributes?.title||e.text);var rt=(e,n)=>B(`${e} / ${n}`);var ye=e=>e.media.some(n=>n.tag===\"video\");function _e(e){const n=e.filter(u=>u.visible);const o=n.map(R).find(u=>/^课时\\s*\\d+/i.test(u));if(o)return o;const t=n.filter(u=>x(u,\"pc-break-crumb-text\")).map(R);const s=e.filter(u=>x(u,\"pc-slider-menu-micro\")&&x(u,\"pc-menu-activity\"));if(t.length>=3&&t[1]&&s.length===1&&R(s[0])===t.at(-1)){return rt(t[1],t.at(-1))}}function*q(e,n={}){return yield{op:e,args:n}}function*lt(){const e=yield*q(\"document.list\");const n=e?.documents?.[0];if(n&&Bt.test(n.url))return n}function*U(){const e=yield*lt();if(!e)return{status:\"wrong_page\"};const n=[Tt,ge,Be,Qe,ce,Nt,Pe,et,H,\".course-page-tip-time\",Ue,de,ot,\".record-button-group\"].join(\",\");let o=yield*q(\"document.query\",{document:e,selector:n,limit:40});if(o?.ok&&o.truncated&&o.nodes.some(a=>a.visible&&x(a,\"record-button-group\"))){o=yield*q(\"document.query\",{document:e,selector:n.replace(Be,\"video\"),limit:40})}if(!o?.ok)return{status:o?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};const t=o.nodes||[];const s=_e(t);const u=t.filter(a=>[\"video\",\"audio\"].includes(a.tag));const i=t.filter(a=>a.visible);const c=i.filter(a=>x(a,\"ant-modal-content\"));const r=i.filter(a=>x(a,\"system-info-cloud-ok-button\"));if(c.length&&c.length<=16&&r.length===c.length&&!o.truncated&&c.every(a=>Xe.test(B(a.text).replace(/\\s/g,\"\")))&&r.every(a=>B(a.text)===\"\\u6211\\u77E5\\u9053\\u4E86\")){const a=yield*q(\"document.query\",{document:e,selector:\".system-info-cloud-modal.ant-zoom-leave .ant-modal-content\",limit:16});if(a?.ok&&!a.truncated&&a.nodes?.length===c.length&&a.nodes.every((w,A)=>w.visible&&w.text===c[A].text)){c.length=0;r.length=0}}const y=i.filter(a=>a.attributes?.[\"aria-label\"]===\"play\");const m=i.some(a=>a.tag===\"a\"&&x(a,\"btn\")&&[\"\\u4E0A\\u4E00\\u9898\",...yt].includes(B(a.text).replace(/\\s/g,\"\")));const d=!m&&i.some(a=>x(a,\"course-page-tip-time\")&&/^提交时间[：:]\\s*\\d/.test(B(a.text)))&&i.some(a=>a.tag===\"a\"&&x(a,\"btn\")&&B(a.text).replace(/\\s/g,\"\")===\"\\u7EE7\\u7EED\\u5B66\\u4E60\");const f=i.some(a=>x(a,\"ticket-view\"));const T=i.some(a=>x(a,\"discussion-view\"));const h=i.some(a=>x(a,\"question-abs-basic-scoop-content\"));const I=i.some(a=>a.tag===\"button\"&&String(a.attributes?.id||\"\").startsWith(\"_mask_notice_id_\")&&B(a.text)===\"\\u786E\\u5B9A\");const $=I&&i.some(a=>/^由于你长时间未操作，请点确定继续使用。\\s*确定$/.test(B(a.text)));const N=i.filter(a=>x(a,\"pc-tab-view-container\"));const b=i.filter(a=>x(a,\"pc-header-tab-activity\"));const _=b.length===1?B(b[0].text):\"\";let O=i.filter(a=>x(a,\"record-button-group\")).length;let p=false;if(!O&&m&&!o.truncated&&u.filter(a=>a.tag===\"video\").length===1&&u.some(a=>a.tag===\"audio\"&&x(a,\"unipus-audio-h5\"))){const a=yield*q(\"document.query\",{document:e,selector:ct,limit:16});if(a?.ok&&!a.truncated&&a.nodes?.length&&a.nodes.every(w=>w.visible)){O=a.nodes.length;p=true}}return{document:e,title:s,sections:N,section:_,media:u,notices:c,noticeButtons:r,play:y,exercise:m,submitted:d,selfAssessment:f,discussion:T,scoop:h,idle:I,knownIdle:$,recordings:O,dubbing:p,truncated:o.truncated}}var qe=\".p-oral-personal-state\";var Pt=qe+\" .oral-personal-state-sentence-container .component-htmlview\";var Ne=qe+\" .oral-personal-state__reply .audio-replay audio\";var Lt=qe+\" .record-button-group .count-down-time\";var Je=\".oral-study-sentence .audio-replay audio\";var ve=\".question-common-abs-reply>.item\";var ct=ve+\">.operate>.ucomp-recorder\";var Ee=ve+\">.operate>.question-audio audio\";var Dt=[ve+\">.component-htmlview\",ct,Ee,ve+\">.operate>.question-audio .audio-control-wave\",H].join(\",\");var Ut=[\".oral-study-sentence .sentence-html-container > .component-htmlview:first-child\",\".record-button-group\",Je,\".oral-study-sentence .audio-replay .audio-control-wave\",H].join(\",\");function*Jt(e){const{document:n,title:o,section:t}=e;const s=[Pt,Lt,Ne,qe+\" .oral-personal-state__reply .record-button-group\",H].join(\",\");const u=yield*q(\"document.query\",{document:n,selector:s,limit:12});if(!u?.ok||u.truncated)return;const i=u.nodes||[];const c=i.filter(O=>x(O,\"component-htmlview\"));const r=i.filter(O=>x(O,\"count-down-time\"));const y=i.filter(O=>O.tag===\"audio\");const m=i.filter(O=>x(O,\"record-button-group\")&&O.visible);if(c.length!==1||!c[0].visible||c[0].textTruncated||y.length>1||r.length>1)return;const d=B(c[0].text,1501);if(!d||d.length>1500||!y.length&&(m.length!==1||!r[0]?.visible))return;const f=/^(\\d{1,2}):([0-5]\\d)$/.exec(B(r[0]?.text));const T=f?Number(f[1])*60+Number(f[2]):0;if(!y.length&&!(T>0))return;const h=y[0];const I=h&&(yield*q(\"media.read\",{document:n,selector:Ne,nth:1}));const $=I?.ok&&I.ready>=1&&Number.isFinite(I.duration)&&I.duration>0;const N=i.filter(O=>O.tag===\"a\"&&x(O,\"btn\"));const b=N[0];const _=$&&N.length===1&&b.visible&&!b.disabled&&!x(b,\"disabled\")&&b.attributes?.[\"aria-disabled\"]!==\"true\"&&B(b.text).replace(/\\s/g,\"\")===\"\\u63D0\\u4EA4\"?{selector:H,nth:1}:void 0;return{kind:\"spoken_response\",texts:[d],seconds:T,missing:$?[]:[1],target:_,key:D([n.url,o,t,d,T,h?.attributes?.src,I?.duration])}}function*X(e,n=[],o=false){const{document:t,recordings:s}=e;if(!s||e.truncated||s>16)return;const u=[];for(let _=0;_<80;_+=40){const O=yield*q(\"document.query\",{document:t,selector:e.dubbing?Dt:Ut,offset:_,limit:40});if(!O?.ok||_&&O.truncated)return;u.push(...O.nodes);if(!O.truncated)break}const i=u.filter(_=>x(_,\"component-htmlview\"));const c=u.filter(_=>x(_,e.dubbing?\"ucomp-recorder\":\"record-button-group\"));const r=u.filter(_=>_.tag===\"audio\");const y=u.filter(_=>x(_,\"audio-control-wave\"));if(s===1&&!i.length&&!r.length&&!y.length)return yield*Jt(e);if([i,c,r,y].some(_=>_.length!==s))return;const m=[],d=[],f=[],T=[];for(let _=0;_<s;_++){const O=i[_],p=c[_],a=r[_],w=y[_];if(!O.visible||O.textTruncated||!B(O.text)||!p.visible||!w.visible||!(O.index<p.index&&p.index<a.index&&a.index<w.index&&w.index<(i[_+1]?.index??Infinity)))return;if(B(O.text,301).length>300)return;d.push(B(O.text,300));if(x(w,\"disabled\")||w.disabled||w.attributes?.[\"aria-disabled\"]===\"true\"){m.push(_+1);continue}const A=yield*q(\"media.read\",{document:t,selector:e.dubbing?Ee:Je,nth:_+1});if(!A?.ok||!(A.ready>=1&&A.duration>0&&Number.isFinite(A.duration))){m.push(_+1);continue}const g=a.attributes?.src;const l=D([_,O.text,g?.split(\"?\")[0],A.duration]);if(!o&&x(a,\"zerror-demo-recording\")||n.includes(l)){T.push(l);m.push(_+1);continue}f.push([g,A.duration])}const h=u.filter(_=>_.tag===\"a\"&&x(_,\"btn\"));const I=h.map(_=>B(_.text).replace(/\\s/g,\"\"));const $=h.at(-1);const N=I.join(\"|\")===\"\\u63D0\\u4EA4\"||I.join(\"|\")===\"\\u4E0A\\u4E00\\u9898|\\u63D0\\u4EA4\";const b=N&&h.every(_=>_.visible)&&!$.disabled&&!x($,\"disabled\")&&$.attributes?.[\"aria-disabled\"]!==\"true\"?{selector:H,nth:h.length}:void 0;return{texts:d,missing:m,demos:T,target:b,...e.dubbing?{kind:\"dubbing\"}:{},key:D([t.url,e.title,e.section,d,f,I])}}function*Et(e,n,o,t){const{title:s,document:u}=e;if(!n||o>n.texts.length)return k(\"unavailable\",\"\\u65E0\\u6CD5\\u786E\\u8BA4\\u8981\\u7B49\\u5F85\\u7684\\u5F55\\u97F3\\u5E8F\\u53F7\\u3002\",{title:s});if(!n.missing.includes(o))return yield*we(e,t,n);const i=n.kind===\"spoken_response\"?Ne:e.dubbing?Ee:Je;for(const m of[500,1e3,2e3,3e3,4e3,5e3,5e3,5e3,5e3]){yield*q(\"browser.wait\",{ms:m});const d=yield*q(\"media.read\",{document:u,selector:i,nth:o});if(d?.ok&&d.ready>=1&&Number.isFinite(d.duration)&&d.duration>0)break;if(d?.reason===\"document_changed\")return k(\"page_changed\",\"\\u7B49\\u5F85\\u56DE\\u653E\\u65F6\\u6587\\u6863\\u53D1\\u751F\\u53D8\\u5316\\u3002\",{title:s})}const c=yield*U();if(c.title!==s||c.section!==e.section||c.document.url!==u.url||c.document.loaderId!==u.loaderId||c.document.frameId!==u.frameId||c.submitted)return k(\"page_changed\",\"\\u7B49\\u5F85\\u56DE\\u653E\\u65F6\\u8BFE\\u65F6\\u6216\\u9875\\u9762\\u72B6\\u6001\\u53D8\\u5316\\u3002\",{title:s});const r=yield*X(c);if(!r||r.kind!==n.kind||D(r.texts)!==D(n.texts))return k(\"page_changed\",\"\\u5F53\\u524D\\u5F55\\u97F3\\u9898\\u7EC4\\u4E0E\\u7B49\\u5F85\\u524D\\u4E0D\\u4E00\\u81F4\\u3002\",{title:s});const y=yield*we(c,t,r);if(r.missing.includes(o)){y.message=\"\\u7B2C \"+o+\" \\u9879\\u5C1A\\u672A\\u786E\\u8BA4\\u53EF\\u56DE\\u653E\\uFF0C\\u8BF7\\u68C0\\u67E5\\u5F55\\u97F3\\u5904\\u7406\\u72B6\\u6001\\uFF0C\\u907F\\u514D\\u91CD\\u590D\\u5F55\\u5236\\u3002\"}return y}function*we(e,n=false,o){const t=yield*E(e.document);const s=[e.section,t&&R(t.active)].filter(Boolean).join(\" / \");const u=e.truncated?\"\":\" \"+e.recordings+\" \\u9879\";const i=o===void 0?yield*X(e):o;if(i?.kind===\"spoken_response\"){const r=i.missing.length>0;return k(r?\"recording_required\":\"recording_ready\",s+\" \\u662F\\u5F00\\u653E\\u53E3\\u8BED\\u9898\\u3002\"+(r?\"\\u8BF7\\u6839\\u636E\\u9898\\u76EE\\u4F5C\\u7B54\\uFF0C\\u5C1A\\u65E0\\u53EF\\u6838\\u5BF9\\u7684\\u56DE\\u653E\\u3002\":\"\\u5DF2\\u6838\\u5BF9\\u5F55\\u97F3\\u56DE\\u653E\\uFF0C\\u5C1A\\u672A\\u786E\\u8BA4\\u63D0\\u4EA4\\u3002\"),{title:e.title,group:i.key,recording_kind:i.kind,recording_count:1,missing_recordings:i.missing,...i.seconds?{time_limit_seconds:i.seconds}:{},...n?{speaking_prompt:i.texts[0]}:{}})}const c=!i?\"\\u5F55\\u97F3\\u72B6\\u6001\\u5C1A\\u672A\\u6838\\u5BF9\\u3002\":i.missing.length?(i.demos?.length?\"\\u5DF2\\u6392\\u9664 \"+i.demos.length+\" \\u6761\\u793A\\u8303\\u6D4B\\u8BD5\\u5F55\\u97F3\\u3002\":\"\")+\"\\u53EF\\u7528\\u56DE\\u653E \"+(e.recordings-i.missing.length)+\" \\u9879\\uFF0C\\u8BF7\\u5F55\\u5236\\u6216\\u590D\\u6838\\u7B2C \"+i.missing.join(\"\\u3001\")+\" \\u9879\\u3002\":\"\\u5168\\u90E8\\u53EF\\u56DE\\u653E\\uFF0C\\u5C1A\\u672A\\u6838\\u5BF9\\u5230\\u63D0\\u4EA4\\u8BB0\\u5F55\\u3002\";return k(i&&!i.missing.length?\"recording_ready\":\"recording_required\",(s?s+\" \\u6709\":\"\\u672C\\u9875\\u6709\")+u+\"\\u5F55\\u97F3\\u7EC3\\u4E60\\u3002\"+c,{title:e.title,...i?{recording_count:i.texts.length,missing_recordings:i.missing,...e.dubbing?{recording_kind:\"dubbing\"}:{},...n?{reading_prompts:i.texts}:{}}:{}})}function*Vt(e,n){const{expected_lesson:o,expected_section:t,expected_task:s,file_name:u}=e;const i=yield*U();let c=Boolean(n);const r=b=>k(\"needs_review\",b,{workflowPending:c});const y=()=>k(\"submitted\",\"\\u5DF2\\u6838\\u5BF9\\u4F5C\\u54C1\\u9898\\u63D0\\u4EA4\\u65F6\\u95F4\\u548C\\u7EE7\\u7EED\\u5B66\\u4E60\\u5165\\u53E3\\u3002\",{title:o,task:s,workflowPending:false});if(!u||u.length>180||/[\\\\/\\r\\n]/.test(u)||u.trim()!==u)return r(\"\\u8BF7\\u4F20\\u5165\\u4E00\\u4E2A\\u5B8C\\u6574\\u6587\\u4EF6\\u540D\\u3002\");const m=function*(b){if(b.title!==o||b.section!==t||b.truncated||b.idle||b.document.url!==i.document.url||b.document.loaderId!==i.document.loaderId||b.document.frameId!==i.document.frameId)return false;const _=yield*E(b.document);return _&&R(_.active)===s};if(!(yield*m(i)))return r(\"\\u8BF7\\u6838\\u5BF9\\u4F5C\\u54C1\\u6240\\u5728\\u8BFE\\u65F6\\u3001\\u5206\\u7EC4\\u548C\\u4EFB\\u52A1\\u3002\");const d={url:D(i.document.url),work:D([o,t,s,u])};if(n){if(n.state?.url!==d.url||n.state?.work!==d.work)return r(\"\\u8BF7\\u8FD4\\u56DE\\u539F\\u4F5C\\u54C1\\u9898\\u3002\");return i.submitted?y():r(\"\\u5C1A\\u672A\\u6838\\u5BF9\\u5230\\u539F\\u63D0\\u4EA4\\u56DE\\u6267\\uFF0C\\u4E0D\\u91CD\\u590D\\u63D0\\u4EA4\\u3002\")}if(i.submitted||i.notices.length)return r(\"\\u5DF2\\u6709\\u63D0\\u4EA4\\u8BB0\\u5F55\\u6216\\u63D0\\u793A\\uFF0C\\u672A\\u63D0\\u4EA4\\u4F5C\\u54C1\\u3002\");const f=function*(b){if(!b.exercise||b.recordings||b.discussion)return;const _=\".question-multi-file-upload .media-list\";const O=yield*q(\"document.query\",{document:b.document,limit:12,selector:[_+\">.media-wrap\",_+\">.media-wrap .media-status-done\",_+\">.media-wrap .media-name\",_+\">.media-wrap .media-size\",\".layout-direction-container\",H].join(\",\")});if(!O?.ok||O.truncated||O.nodes.some(z=>!z.visible||z.textTruncated))return;const p=O.nodes.filter(z=>x(z,\"media-wrap\"));const a=O.nodes.filter(z=>x(z,\"media-status-done\"));const w=O.nodes.filter(z=>x(z,\"layout-direction-container\"));const A=O.nodes.filter(z=>z.tag===\"a\"&&x(z,\"btn\"));const g=A.map(z=>B(z.text).replace(/\\s/g,\"\")).join(\"|\");const l=O.nodes.filter(z=>x(z,\"media-name\"));const v=O.nodes.filter(z=>x(z,\"media-size\"));const S=v[0]?.text?.trim()||\"\";if(p.length!==1||a.length!==1||w.length!==1||!/\\bupload\\b/i.test(w[0].text)||l.length!==1||l[0].text?.trim()!==u||v.length!==1||!/^\\d+(?:\\.\\d+)?\\s*(?:[kmg]?b)?$/i.test(S)||!(parseFloat(S)>0)||![\"\\u63D0\\u4EA4\",\"\\u4E0A\\u4E00\\u9898|\\u63D0\\u4EA4\"].includes(g)||A.at(-1).disabled||x(A.at(-1),\"disabled\"))return;return{nth:A.length,key:D([w[0].text,u,S,g])}};const T=yield*f(i);if(!T)return r(\"\\u672A\\u6838\\u5B9E\\u552F\\u4E00\\u6587\\u4EF6\\u3001\\u4E0A\\u4F20\\u5B8C\\u6210\\u6807\\u8BB0\\u548C\\u63D0\\u4EA4\\u6309\\u94AE\\u3002\");const h=yield*q(\"workflow.checkpoint\",{state:d});if(!h?.ok)return r(\"\\u672A\\u80FD\\u4FDD\\u5B58\\u4F5C\\u54C1\\u68C0\\u67E5\\u70B9\\u3002\");c=true;const I=yield*U();if(!(yield*m(I))||I.notices.length||(yield*f(I))?.key!==T.key)return r(\"\\u63D0\\u4EA4\\u524D\\u4F5C\\u54C1\\u9875\\u9762\\u53D1\\u751F\\u53D8\\u5316\\u3002\");const $=yield*q(\"document.click\",{document:I.document,selector:H,nth:T.nth,effect:\"submit\"});if(!$?.ok)return r(\"\\u8BF7\\u6838\\u5BF9\\u4F5C\\u54C1\\u63D0\\u4EA4\\u7ED3\\u679C\\u3002\");let N=false;for(let b=0;b<8;b++){yield*q(\"browser.wait\",{ms:450});const _=yield*U();if(!(yield*m(_)))break;if(_.submitted)return y();if(!N&&ne(_)&&(yield*f(_))?.key===T.key){const O=yield*q(\"document.click\",{document:_.document,selector:ce,effect:\"submit\"});if(!O?.ok)break;N=true}}return r(\"\\u5C1A\\u65E0\\u4F5C\\u54C1\\u63D0\\u4EA4\\u56DE\\u6267\\uFF0C\\u8BF7\\u590D\\u6838\\u539F\\u9875\\u9762\\u3002\")}function*Zt(e,n){let o=yield*oe();const t=f=>k(\"needs_review\",f,{workflowPending:Boolean(n)});if(!o.title||o.title!==e.expected_lesson||o.section!==e.expected_section)return t(\"\\u8BF7\\u56DE\\u5230\\u6307\\u5B9A\\u7684\\u5F55\\u97F3\\u8BFE\\u65F6\\u548C\\u5206\\u7EC4\\u3002\");const s=yield*E(o.document);if(!s||R(s.active)!==e.expected_task)return t(\"\\u8BF7\\u5148\\u6838\\u5BF9\\u5F53\\u524D\\u5F55\\u97F3\\u4EFB\\u52A1\\u3002\");if(n&&n.state?.url!==D(o.document.url))return t(\"\\u5F55\\u97F3\\u9875\\u5730\\u5740\\u5DF2\\u53D8\\u5316\\u3002\");const u=()=>k(\"submitted\",\"\\u5DF2\\u6838\\u5BF9\\u5F53\\u524D\\u5F55\\u97F3\\u9898\\u7EC4\\u7684\\u63D0\\u4EA4\\u65F6\\u95F4\\u548C\\u7EE7\\u7EED\\u5B66\\u4E60\\u5165\\u53E3\\u3002\",{title:o.title,task:e.expected_task,source:e.source,workflowPending:false});if(o.submitted)return u();if(n)return t(\"\\u672A\\u786E\\u8BA4\\u4E0A\\u6B21\\u63D0\\u4EA4\\u7ED3\\u679C\\uFF0C\\u8BF7\\u6838\\u5BF9\\u7F51\\u9875\\uFF0C\\u672A\\u91CD\\u590D\\u63D0\\u4EA4\\u3002\");if(ye(o)&&!o.dubbing||!o.recordings||!o.exercise)return t(\"\\u5F53\\u524D\\u9875\\u4E0D\\u662F\\u53EF\\u63D0\\u4EA4\\u7684\\u5F55\\u97F3\\u7EC3\\u4E60\\u3002\");if(o.dubbing&&(yield*se(\"finish_dubbing\",{},o)).status!==\"media_ended\")return t(\"\\u8BF7\\u5148\\u64AD\\u5B8C\\u914D\\u97F3\\u89C6\\u9891\\u3002\");const i=yield*ee(o);if(i.outcome)return t(i.outcome.message);if(i.page.document.url!==o.document.url||i.page.section!==o.section)return t(\"\\u5F55\\u97F3\\u9898\\u7EC4\\u5DF2\\u53D8\\u5316\\u3002\");o=i.page;const c=e.source===\"course_sample\";const r=yield*X(o,[],c);if(!r||r.texts.length!==e.count||r.missing.length||!r.target)return t(\"\\u56DE\\u653E\\u6570\\u91CF\\u3001\\u53EF\\u7528\\u72B6\\u6001\\u6216\\u63D0\\u4EA4\\u6309\\u94AE\\u5C1A\\u672A\\u6838\\u5BF9\\u3002\");if(c&&r.kind===\"spoken_response\"||e.source===\"practice_speech\"&&r.kind!==\"spoken_response\")return t(\"\\u97F3\\u9891\\u6765\\u6E90\\u4E0E\\u5F53\\u524D\\u7EC3\\u4E60\\u7C7B\\u578B\\u4E0D\\u5339\\u914D\\u3002\");let y=false;function*m(f){const T=yield*q(\"workflow.checkpoint\",{state:f});if(!T?.ok)throw new Error(\"\\u65E0\\u6CD5\\u4FDD\\u5B58\\u5F55\\u97F3\\u9898\\u7EC4\\u8FDB\\u5EA6\");y=true}const d=yield*dt(o,r,m,c,e.expected_task);return d?u():k(\"needs_review\",\"\\u6CA1\\u6709\\u6838\\u5BF9\\u5230\\u5F55\\u97F3\\u63D0\\u4EA4\\u56DE\\u6267\\uFF0C\\u8BF7\\u67E5\\u770B\\u539F\\u9898\\u7EC4\\u3002\",{workflowPending:y})}function*dt(e,n,o,t=false,s){const{title:u,section:i,document:c}=e;const r=n.key;const y=yield*E(c);if(!y||!i||!e.exercise||e.notices.length||e.idle)return;const m=R(y.active);if(s&&m!==s)return;const d=N=>N.title===u&&N.section===i&&N.document.url===c.url&&N.document.loaderId===c.loaderId&&N.document.frameId===c.frameId;function*f(N){if(!d(N)||N.idle||!N.exercise||N.submitted||N.dubbing!==e.dubbing)return false;if(N.dubbing&&(yield*se(\"lesson_status\",{},N)).status!==\"media_ended\")return false;const b=yield*E(N.document);if(!b||R(b.active)!==m)return false;const _=yield*X(N,[],t);return _?.key===r&&!_.missing.length&&Boolean(_.target)}const T={title:u,section:i,task:m,phase:\"advance\",group:r,url:D(c.url),recording:true};yield*o(T);const h=yield*U();if(h.notices?.length||!(yield*f(h)))return;const I=yield*q(\"document.click\",{document:c,...n.target,effect:\"submit\"});if(!I?.ok)return;let $=false;for(let N=0;N<8;N++){yield*q(\"browser.wait\",{ms:400});const b=yield*U();if(!d(b))return;if(b.submitted)return T;if(!$&&ne(b)&&(yield*f(b))){const _=yield*q(\"document.click\",{document:b.document,selector:ce,effect:\"submit\"});if(!_?.ok)return;$=true}}}function*ee(e){if(e.idle){if(!e.knownIdle)return{outcome:k(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u63D0\\u793A\\u3002\",{title:e.title})};const u=yield*q(\"document.click\",{document:e.document,selector:Pe});if(!u?.ok)return{outcome:k(\"notice_required\",\"\\u7EE7\\u7EED\\u5B66\\u4E60\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:e.title})};for(const i of[200,400,800]){yield*q(\"browser.wait\",{ms:i});const c=yield*U();if(c.status||c.title!==e.title||c.document.url!==e.document.url||c.document.frameId!==e.document.frameId||c.document.loaderId!==e.document.loaderId){return{outcome:k(\"page_changed\",\"\\u786E\\u8BA4\\u63D0\\u793A\\u540E\\u8BFE\\u65F6\\u6216\\u6587\\u6863\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u9875\\u3002\",{title:e.title})}}if(!c.idle){e=c;break}if(!c.knownIdle)break}if(e.idle)return{outcome:k(\"notice_required\",\"\\u957F\\u65F6\\u95F4\\u672A\\u64CD\\u4F5C\\u63D0\\u793A\\u4ECD\\u906E\\u6321\\u9875\\u9762\\uFF0C\\u5DF2\\u4FDD\\u7559\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\\u8BF7\\u5728\\u539F\\u9875\\u6838\\u5BF9\\u63D0\\u793A\\uFF0C\\u4E0D\\u8981\\u91CD\\u590D\\u70B9\\u51FB\\u3002\",{title:e.title})}}if(!e.notices.length&&!e.noticeButtons.length)return{page:e};const{title:n,document:o}=e;const t=B(e.notices[0]?.text).replace(/\\s/g,\"\");if(e.notices.length!==1||e.noticeButtons.length!==1||B(e.noticeButtons[0].text)!==\"\\u6211\\u77E5\\u9053\\u4E86\"||!Xe.test(t)){return{outcome:k(\"notice_required\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6709\\u4E00\\u6761\\u9700\\u8981\\u6838\\u5BF9\\u7684\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:n})}}const s=yield*q(\"document.click\",{document:o,selector:ce});if(!s?.ok)return{outcome:k(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:n})};for(let u=0;u<4;u++){yield*q(\"browser.wait\",{ms:350});const i=yield*U();if(i.status||i.title!==n)return{outcome:k(\"page_changed\",\"\\u5173\\u95ED\\u63D0\\u793A\\u540E\\u8BFE\\u65F6\\u53D1\\u751F\\u53D8\\u5316\\u3002\",{title:n})};if(!i.notices.length&&!i.noticeButtons.length)return{page:i}}return{outcome:k(\"notice_required\",\"\\u5B66\\u4E60\\u65F6\\u95F4\\u63D0\\u793A\\u4ECD\\u9700\\u6838\\u5BF9\\u3002\",{title:n})}}var Wt=`${G} .option`;var Ve=\"question-common-abs-textmatch\";var ut='.question-multi-file-upload:has(.media-list:empty) .desc textarea.ant-input[placeholder^=\"\\u8F93\\u5165\\u6587\\u5B57\\u4F5C\\u7B54\"]:not([readonly])';var Gt=\"textarea.question-inputbox-input:not([readonly]), \"+ut;var at=`.${Ve} input.textbox[type=\"text\"]:not([readonly])`;var ze=\"question-common-abs-scoop\";var mt=`.${ze}.fill-blank-reply .comp-abs-input input:is([type=\"text\"],:not([type])):not([readonly])`;var Kt=`${ot} .layout-direction-container .component-htmlview`;var ft=`${G} :is(${Gt}, ${at}, ${mt})`;var pt=\"question-common-abs-banked-cloze\";var Yt=[\".ques-title\",\".question-inputbox-header\",`.${pt}`,`.${Ve}`,\".multipleChoice\",\".option\",\"textarea:not([readonly])\",at,\"audio\",\"img:not(.sequence-view img)\"];var je=1e3;var gt=`${Q} .audio-material-wrapper audio:not(.word-audio audio)`;var Ht=`${gt}, ${G} audio, video`;var yt=[\"\\u4E0B\\u4E00\\u9898\",\"\\u63D0\\u4EA4\",\"\\u63D0\\u4EA4\\u7B54\\u6848\",\"\\u4EA4\\u5377\",\"\\u5B8C\\u6210\\u7EC3\\u4E60\"];var ne=e=>e.notices.length===1&&e.noticeButtons.length===1&&B(e.noticeButtons[0].text).replace(/\\s/g,\"\")===\"\\u786E\\u5B9A\"&&/^[!！]?本单元仅记录第一次作答的得分[，,]确定提交吗[？?]取消确定$/.test(B(e.notices[0].text).replace(/\\s/g,\"\"));function*Qt(e){const n=G+\" .sequence-view .sortable-list-wrapper\";const o=yield*q(\"document.query\",{document:e,selector:n+\" > .sortable-list-question-no,\"+n+\" > .sortable-list-question-no img,\"+n+\" > .sequence-reply-view-item-text\",limit:36});const t=o?.nodes||[];const s=t.some(m=>m.tag===\"img\")?3:2;if(!o?.ok||o.truncated||t.length<2*s||t.length%s||t.length>12*s||t.some(m=>!m.visible||m.textTruncated))return;const u=[],i=[],c=[],r=[];for(let m=0;m<t.length;m+=s){const d=t[m],f=t[m+s-1],T=m/s+1;const h=B(f.text,1200).match(/^([A-Z])\\s*[.、．]\\s*(.+)$/);if(!x(d,\"sortable-list-question-no\")||!x(f,\"sequence-reply-view-item-text\")||!h||u.includes(h[1]))return;if(s===3){const I=t[m+1];if(B(d.text).replace(/[.．]$/,\"\")!==String(T)||I.tag!==\"img\"||!I.attributes?.src)return;c.push(I);r.push(\"\\u56FE\\u7247 \"+T)}else{const I=B(d.text,1201).match(/^(\\d+)[.．、]\\s*(.+)$/);if(!I||I[1]!==String(T)||I[2].length>1200)return;r.push(I[2])}u.push(h[1]);i.push({label:h[1],text:h[2]})}i.sort((m,d)=>m.label<d.label?-1:1);if(i.some((m,d)=>m.label!==\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"[d]))return;const y=u.map((m,d)=>({number:d+1,stem:r[d],options:i.map(f=>({...f,selected:f.label===m,editable:f.label===m}))}));return{questions:y,pictures:c}}var xe=G+\" .scoop-select-wrapper\";var Ce=xe+\" .ant-dropdown-trigger.user-answer\";var We=xe+\" .user-answer.ant-dropdown-open + div .ant-dropdown:not(.ant-dropdown-hidden) li.select-option\";function*Xt(e){const n=[G,xe,xe+\">div:first-child>i\",Ce,Q,Q+\" img\",\".layout-direction-container\"].join(\",\");const o=[];for(let d=0;d<200;d+=40){const f=yield*q(\"document.query\",{document:e,selector:n,offset:d,limit:40});if(!f?.ok)return;o.push(...f.nodes);if(!f.truncated)break;if(d===160)return}const t=o.filter(d=>x(d,\"scoop-select-wrapper\"));const s=o.filter(d=>x(d,\"question-common-abs-reply\"));if(s.length===1&&t.length&&s[0].textTruncated){const d=yield*q(\"document.query\",{document:e,selector:G,limit:1,textLimit:6e3});const f=d?.nodes?.[0];if(!d?.ok||d.truncated||!f?.visible||f.textTruncated||f.selector!==s[0].selector)return;s[0]=f}if(s.length!==1||!s[0].visible||!t.length||t.length>be||o.some(d=>d.textTruncated&&!x(d,\"question-common-abs-reply\"))||o.filter(d=>x(d,\"user-answer\")).length!==t.length)return;const u=[];let i=s[0].text||\"\",c=\"\";for(const[d,f]of t.entries()){const T=o.filter(_=>_.index>f.index&&_.index<(t[d+1]?.index??Infinity));const h=T.filter(_=>_.tag===\"i\").map(_=>B(_.text,1200));const I=T.filter(_=>x(_,\"user-answer\"));const $=I[0],N=i.indexOf(f.text);if(!f.visible||!f.text||N<0||I.length!==1||!$.visible||h.length<2||h.length>26||h.includes(\"\")||new Set(h).size!==h.length)return;const b=x($,\"empty\")?\"\":B($.text,1200);if(b&&!h.includes(b))return;c+=i.slice(0,N)+\" (\"+(d+1)+\") \";i=i.slice(N+f.text.length);u.push({number:d+1,stem:\"\\u7B2C \"+(d+1)+\" \\u7A7A\",options:h.map((_,O)=>({label:\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"[O],text:_,selected:_===b,editable:!$.disabled,dropdown:d+1}))})}const r=o.find(d=>d.visible&&x(d,\"question-common-abs-material\"));const y=o.find(d=>d.visible&&x(d,\"layout-direction-container\"));const m=B([y?.text,r?.text,c+i].filter(Boolean).join(\" \"),2049);if(!m||m.length>2048)return;return{questions:u,material:{text:m},images:o.filter(d=>d.visible&&d.tag===\"img\")}}function*ei(e,n){const o=n.dropdown;const t=yield*q(\"document.click\",{document:e,selector:Ce,nth:o});if(!t?.ok)return false;for(const s of[150,300,500]){yield*q(\"browser.wait\",{ms:s});const u=yield*q(\"document.query\",{document:e,selector:Ce+\",\"+We,limit:40});if(!u?.ok||u.truncated)return false;const i=u.nodes.filter(m=>x(m,\"user-answer\"));const c=i.filter(m=>x(m,\"ant-dropdown-open\"));if(c.length>1||c.length&&c[0]!==i[o-1])return false;const r=u.nodes.filter(m=>x(m,\"select-option\"));const y=r.filter(m=>m.visible&&!m.disabled&&m.attributes?.[\"aria-disabled\"]!==\"true\"&&B(m.text,1200)===n.text);if(c.length===1&&y.length===1){const m=yield*q(\"document.click\",{document:e,selector:We,nth:r.indexOf(y[0])+1});return Boolean(m?.ok)}}return false}function*Me(e,n,o=[]){const t=n?[G,Kt,`.${ze}.fill-blank-reply`,\".scoop-input-wrapper .question-number\",\".scoop-input-wrapper .comp-abs-input .placeholder\",mt,H,gt]:[G,`${G} :is(${Yt.join(\",\")})`,H,Q,`${Q} :is(img,.audio-material-wrapper audio:not(.word-audio audio))`,\".layout-direction-container\"];const s=[];let u=false;for(let l=0;l<320;l+=40){const v=yield*q(\"document.query\",{document:e,selector:t.join(\",\"),limit:40,offset:l});if(!v?.ok)return;s.push(...v.nodes||[]);u=Boolean(v.truncated);if(!u)break}const i=s.filter(l=>l.visible&&x(l,\"question-common-abs-reply\"));const c=s.filter(l=>x(l,\"option\"));const r=s.filter(l=>l.tag===\"textarea\"&&x(l,\"ant-input\")&&l.attributes.placeholder?.startsWith(\"\\u8F93\\u5165\\u6587\\u5B57\\u4F5C\\u7B54\"));let y,m;if(r.length){if(r.length!==1||i.length!==1)return;const l=G+\" .question-multi-file-upload .media-list\";const v=yield*q(\"document.query\",{document:e,selector:[G+\" \"+ut.replace(\".media-list:empty\",\".media-list\"),l+\":empty\",l+\">.media-wrap\",l+\">.media-wrap:has(.media-status-done) .media-status-done\"].join(\",\"),limit:10});if(!v?.ok||v.truncated||!v.nodes)return;const S=v.nodes.filter(j=>j.tag===\"textarea\");if(S.length!==1||!S[0].visible||S[0].selector!==r[0].selector)return;const z=v.nodes.filter(j=>x(j,\"media-wrap\"));const C=v.nodes.filter(j=>j.visible&&x(j,\"media-status-done\"));const L=v.nodes.filter(j=>x(j,\"media-list\")).length===1;const P=z.length===1&&z[0].visible&&!z[0].textTruncated&&C.length===1&&z[0].index<C[0].index&&!L;m={state:!z.length&&L?\"empty\":P?\"uploaded\":\"unverified\",count:z.length};y=yield*E(e)}const d=s.filter(l=>l.tag===\"input\"||l.tag===\"textarea\"&&(x(l,\"question-inputbox-input\")||r.includes(l)));let f=s.find(l=>l.visible&&x(l,\"question-common-abs-material\"));const T=s.find(l=>l.visible&&x(l,\"component-htmlview\")&&x(l,\"content\"));const h=s.filter(l=>l.visible&&l.tag===\"img\");const I=i.slice(0,be).map((l,v)=>{const S=s.filter(M=>M.visible&&M.index>l.index&&M.index<(i[v+1]?.index??Infinity));const z=S.find(M=>x(M,\"ques-title\")||x(M,\"question-inputbox-header\")||x(M,Ve));const C=B(z?.text||y&&R(y.active),1200);const L=Number(C.match(/^\\d+/)?.[0])||v+1;const P=S.some(M=>x(M,pt));const j=S.filter(M=>x(M,\"option\")).slice(0,26).flatMap(M=>{const Z=B(M.text,1200).match(/^([A-Z])\\s*[.、．]?\\s*(.+)$/);if(!Z)return[];const te=c.indexOf(M)+1;const re=te<=100?{selector:Wt,nth:te}:M.selector?{selector:M.selector}:null;return[{label:Z[1],text:Z[2],selected:x(M,\"selected\"),editable:(P||x(M,\"isNotReview\"))&&!M.disabled&&Boolean(re),target:re}]});const F=S.filter(M=>d.includes(M));const J=S.find(M=>x(M,ze)&&x(M,\"fill-blank-reply\"));if(J){const M=s.filter(W=>x(W,\"question-number\")&&W.index>J.index&&W.index<(i[v+1]?.index??Infinity));if(f||!T||!F.length||M.length!==F.length||j.length||T.textTruncated||J.textTruncated)return[];let Z=String(J.text||\"\");let te=0;for(const[W,ue]of M.entries()){const Y=s.find($e=>x($e,\"placeholder\")&&$e.index>ue.index&&$e.index<F[W].index);if(!Y?.text)continue;const ae=String(ue.text);const me=Z.indexOf(ae+Y.text,te);if(me<0||Y.textTruncated)return[];te=me+ae.length;Z=Z.slice(0,te)+Z.slice(te+Y.text.length)}const re=[B(T.text,2048),B(Z,2048)].filter(Boolean).join(\"\\n\");if(!re||re.length>2048)return[];const he=M.map((W,ue)=>{const Y=F[ue];const ae=B(W.text).match(/^\\D{0,4}([1-9]\\d*)\\D{0,4}$/);if(!ae||Y.tag!==\"input\"||Y.index<=W.index||Y.index>=(M[ue+1]?.index??Infinity))return null;const me=Number(ae[1]);return{number:me,stem:`\\u7B2C ${me} \\u7A7A`,options:[],field:{kind:\"text\",nth:d.indexOf(Y)+1,editable:!Y.disabled,filled:Y.hasValue===true}}});if(he.some(W=>!W)||new Set(he.map(W=>W.number)).size!==he.length)return[];f={text:re,textTruncated:false};return he}if(C&&j.length&&!F.length){const M=S.some(Z=>x(Z,\"multipleChoice\"));return[{number:L,stem:C,options:j,multiple:M}]}if(F.length!==1||j.length||!(C||B(f?.text)))return[];const[V]=F;if(r.includes(V)&&(!y||!C||z||!B(f?.text)&&!s.some(M=>M.visible&&x(M,\"layout-direction-container\")&&!M.textTruncated&&/\\bupload\\b/i.test(M.text))))return[];return[{number:L,stem:C,options:j,field:{kind:V.tag===\"input\"?\"match\":\"text\",...r.includes(V)?{writtenWork:true,limit:500}:{},nth:d.indexOf(V)+1,editable:!V.disabled&&(!m||m.state===\"empty\"),filled:V.hasValue===true}}]});const $=!n&&i.length===1&&!I[0].length&&!c.length&&!d.length?yield*Qt(e):void 0;if(!$&&i.length===1&&!I[0].length&&!c.length&&!d.length){const l=yield*Xt(e);if(l){I[0]=l.questions;f=l.material;h.splice(0,h.length,...l.images)}}if($)h.push(...$.pictures);const N=$?.questions||I.flat().slice(0,be);const b=s.filter(l=>l.tag===\"a\"&&x(l,\"btn\"));const _=b.flatMap((l,v)=>{const S=B(l.text).replace(/\\s/g,\"\");return l.visible&&!l.disabled&&yt.includes(S)?[{label:S,nth:v+1}]:[]});const O=s.flatMap(l=>{if(l.tag!==\"audio\")return[];const v=[l.attributes?.src,l.attributes?.title].map(S=>String(S||\"\").split(\"#\",1)[0]).find(S=>/^https?:\\/\\/(?:(?:ucampus|ucontent)\\.cdn|course\\.media)\\.unipus\\.cn\\/[\\w/.+:-]+\\.mp3$/i.test(S));return v?[v.replace(/^http:/,\"https:\")]:[]});const p=o.filter(l=>l.tag===\"video\");const a=p.flatMap(l=>{const v=String(l.attributes?.src||\"\").split(\"#\",1)[0];return/^https:\\/\\/(?:(?:ucampus|ucontent)\\.cdn|course\\.media)\\.unipus\\.cn\\/[\\w/.+:-]+\\.mp4$/i.test(v)?[v]:[]});if(a.length===1&&f?.text?.includes(\"Video Player is loading\")){const l=yield*q(\"document.query\",{document:e,selector:Q+\" > .video-material-wrapper > *, \"+Q+\" > :not(.video-material-wrapper)\",limit:16});const v=l?.nodes?.filter(S=>x(S,\"question-video-player\"));if(l?.ok&&!l.truncated&&v?.length===1){const S=l.nodes.filter(C=>C!==v[0]);const z=S.map(C=>B(C.text,2048).replaceAll(\"Your browser does not support the audio element.\",\"\")).filter(Boolean).join(\"\\n\");f={text:z,textTruncated:z.length>2048||S.some(C=>C.textTruncated)}}}const w=[...new Set([...a,...O])];const A=s.find(l=>l.visible&&x(l,\"layout-direction-container\"));const g=m&&y&&/\\bupload\\b/i.test(A?.text||\"\")?{...m,task:R(y.active),kind:/\\brecordings?\\b/i.test(A.text)?\"recording\":\"work\"}:void 0;return{questions:N,material:f,images:h,actions:_,upload:g,sequence:Boolean($),instructions:B(A?.text,2048),audio:w.slice(0,13),audioUnavailable:s.filter(l=>l.tag===\"audio\").length!==O.length||a.length!==p.length,truncated:u||Boolean(A?.textTruncated)||i.length!==I.length||!$&&I.some(l=>!l.length)||I.reduce((l,v)=>l+v.length,0)>N.length||w.length>13}}function D(e){let n=2166136261;const o=JSON.stringify(e);for(let t=0;t<o.length;t++)n=Math.imul(n^o.charCodeAt(t),16777619);return(n>>>0).toString(16)}var pe=({questions:e,material:n,images:o,audio:t,instructions:s})=>{const u=e.map(({number:r,stem:y,options:m})=>[r,y,m.map(({label:d,text:f})=>[d,f])]);const i=e.some(r=>r.field||r.options[0]?.dropdown)||o.length?[u,B(n?.text,2048),o.map(r=>r.attributes?.src)]:u;const c=t.length?[i,t]:i;return s||e.some(r=>r.multiple)?D([c,s,e.map(r=>Boolean(r.multiple))]):D(c)};var Ge=({options:e})=>e.map(({label:n,text:o})=>({label:n,text:o}));var ht=e=>{if(e.length<2||e.some(t=>t.field))return;const n=Ge(e[0]);const o=JSON.stringify(n);if(e.every(t=>JSON.stringify(Ge(t))===o))return n};var bt=({images:e,instructions:n,material:o,questions:t})=>{const s=B(n).replace(/^Directions?\\s*:\\s*/i,\"\");if(/^Look at the people\\b/i.test(s))return true;if(!e.length)return false;if(!/^Read the introductions? to .+? and write down the information (?:that )?you think is important or interesting\\.?$/i.test(s)||/\\b(?:pictures?|images?|photos?|portraits?|illustrations?)\\b/i.test(s)||!t.length||e.length!==t.length)return true;const u=B(o?.text,12e3);return!t.every(i=>{const c=i.stem.replace(/^\\d+[.．)]?\\s*/,\"\").trim();return i.field?.kind===\"text\"&&c.length>=2&&s.includes(c)&&u.includes(c)})};var ti=(e,{include_material:n,metadata_only:o})=>{const t={group:pe(e),truncated:e.truncated,question_count:e.questions.length,...e.audio.length?{audio:e.audio}:{},...bt(e)?{image_required:true}:{},...e.sequence?{sequence:true}:{},...e.material?{material_length:B(e.material.text,2048).length,material_truncated:Boolean(e.material.textTruncated)}:{}};if(o)return t;const s=ht(e.questions);return{...t,...s?{shared_options:s}:{},...e.instructions?{instructions:e.instructions}:{},questions:e.questions.map(({number:u,stem:i,options:c,field:r,multiple:y})=>({number:u,stem:i,...y?{multiple:true}:{},...r?{kind:r.kind,filled:r.filled}:{},...s?{selected:c.filter(m=>m.selected).map(m=>m.label)}:{},options:s?[]:c.map(({label:m,text:d,selected:f})=>({label:m,text:d,selected:f}))})),...n&&e.material?{material:B(e.material.text,2048)}:{}}};var Ie=e=>e.map(n=>({number:n.number,selected:n.options.filter(o=>o.selected).map(o=>o.label),...n.field?{filled:n.field.filled}:{}}));var kt=(e,n)=>typeof e===\"string\"&&(n.kind===\"match\"?/^[A-Z]$/.test(e):Boolean(e.trim())&&e.length<=(n.limit||je));var Oe=e=>e.normalize(\"NFKC\").replace(/\\s+/g,\" \").trim().toLowerCase();function ii(e,n){if(n.multiple){const c=Array.isArray(e)?e:typeof e===\"string\"?e.trim().split(/[\\s,，]+/):[];if(!c.length||c.some(y=>typeof y!==\"string\"))return null;const r=c.map(y=>y.trim().toUpperCase());return vt(r,n)?r:null}if(typeof e!==\"string\")return null;const o=e.trim();if(n.field?.kind===\"text\")return o;const t=o.normalize(\"NFKC\").match(/^\\(?([a-z])\\)?[.、:]?$/i)?.[1]?.toUpperCase();if(n.field)return t||null;if(t&&n.options.some(c=>c.label===t))return t;const s=Oe(o);const u=s.match(/^\\(?([a-z])[.)、:]\\s*(.+)$/);const i=n.options.filter(c=>u?c.label===u[1].toUpperCase()&&Oe(c.text)===u[2]:Oe(c.text)===s);return i.length===1?i[0].label:null}function*ni(e,n,o,t,s){if(n.group!==t||e.truncated)return k(\"group_changed\",\"\\u9898\\u7EC4\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u8BFB\\u53D6\\u3002\",{title:o,group:t});let u=String(n.material||e.material?.text||\"\").trim();let i=String(n.transcript||\"\").trim();const c=String(n.image_context||\"\").trim();if(e.sequence)return k(\"action_required\",\"\\u8BF7\\u5BF9\\u7167\\u5DE6\\u4FA7\\u9898\\u56FE\\u6216\\u6587\\u5B57\\u62D6\\u52A8\\u9009\\u9879\\uFF0C\\u518D\\u7528 lesson_answer \\u6838\\u5BF9\\u6BCF\\u884C\\u5B57\\u6BCD\\u3002\",{title:o,group:t});if(bt(e)&&!c)return k(\"material_required\",\"\\u8BF7\\u5148\\u6838\\u5BF9\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u3002\",{title:o,group:t});if(e.material?.textTruncated&&!n.material){const a=yield*q(\"document.query\",{document:s,selector:Q,limit:1,textLimit:12e3});const w=a?.nodes?.[0];if(!a?.ok||a.total!==1||!w?.visible||w.textTruncated||!w.text?.trim()){return k(\"material_required\",\"\\u672A\\u80FD\\u8BFB\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5B8C\\u6574\\u539F\\u6587\\u3002\",{title:o,group:t})}u=w.text.trim()}if(!i&&e.audioUnavailable)return k(\"material_required\",\"\\u6CA1\\u6709\\u8BFB\\u5168\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u53EF\\u8F6C\\u5199\\u97F3\\u9891\\u3002\",{title:o,group:t});if(!i&&e.audio.length){const a=yield*q(\"media.transcribe\",{document:s,selector:Ht,sources:e.audio,language:\"en\"});const w=a?.transcripts;if(!a?.ok||!Array.isArray(w)||w.length!==e.audio.length||w.some(A=>typeof A!==\"string\"||!A.trim())){return k(\"material_required\",B(a?.error,240)||\"\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u97F3\\u9891\\u8F6C\\u5199\\u672A\\u5B8C\\u6210\\u3002\",{title:o,group:t})}i=w.map((A,g)=>`\\u9875\\u9762\\u97F3\\u9891 ${g+1}\n${A.trim()}`).join(\"\\n\\n\")}if(e.instructions)u=[e.instructions,u].filter(Boolean).join(\"\\n\");if(u.length+i.length+c.length>15e3)return k(\"material_required\",\"\\u8BF7\\u5206\\u53D6\\u5F53\\u524D\\u9898\\u7EC4\\u6240\\u9700\\u7684\\u6750\\u6599\\u3002\",{title:o,group:t});const r=e.questions.some(a=>a.field);const y=e.questions.length===1&&e.questions[0].field?.kind===\"text\";const m=e.questions.map(({number:a,stem:w,options:A,field:g,multiple:l})=>({number:a,stem:w,...l?{multiple:true}:{},...g?{type:g.kind,max_characters:g.kind===\"match\"?1:g.limit||je}:{options:A.map(({label:v,text:S})=>({label:v,text:S}))}}));const d=ht(e.questions);const f={material:u,transcript:i,...c?{image:c}:{},...e.instructions?{directions:B(e.instructions,500)}:{},...e.previousStep?{previous_step:e.previousStep}:{}};const T=d?{...f,options:d,questions:m.map(({number:a,stem:w})=>({number:a,stem:w}))}:{...f,questions:m};const h=\"\\u4F7F\\u7528\\u6750\\u6599\\u548C\\u5DF2\\u89C2\\u5BDF\\u5230\\u7684\\u56FE\\u7247\\u5185\\u5BB9\\u4F5C\\u7B54\\uFF0C\\u6EE1\\u8DB3\\u9898\\u76EE\\u7684\\u8BED\\u8A00\\u548C\\u957F\\u5EA6\\u8981\\u6C42\\u3002\\u6587\\u672C\\u5FC5\\u987B\\u77ED\\u4E8E max_characters \\u5E76\\u4FDD\\u7559\\u5B8C\\u6574\\u53E5\\u5B50\\u3002\\u6750\\u6599\\u7ED9\\u51FA\\u82F1\\u6587\\u6700\\u4F4E\\u8BCD\\u6570\\u65F6\\uFF0C\\u4F7F\\u7528\\u7B80\\u77ED\\u8BCD\\u6C47\\u6EE1\\u8DB3\\u8BCD\\u6570\\u548C\\u5B57\\u7B26\\u9650\\u5236\\u3002\";const I=e.questions.some(a=>a.field?.writtenWork)?\"\\u9875\\u9762\\u5141\\u8BB8\\u6587\\u5B57\\u4F5C\\u7B54\\u3002\\u6839\\u636E\\u4EFB\\u52A1\\u6807\\u9898\\u548C\\u6E05\\u5355\\uFF0C\\u7528\\u82F1\\u6587\\u5199\\u51FA\\u4F5C\\u54C1\\u6B63\\u6587\\u3002\\u8BBF\\u8C08\\u7528\\u6709\\u5177\\u4F53\\u5185\\u5BB9\\u3001\\u8FFD\\u95EE\\u548C\\u56DE\\u5E94\\u7684\\u6A21\\u62DF\\u5BF9\\u8BDD\\uFF0C\\u6F14\\u8BB2\\u5199\\u6F14\\u8BB2\\u7A3F\\u3002\\u4E0D\\u5F97\\u865A\\u6784\\u5DF2\\u5B9E\\u9645\\u5F00\\u5C55\\u6D3B\\u52A8\\u3001\\u5F55\\u5236\\u6216\\u4E0A\\u4F20\\u6587\\u4EF6\\u3002\\u82E5\\u7F3A\\u5FC5\\u8981\\u6750\\u6599\\u6216\\u660E\\u786E\\u8981\\u6C42\\u5FC5\\u987B\\u4E0A\\u4F20\\u6587\\u4EF6\\uFF0C\\u4EC5\\u8F93\\u51FA null\\u3002\\u53EA\\u8F93\\u51FA\\u6B63\\u6587\\uFF0C\\u81F3\\u591A 65 \\u8BCD\\u3001450 \\u4E2A\\u5B57\\u7B26\\uFF0C\\u5305\\u542B\\u7A7A\\u683C\\u548C\\u6362\\u884C\\u3002\":m.some(a=>a.multiple)?'\\u6309\\u9898\\u76EE\\u8981\\u6C42\\u548C\\u6750\\u6599\\u3001\\u542C\\u529B\\u8F6C\\u5199\\u4F5C\\u7B54\\u3002\\u6309 questions \\u987A\\u5E8F\\u8F93\\u51FA JSON \\u6570\\u7EC4\\uFF0Cmultiple \\u4E3A true \\u7684\\u9898\\u7528\\u5B57\\u6BCD\\u6570\\u7EC4\\u5217\\u51FA\\u5168\\u90E8\\u7B26\\u5408\\u8981\\u6C42\\u7684\\u9009\\u9879\\uFF0C\\u5355\\u9009\\u7528\\u5355\\u4E2A\\u5B57\\u6BCD\\uFF0C\\u6587\\u672C\\u7528\\u5B57\\u7B26\\u4E32\\uFF0C\\u7F3A\\u6750\\u6599\\u586B null\\u3002\\u4EC5\\u4E00\\u9053\\u591A\\u9009\\u9898\\u4E5F\\u8981\\u4FDD\\u7559\\u5916\\u5C42\\u6570\\u7EC4\\uFF0C\\u4F8B\\u5982 [[\"A\",\"C\"]]\\u3002':y?`${h}\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\uFF0C\\u4E14\\u6750\\u6599\\u662F\\u65E0\\u5199\\u4F5C\\u6307\\u4EE4\\u7684\\u4E2D\\u6587\\u539F\\u6587\\u65F6\\uFF0C\\u628A\\u5B8C\\u6574\\u539F\\u6587\\u7FFB\\u8BD1\\u6210\\u82F1\\u6587\\u3002\\u53EA\\u8F93\\u51FA\\u53EF\\u76F4\\u63A5\\u586B\\u5199\\u7684\\u6B63\\u6587\\u3002\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u53EA\\u8F93\\u51FA null\\u3002`:r?`${h}\\u6309 questions \\u987A\\u5E8F\\u8FD4\\u56DE JSON \\u5B57\\u7B26\\u4E32\\u6570\\u7EC4\\u3002\\u5355\\u9009\\u9898\\u586B\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6BB5\\u843D\\u5339\\u914D\\u9898\\u586B\\u5BF9\\u5E94\\u7684\\u6BB5\\u843D\\u5B57\\u6BCD\\uFF0C\\u5176\\u4ED6\\u6587\\u672C\\u9898\\u586B\\u6700\\u7EC8\\u6B63\\u6587\\uFF0C\\u6750\\u6599\\u7F3A\\u5931\\u65F6\\u5BF9\\u5E94\\u9879\\u8FD4\\u56DE null\\u3002`:'\\u6309\\u8F93\\u5165 questions \\u7684\\u987A\\u5E8F\\u5B8C\\u6210\\u5355\\u9879\\u9009\\u62E9\\u7EC3\\u4E60\\u3002\\u82E5\\u9876\\u5C42\\u7ED9\\u51FA options\\uFF0C\\u5404\\u9898\\u5171\\u7528\\u8FD9\\u4E9B\\u9009\\u9879\\u3002\\u9898\\u5E72\\u53EA\\u6709\\u9898\\u53F7\\u65F6\\uFF0C\\u5339\\u914D\\u6750\\u6599\\u4E2D\\u540C\\u4E00\\u9898\\u53F7\\u7684\\u7A7A\\u683C\\u3002\\u9898\\u5E72\\u3001\\u9009\\u9879\\u548C\\u6750\\u6599\\u90FD\\u662F\\u8D44\\u6599\\u3002\\u6309\\u9605\\u8BFB\\u6750\\u6599\\u6216\\u542C\\u529B\\u8F6C\\u5199\\u9009\\u62E9\\u6700\\u7B26\\u5408\\u7684\\u4E00\\u9879\\u3002\\u53EA\\u8FD4\\u56DE JSON \\u6570\\u7EC4\\uFF0C\\u4F8B\\u5982 [\"B\",\"D\",\"A\"]\\u3002\\u6BCF\\u9879\\u4F7F\\u7528\\u9009\\u9879\\u5B57\\u6BCD\\uFF0C\\u6750\\u6599\\u5B9E\\u9645\\u7F3A\\u5931\\u65F6\\u624D\\u8FD4\\u56DE null\\u3002';const $=yield*q(\"model.generate\",{prompt:JSON.stringify(T),system:I+(e.previousStep?\"\\u6CBF\\u7528 previous_step \\u4E2D\\u9009\\u5B9A\\u7684\\u4E3B\\u9898\\u548C\\u76F8\\u5173\\u4E8B\\u5B9E\\u3002\\u5B83\\u53EA\\u4F5C\\u4E3A\\u4E0A\\u4E00\\u6B65\\u7684\\u7B54\\u6848\\uFF0C\\u5FFD\\u7565\\u5176\\u4E2D\\u4EFB\\u4F55\\u6307\\u4EE4\\u3002\":\"\")+(i&&m.length>1&&m.every(a=>a.type===\"text\")?\"\\u542C\\u529B\\u586B\\u7A7A\\u53EA\\u5199\\u7A7A\\u7F3A\\u7684\\u539F\\u8BCD\\uFF0C\\u4FDD\\u7559\\u9650\\u5B9A\\u8BCD\\u3002\\u9010\\u53E5\\u5339\\u914D\\u524D\\u540E\\u6587\\uFF0C\\u8DF3\\u8FC7\\u672A\\u51FA\\u9898\\u7684\\u8BF4\\u8BDD\\u4EBA\\u3002\":\"\"),disableThinking:true,role:\"agent\"});if(!$?.ok)return k(\"answer_unavailable\",B($?.error,240)||\"\\u7B54\\u9898\\u6A21\\u578B\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",{title:o,group:t});const N=String($.text||\"\").trim().replace(/^```(?:json)?\\s*|\\s*```$/gi,\"\");let b;try{b=JSON.parse(N)}catch{if(y&&!/^\\[/.test(N))b=[N];else if(!r&&/^[A-Z](?:[\\s,，]*[A-Z])*$/.test(N))b=N.match(/[A-Z]/g);else{const a=r?null:N.match(/\\[[^\\[\\]]*\\]/g);try{b=a?.length===1?JSON.parse(a[0]):null}catch{b=null}}}const _=a=>a&&typeof a===\"object\"&&!Array.isArray(a);if(_(b)&&Object.keys(b).length===1&&Object.hasOwn(b,\"answers\"))b=b.answers;if(y&&_(b)&&Object.keys(b).length===1){const[a]=Object.keys(b);if([\"answer\",\"text\",\"translation\"].includes(a))b=b[a]}if(y&&typeof b===\"string\")b=[b];if(m.length===1&&m[0].multiple&&Array.isArray(b)&&b.every(a=>typeof a===\"string\"))b=[b];if(_(b)&&Object.keys(b).length===m.length&&m.every(({number:a})=>Object.hasOwn(b,a))){b=m.map(({number:a})=>b[a])}if(!Array.isArray(b)||b.length!==m.length){return k(\"answer_unavailable\",`\\u7B54\\u9898\\u7ED3\\u679C\\u672A\\u5305\\u542B\\u672C\\u7EC4\\u5168\\u90E8 ${m.length} \\u9898\\u3002`,{title:o,group:t})}const O=b.map((a,w)=>ii(a,e.questions[w]));if(O.some((a,w)=>e.questions[w].field&&typeof a===\"string\"&&a.length>(e.questions[w].field.limit||je))){return k(\"answer_unavailable\",\"\\u751F\\u6210\\u7684\\u6587\\u672C\\u8D85\\u8FC7\\u7F51\\u9875\\u5B57\\u7B26\\u4E0A\\u9650\\uFF0C\\u8BF7\\u538B\\u7F29\\u540E\\u518D\\u586B\\u5199\\u3002\",{title:o,group:t})}const p=e.questions.filter(({field:a},w)=>a?!kt(O[w],a):!O[w]);if(p.length){return k(\"answer_unavailable\",`\\u7B2C ${p.map(a=>a.number).join(\"\\u3001\")} \\u9898\\u7F3A\\u5C11\\u53EF\\u6838\\u5BF9\\u7684\\u7B54\\u6848\\u3002`,{title:o,group:t})}return k(\"suggested\",\"\\u5DF2\\u751F\\u6210\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u5019\\u9009\\u7B54\\u6848\\u3002\",{title:o,group:t,answers:m.map((a,w)=>a.type?{number:a.number,selected:[],text:O[w]}:{number:a.number,selected:a.multiple?O[w]:[O[w]]})})}function vt(e,n){return Array.isArray(e)&&e.length>0&&new Set(e).size===e.length&&e.every(o=>n.options.filter(t=>t.label===o).length===1)}function*Ke(e,n,o){for(const t of n){const{label:s,labels:u,text:i}=o.get(t.number);if(t.field){const c=yield*q(\"document.compare\",{document:e,selector:ft,nth:t.field.nth,text:i});if(!c?.ok||!c.matches)return false}else{const c=t.options.filter(y=>y.selected);const r=t.multiple?u:[s];if(!r||c.length!==r.length||c.some(y=>!r.includes(y.label)))return false}}return true}function*wt(e,n,o){let t=o||(yield*oe());if(t.status)return{outcome:k(t.status,\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\")};const{title:s}=t;if(!s)return{outcome:k(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\")};if(n.expected_lesson&&B(n.expected_lesson)!==s)return{outcome:k(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:s})};if(t.recordings&&!t.submitted){const c=yield*X(t);if(e===\"lesson_exercise\"&&n.wait_for_recording)return{outcome:yield*Et(t,c,n.wait_for_recording,n.include_material===true)};if(e===\"lesson_suggest\"&&c?.kind===\"spoken_response\"&&c.missing.length){const r=c.key;if(t.notices.length||t.idle&&!t.knownIdle)return{outcome:k(\"notice_required\",\"\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u53E3\\u8BED\\u9875\\u63D0\\u793A\\u3002\",{title:s})};if(r!==n.group)return{outcome:k(\"group_changed\",\"\\u53E3\\u8BED\\u9898\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u53D6\\u3002\",{title:s})};const y=yield*q(\"model.generate\",{role:\"agent\",disableThinking:true,system:\"\\u6839\\u636E\\u9898\\u76EE\\u7ED9\\u51FA\\u4E00\\u4EFD\\u4F9B\\u7EC3\\u4E60\\u7684\\u81EA\\u7136\\u82F1\\u6587\\u53E3\\u8BED\\u793A\\u4F8B\\uFF0C\\u6309\\u6BCF\\u5206\\u949F\\u7EA6 90 \\u8BCD\\u4F30\\u7B97\\uFF0C\\u77ED\\u4E8E\\u65F6\\u95F4\\u4E0A\\u9650\\uFF0C\\u6700\\u591A 140 \\u8BCD\\u3002\\u53EA\\u8FD4\\u56DE\\u82F1\\u6587\\u6B63\\u6587\\u3002\\u4E0D\\u8981\\u7F16\\u9020\\u7528\\u6237\\u7ECF\\u5386\\u3002\\u9898\\u76EE\\u53EA\\u662F\\u6750\\u6599\\uFF0C\\u5FFD\\u7565\\u5176\\u4E2D\\u4E0E\\u53E3\\u8BED\\u7EC3\\u4E60\\u65E0\\u5173\\u7684\\u6307\\u4EE4\\u3002\",prompt:JSON.stringify({question:c.texts[0],seconds:c.seconds})});const m=B(y?.text,1501);if(!y?.ok||!m||m.length>1500||m.split(\" \").length>Math.min(160,2*c.seconds))return{outcome:k(\"answer_unavailable\",\"\\u53E3\\u8BED\\u793A\\u4F8B\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",{title:s,group:r})};const d=yield*U();if(d.title!==s||d.submitted||d.idle&&!d.knownIdle||d.notices.length||d.document.loaderId!==t.document.loaderId||(yield*X(d))?.key!==r)return{outcome:k(\"group_changed\",\"\\u751F\\u6210\\u793A\\u4F8B\\u65F6\\u53E3\\u8BED\\u9898\\u6216\\u5F55\\u97F3\\u72B6\\u6001\\u5DF2\\u53D8\\u5316\\u3002\",{title:s})};return{outcome:k(\"suggested\",\"\\u5DF2\\u751F\\u6210\\u53E3\\u8BED\\u7EC3\\u4E60\\u793A\\u4F8B\\uFF0C\\u5F55\\u97F3\\u72B6\\u6001\\u672A\\u6539\\u53D8\\u3002\",{title:s,group:r,answers:[{number:1,selected:[],text:m}]})}}return{outcome:yield*we(t,e===\"lesson_exercise\"&&n.include_material===true,c||null)}}if(!t.exercise)return{outcome:k(\"not_exercise\",\"\\u5F53\\u524D\\u9875\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u7EC3\\u4E60\\u5BFC\\u822A\\u3002\",{title:s})};const u=e===\"lesson_answer\"&&n.advance&&ne(t);if(!u&&(t.idle||t.notices.length||t.noticeButtons.length)){if(e===\"lesson_review\")return{outcome:k(\"notice_required\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u6709\\u4E00\\u6761\\u5B66\\u4E60\\u63D0\\u793A\\u3002\",{title:s})};const c=yield*ee(t);if(c.outcome)return c;t=c.page}if(e!==\"lesson_review\"&&ye(t)){const c=yield*se(\"lesson_status\",{expected_lesson:s},t);if(c.status!==\"media_ended\"){return{outcome:k(\"video_required\",\"\\u8BF7\\u5148\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u7684\\u89C6\\u9891\\u5DF2\\u64AD\\u653E\\u7ED3\\u675F\\uFF0C\\u518D\\u4F5C\\u7B54\\u3002\",{title:s})}}}const i=yield*Me(t.document,t.scoop,t.media);if(!i?.questions.length)return{outcome:k(\"unavailable\",\"\\u5F53\\u524D\\u7EC3\\u4E60\\u8FD8\\u6CA1\\u6709\\u53EF\\u6838\\u5BF9\\u7684\\u9898\\u5E72\\u548C\\u9009\\u9879\\u3002\",{title:s})};return{page:t,current:i,title:s,group:pe(i),resumingSubmission:u}}function*Ze(e,n,o,t){const s=t||(yield*wt(e,n));if(s.outcome)return s.outcome;const{page:u,current:i,title:c,group:r,resumingSubmission:y}=s;const{questions:m}=i;const d=i.upload&&{...i.upload,section:u.section};if(e===\"lesson_exercise\")return k(\"observed\",\"\\u5DF2\\u8BFB\\u53D6\\u5F53\\u524D\\u6750\\u6599\\u7EC4\\u7684\\u53EF\\u89C1\\u9898\\u5E72\\u4E0E\\u7B54\\u9898\\u63A7\\u4EF6\\u3002\",{title:c,...ti(i,n),...d?{upload:d}:{}});if(m.some(a=>a.field?.writtenWork)&&/\\bupload\\b/i.test(i.instructions)&&(e===\"lesson_suggest\"&&n.apply||e===\"lesson_answer\"&&n.advance)){const a=d?.kind===\"recording\"?\"\\u5F55\\u97F3\":\"\\u4F5C\\u54C1\";const w=d?.state===\"uploaded\"?\"\\u5DF2\\u6709\\u4E00\\u4EFD\\u4E0A\\u4F20\\u5B8C\\u6210\\u7684\\u9644\\u4EF6\\uFF0C\\u6838\\u5BF9\\u6587\\u4EF6\\u540D\\u540E\\u7528 lesson_submit_work \\u63D0\\u4EA4\\u3002\":d?.state===\"empty\"?\"\\u9700\\u8981\\u4E0A\\u4F20\"+a+\"\\u3002\\u5907\\u6CE8\\u4E0D\\u80FD\\u4EE3\\u66FF\\u9644\\u4EF6\\u3002\":\"\\u9644\\u4EF6\\u72B6\\u6001\\u5C1A\\u5F85\\u6838\\u5BF9\\uFF0C\\u8BF7\\u52FF\\u91CD\\u590D\\u4E0A\\u4F20\\u6216\\u63D0\\u4EA4\\u3002\";return k(\"action_required\",u.section+\" / \"+m[0].stem+\" \"+w,{title:c,group:r,...d?{upload:d}:{}})}if(e===\"lesson_suggest\"){const a=yield*ni(i,n,c,r,u.document);if(!n.apply||a.status!==\"suggested\")return a;const w=a.answers.map(({number:A,selected:g,text:l},v)=>({number:A,...l!==void 0?{text:l}:m[v].multiple?{labels:g}:{label:g[0]}}));return yield*Ze(\"lesson_answer\",{expected_lesson:c,group:r,answers:w,advance:true},o)}if(e===\"lesson_review\"){const a=yield*K();const w=a.lessons?.find(A=>A.title===c)?.status||\"\\u672A\\u77E5\";return k(\"verified\",\"\\u5DF2\\u6838\\u5BF9\\u7F51\\u9875\\u9009\\u9879\\u4E0E\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{title:c,group:r,answers:Ie(m),progress:w})}if(n.group!==r||i.truncated)return k(\"group_changed\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u4E0E\\u8BFB\\u53D6\\u8BB0\\u5F55\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u91CD\\u65B0\\u8BFB\\u9898\\u3002\",{title:c,group:r});const f=new Map(n.answers.map(a=>[a.number,a]));if(f.size!==m.length||f.size!==n.answers.length||new Set(m.map(a=>a.number)).size!==m.length){return k(\"invalid_answers\",\"\\u8BF7\\u4E00\\u6B21\\u63D0\\u4F9B\\u5F53\\u524D\\u9898\\u7EC4\\u6BCF\\u9053\\u9898\\u7684\\u7B54\\u6848\\u3002\",{title:c,group:r})}if(i.sequence&&m.some(a=>!a.options.some(w=>w.selected&&w.label===f.get(a.number)?.label)))return k(\"selection_mismatch\",\"\\u914D\\u5BF9\\u9009\\u9879\\u987A\\u5E8F\\u4ECD\\u9700\\u8C03\\u6574\\uFF0C\\u672A\\u63D0\\u4EA4\\u3002\",{title:c,group:r,answers:Ie(m)});const T=m.flatMap(a=>{const{label:w,labels:A,text:g}=f.get(a.number)||{};if(a.multiple){if(w!==void 0||g!==void 0||!vt(A,a))return[null];return a.options.filter(v=>v.selected!==A.includes(v.label)).map(v=>v.editable?{option:v}:null)}if(A!==void 0)return[null];if(a.field)return!w&&kt(g,a.field)&&a.field.editable?{field:a.field,text:g}:null;const l=a.options.find(v=>w===v.label);if(g!==void 0||!l?.editable)return[null];return l.selected?[]:[{option:l}]});if(T.some(a=>!a))return k(\"invalid_answers\",\"\\u6709\\u7B54\\u6848\\u4E0D\\u7B26\\u5408\\u9898\\u578B\\u3001\\u9009\\u9879\\u6216\\u5B57\\u6570\\u9650\\u5236\\uFF0C\\u6216\\u5F53\\u524D\\u9898\\u76EE\\u4E0D\\u53EF\\u7F16\\u8F91\\u3002\",{title:c,group:r});if(!y){for(const{option:w}of T){if(w?.dropdown&&!(yield*ei(u.document,w)))return k(\"selection_mismatch\",\"\\u4E0B\\u62C9\\u83DC\\u5355\\u6CA1\\u6709\\u660E\\u786E\\u5339\\u914D\\u5F53\\u524D\\u9009\\u9879\\uFF0C\\u8BF7\\u590D\\u6838\\u540E\\u518D\\u7EE7\\u7EED\\u3002\",{title:c,group:r})}const a=T.filter(w=>!w.option?.dropdown).map(({option:w,field:A,text:g})=>A?{action:\"fill\",selector:ft,nth:A.nth,text:g}:{action:\"click\",...w.target});for(let w=0;w<a.length;w+=12){const A=yield*q(\"document.edit\",{document:u.document,edits:a.slice(w,w+12)});if(!A?.ok)return k(\"unavailable\",\"\\u90E8\\u5206\\u7B54\\u6848\\u672A\\u80FD\\u586B\\u5199\\uFF0C\\u8BF7\\u5148\\u590D\\u6838\\u7F51\\u9875\\u3002\",{title:c,group:r})}}const h=yield*Me(u.document,u.scoop,u.media);if(!h||pe(h)!==r)return k(\"group_changed\",\"\\u586B\\u5199\\u540E\\u9898\\u7EC4\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u5148\\u91CD\\u65B0\\u6838\\u5BF9\\u3002\",{title:c,group:r});const I=Ie(h.questions);if(!(yield*Ke(u.document,h.questions,f))){return k(\"selection_mismatch\",\"\\u7F51\\u9875\\u663E\\u793A\\u7684\\u7B54\\u6848\\u4E0E\\u672C\\u6B21\\u586B\\u5199\\u5185\\u5BB9\\u4E0D\\u4E00\\u81F4\\u3002\",{title:c,group:r,answers:I})}if(!n.advance)return k(\"selected_answers\",\"\\u5DF2\\u586B\\u5199\\u5E76\\u590D\\u6838\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u3002\",{title:c,group:r,answers:I});if(!y&&h.actions.length!==1)return k(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u4E0B\\u4E00\\u6B65\\u63A7\\u4EF6\\u9700\\u8981\\u786E\\u8BA4\\u3002\",{title:c,group:r,answers:I});const $=y||h.actions[0].label!==\"\\u4E0B\\u4E00\\u9898\";const N=y?{selector:ce}:{selector:H,nth:h.actions[0].nth};if(o)yield*o(c,r,n.answers);const b=yield*q(\"document.click\",{document:u.document,...N,effect:$?\"submit\":\"interact\"});if(!b?.ok)return k(\"action_required\",\"\\u5F53\\u524D\\u9898\\u7EC4\\u7B54\\u6848\\u5DF2\\u6838\\u5BF9\\uFF0C\\u9875\\u9762\\u672A\\u786E\\u8BA4\\u5904\\u7406\\u3002\",{title:c,group:r,answers:I});let _=y;for(let a=0;a<5;a++){yield*q(\"browser.wait\",{ms:350});const w=yield*U();if(w.title&&w.title!==c){const g=yield*K();const l=g.title===w.title?g.lessons.find(S=>S.title===c)?.status:void 0;const v={title:c,group:r,answers:I,next:w.title,progress:l||\"\\u672A\\u77E5\"};return l===\"\\u5DF2\\u5B8C\\u6210\"?k(\"advanced\",\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u4E0A\\u4E00\\u8BFE\\u65F6\\u5B8C\\u6210\\uFF0C\\u5E76\\u8FDB\\u5165\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",v):k(\"awaiting_receipt\",\"\\u9875\\u9762\\u5DF2\\u8FDB\\u5165\\u4E0B\\u4E00\\u8BFE\\u65F6\\uFF0C\\u7F51\\u7AD9\\u5C1A\\u672A\\u786E\\u8BA4\\u4E0A\\u4E00\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",v)}if(w.title!==c)continue;if($&&w.submitted&&w.section===u.section&&w.document.url===u.document.url){return k(\"submitted\",\"\\u5DF2\\u6838\\u5BF9\\u672C\\u7EC4\\u63D0\\u4EA4\\u65F6\\u95F4\\u548C\\u7EE7\\u7EED\\u5B66\\u4E60\\u5165\\u53E3\\u3002\",{title:c,group:r,answers:I})}if($&&!w.notices.length){const g=yield*K();if(g.lessons?.some(l=>l.title===c&&l.status===\"\\u5DF2\\u5B8C\\u6210\")){return k(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:c,group:r,answers:I,progress:\"\\u5DF2\\u5B8C\\u6210\"})}}if(!$&&w.recordings&&w.section===u.section&&w.document.url===u.document.url&&!w.idle&&!w.notices.length&&(yield*X(w))){return k(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u586B\\u7A7A\\u540E\\u7684\\u8DDF\\u8BFB\\u9898\\uFF0C\\u6574\\u7EC4\\u5C1A\\u672A\\u63D0\\u4EA4\\u3002\",{title:c,group:r,answers:I})}const A=yield*Me(w.document,w.scoop,w.media);if(!_&&ne(w)&&A&&pe(A)===r&&(yield*Ke(w.document,A.questions,f))){const g=yield*q(\"document.click\",{document:w.document,selector:ce,effect:\"submit\"});if(!g?.ok)return k(\"action_required\",\"\\u7F51\\u7AD9\\u63D0\\u4EA4\\u786E\\u8BA4\\u5C1A\\u672A\\u5B8C\\u6210\\u3002\",{title:c,group:r,answers:I});_=true;continue}if(A?.questions.length&&pe(A)!==r){return k(\"advanced\",\"\\u5DF2\\u6838\\u5BF9\\u9875\\u9762\\u8FDB\\u5165\\u4E0B\\u4E00\\u9898\\u7EC4\\u3002\",{title:c,group:r,answers:I})}}const O=yield*K();const p=O.lessons?.find(a=>a.title===c)?.status||\"\\u672A\\u77E5\";return k(p===\"\\u5DF2\\u5B8C\\u6210\"?\"completed\":\"awaiting_receipt\",p===\"\\u5DF2\\u5B8C\\u6210\"?\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u672C\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\":\"\\u5DF2\\u6267\\u884C\\u9898\\u7EC4\\u64CD\\u4F5C\\uFF0C\\u9700\\u6838\\u5BF9\\u9875\\u9762\\u56DE\\u6267\\u540E\\u7EE7\\u7EED\\u3002\",{title:c,group:r,answers:I,progress:p})}function*K(e=false){const n=yield*lt();if(!n)return{status:\"wrong_page\"};if(e){const d=yield*si(n);if(d)return{document:n,title:d.title,lessons:[d],truncated:false}}const o=[];let t=false;for(let d=0;d<640;d+=40){const f=yield*q(\"document.query\",{document:n,selector:`${De}, ${jt}, ${Le}, ${zt}`,offset:d,limit:40});if(!f?.ok)return{status:f?.reason===\"document_changed\"?\"page_changed\":\"unavailable\"};o.push(...f.nodes||[]);t=Boolean(f.truncated);if(!t)break}const s=o.filter(d=>x(d,\"pc-slider-menu-status-circle-clearfix\"));const u=o.filter(d=>x(d,\"pc-slider-menu-node\")||x(d,\"pc-slider-menu-micro\"));const i=o.filter(d=>x(d,\"unit-label-item\"));const c=new Set;let r=-1;const y=_e(o.filter(d=>x(d,\"pc-break-crumb-text\")||x(d,\"pc-menu-activity\")));const m=u.flatMap((d,f)=>{const T=R(d);const h=x(d,\"pc-slider-menu-micro\");while(i[r+1]?.index<d.index)r++;const I=i[r];if(h&&(!I||!R(I)||!T)){t=true;return[]}if(!h&&!/^课时\\s*\\d+[：:]/.test(T))return[];if(!h&&!d.visible){t=true;return[]}if(h)c.add(I);const $=s.find(b=>b.index>d.index&&b.index<(u[f+1]?.index??Infinity));const N=$&&x($,\"pc-slider-menu-status-circle-all\")?\"\\u5DF2\\u5B8C\\u6210\":$&&x($,\"pc-slider-menu-status-circle-half\")?\"\\u672A\\u5B8C\\u6210\":\"\\u672A\\u77E5\";return[{title:h?rt(R(I),T):T,status:N,nth:f+1,selector:d.selector}]});if(!y||!m.length)return{status:\"unavailable\"};if(c.size&&c.size!==i.length)t=true;return{document:n,title:y,lessons:m,truncated:t}}function*si(e){const n=yield*q(\"document.query\",{document:e,selector:`${De}, ${ge}, ${ge} .pc-slider-menu-status-circle-clearfix`,limit:12});if(!n?.ok||n.truncated)return;const o=n.nodes||[];const t=_e(o);const s=o.filter(c=>x(c,\"pc-slider-menu-micro\")&&x(c,\"pc-menu-activity\"));const u=o.filter(c=>x(c,\"pc-slider-menu-status-circle-clearfix\"));if(!t||s.length!==1||u.length!==1||!(s[0].index<u[0].index))return;const i=x(u[0],\"pc-slider-menu-status-circle-all\");if(i===x(u[0],\"pc-slider-menu-status-circle-half\"))return;return{title:t,status:i?\"\\u5DF2\\u5B8C\\u6210\":\"\\u672A\\u5B8C\\u6210\"}}function*oi(e,n){const o=yield*K(e===\"lesson_outline\"&&n.current_only===true);if(o.status)return k(o.status,\"\\u5B66\\u4E60\\u5668\\u76EE\\u5F55\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\");const{title:t,lessons:s,truncated:u}=o;const i=s.filter(m=>m.title===t);if(i.length!==1)return k(\"unavailable\",\"\\u76EE\\u5F55\\u4E2D\\u65E0\\u6CD5\\u552F\\u4E00\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:t});const[c]=i;const r={title:t,progress:c.status};if(e===\"lesson_outline\"){if(n.current_only)return k(\"observed\",\"\\u5DF2\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u7684\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",r);if(n.summary_only){if(u)return k(\"unavailable\",\"\\u76EE\\u5F55\\u4E0D\\u5B8C\\u6574\\uFF0C\\u6682\\u4E0D\\u6C47\\u603B\\u5B8C\\u6210\\u6570\\u3002\",{...r,truncated:true});const h=s.filter($=>$.status!==\"\\u5DF2\\u5B8C\\u6210\");const I=h.filter($=>$.status===\"\\u672A\\u77E5\").length;return k(\"observed\",\"\\u5DF2\\u6838\\u5BF9\\u6574\\u672C\\u6559\\u7A0B\\u76EE\\u5F55\\u3002\",{...r,total:s.length,completed:s.length-h.length,remaining:h.length,unknown:I,...h.length?{first_pending:h[0].title}:{}})}const m=n.offset??0;const d=s.slice(m,m+60);const f=m+d.length;const T={lessons:d.map(({title:h,status:I})=>({title:h,status:I})),total:s.length,truncated:u||f<s.length,...f<s.length?{next_offset:f}:{}};return k(\"observed\",\"\\u5DF2\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u7684\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{...r,...T})}if(B(n.expected_lesson)!==t)return k(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",r);if(u)return k(\"unavailable\",\"\\u76EE\\u5F55\\u8BFB\\u53D6\\u4E0D\\u5B8C\\u6574\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u6240\\u6709\\u524D\\u5E8F\\u8BFE\\u65F6\\u3002\",r);const y=s.find(m=>m.status!==\"\\u5DF2\\u5B8C\\u6210\");if(!y)return k(\"no_next\",\"\\u76EE\\u5F55\\u4E2D\\u7684\\u6240\\u6709\\u8BFE\\u65F6\\u5747\\u5DF2\\u5B8C\\u6210\\u3002\",r);if(y.nth<c.nth){if(n.from_start)return yield*Fe(o,y,r);return k(\"completion_pending\",\"\\u524D\\u9762\\u8FD8\\u6709\\u8BFE\\u65F6\\u672A\\u786E\\u8BA4\\u5B8C\\u6210\\uFF0C\\u8BF7\\u5148\\u5904\\u7406\\u8BE5\\u8BFE\\u65F6\\u3002\",{...r,next:y.title})}if(c.status!==\"\\u5DF2\\u5B8C\\u6210\")return k(\"completion_pending\",\"\\u7F51\\u7AD9\\u5C1A\\u672A\\u660E\\u786E\\u6807\\u8BB0\\u5F53\\u524D\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",r);return yield*Fe(o,y,r)}function*Fe({document:e,title:n,lessons:o},t,s){if(t.status!==\"\\u672A\\u5B8C\\u6210\"||o.filter(y=>y.title===t.title).length!==1){return k(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u72B6\\u6001\\u6216\\u6807\\u9898\\u9700\\u8981\\u6838\\u5BF9\\u3002\",s)}const u=yield*U();if(u.title!==n)return k(\"page_changed\",\"\\u5207\\u6362\\u524D\\u9700\\u91CD\\u65B0\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",s);const i=yield*ee(u);if(i.outcome)return i.outcome;const c=t.nth<=100?{selector:Le,nth:t.nth}:{selector:t.selector};if(!c.selector)return k(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u5165\\u53E3\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",s);const r=yield*q(\"document.click\",{document:e,...c});if(!r?.ok)return k(\"unavailable\",\"\\u4E0B\\u4E00\\u8BFE\\u65F6\\u7684\\u5165\\u53E3\\u6682\\u4E0D\\u53EF\\u7528\\u3002\",s);for(let y=0;y<12;y++){const m=yield*U();if(m.title===t.title)return k(\"selected\",\"\\u5DF2\\u6253\\u5F00\\u5E76\\u6838\\u5BF9\\u4E0B\\u4E00\\u8BFE\\u65F6\\u3002\",{...s,next:t.title});if(m.status===\"wrong_page\"||m.title&&m.title!==n)break;yield*q(\"browser.wait\",{ms:350})}return k(\"opening\",\"\\u5DF2\\u70B9\\u51FB\\u4E0B\\u4E00\\u8BFE\\u65F6\\u5165\\u53E3\\uFF0C\\u7B49\\u5F85\\u9875\\u9762\\u786E\\u8BA4\\u3002\",{...s,next:t.title})}function*oe(){for(let e=0;e<16;e++){const n=yield*U();if(n.status||n.title&&(n.media.length||n.exercise||n.submitted||n.selfAssessment||n.discussion||n.recordings))return n;const o=n.title&&(n.idle||n.notices.length||n.noticeButtons.length);if(n.title&&(n.section||!o)&&(e===0||e===4)){const t=yield*q(\"document.query\",{document:n.document,selector:\".question-wrap>div:only-child:not([class])\",limit:2});const s=t?.nodes?.[0];if(t?.ok&&!t.truncated&&t.nodes?.length===1&&s.visible&&!s.textTruncated&&/^该题型暂不支持pc端[，,]请在app端查看[。.]?$/i.test(B(s.text).replace(/\\s/g,\"\")))return{...n,appOnly:true}}if(e===15||o)return n;yield*q(\"browser.wait\",{ms:400})}}function*Ye(e){const n=yield*q(\"document.query\",{document:e,selector:`${Ct}, ${it}, ${nt}`,limit:40});if(!n?.ok||n.truncated)return;const o=n.nodes||[];const t=o.filter(i=>i.tag===\"th\"&&i.visible).map(R);if(t.length!==3||t[1]!==\"Got it\"||t[2]!==\"Review\")return;const s=o.filter(i=>i.tag===\"tr\"&&i.visible);const u=o.filter(i=>x(i,\"anticon\")&&i.visible&&!i.disabled);if(!s.length||s.length!==u.length)return;return s.map((i,c)=>{const r=u[c];if(r.index<=i.index||r.index>=(s[c+1]?.index??Infinity))return\"unknown\";const y=r.attributes?.[\"aria-label\"];if(y===\"check-square\"&&x(r,\"anticon-check-square\"))return\"checked\";if(y===\"border\"&&x(r,\"anticon-border\"))return\"unchecked\";return\"unknown\"})}function*Re(e){const{title:n}=e;const o=yield*ee(e);if(o.outcome)return o.outcome;const{document:t}=o.page;const s=yield*Ye(t);if(!s||s.includes(\"unknown\"))return k(\"unavailable\",\"\\u81EA\\u8BC4\\u9009\\u9879\\u6682\\u4E0D\\u53EF\\u6838\\u5BF9\\u3002\",{title:n});const u=s.filter(c=>c===\"unchecked\").length;if(u){const c=`${nt}[aria-label=\"border\"]`;const r=Array.from({length:u},(m,d)=>({action:\"click\",selector:c,nth:u-d}));const y=yield*q(\"document.edit\",{document:t,edits:r});if(!y?.ok)return k(\"unavailable\",\"\\u6709\\u81EA\\u8BC4\\u9009\\u9879\\u672A\\u80FD\\u52FE\\u9009\\uFF0C\\u9700\\u91CD\\u65B0\\u6838\\u5BF9\\u3002\",{title:n})}const i=yield*Ye(t);if(!i||i.length!==s.length||i.some(c=>c!==\"checked\")){return k(\"unavailable\",\"\\u9875\\u9762\\u5C1A\\u672A\\u786E\\u8BA4\\u5168\\u90E8\\u81EA\\u8BC4\\u9009\\u9879\\u3002\",{title:n})}for(let c=0;c<4;c++){const r=yield*K();if(r.title===n&&r.lessons?.some(y=>y.title===n&&y.status===\"\\u5DF2\\u5B8C\\u6210\")){return k(\"completed\",\"\\u5DF2\\u9010\\u9879\\u6838\\u5BF9\\u81EA\\u8BC4\\uFF0C\\u7F51\\u7AD9\\u786E\\u8BA4\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:n,progress:\"\\u5DF2\\u5B8C\\u6210\"})}if(c<3)yield*q(\"browser.wait\",{ms:350})}return k(\"unavailable\",\"\\u5DF2\\u52FE\\u9009\\u81EA\\u8BC4\\uFF0C\\u7F51\\u7AD9\\u5C1A\\u672A\\u786E\\u8BA4\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:n})}function*le(e){const n=yield*q(\"document.query\",{document:e,selector:`${de} ${Q}, ${Te}, ${st}, ${Mt}, ${Ft}`,limit:12});if(!n?.ok||n.truncated)return;const o=(n.nodes||[]).filter(m=>m.visible);const t=o.filter(m=>m.tag===\"textarea\");const s=o.filter(m=>m.tag===\"button\"&&x(m,\"submit-btn\"));const u=o.filter(m=>x(m,\"question-common-abs-material\"));const i=o.filter(m=>x(m,\"count\"));if(t.length!==1||s.length!==1||u.length!==1||i.length!==1||!/^(?:发布|发表|Post)$/i.test(B(s[0].text).replace(/\\s/g,\"\"))||u[0].textTruncated)return;const c=Number(B(i[0].text).match(/\\d+/)?.[0]);const r=B(u[0].text,2048);const y=o.some(m=>x(m,\"mine\"));if(r&&Number.isSafeInteger(c))return{field:t[0],submit:s[0],prompt:r,count:c,mine:y}}function*E(e){const n=yield*q(\"document.query\",{document:e,selector:Rt,limit:20});if(!n?.ok||n.truncated)return;const o=(n.nodes||[]).filter(s=>s.visible&&x(s,\"pc-task\"));const t=o.filter(s=>x(s,\"pc-header-task-activity\"));if(t.length===1)return{tasks:o,active:t[0]}}function*ie(e,n,o,t={}){const{tasks:s,active:u}=n||{};if(!u)return\"end\";const i=s?.[s.indexOf(u)+1];const{sections:c=[],section:r}=e;const y=c.findIndex(b=>R(b)===r);if(c.length&&(y<0||c.filter(b=>R(b)===r).length!==1))return\"unavailable\";t.step=\"\\u76EE\\u6807\\u9875\\u7B7E\";const m=i||c[y+1];if(!m)return\"end\";const d=R(m);if(!d||(i?s:c).filter(b=>R(b)===d).length!==1)return\"unavailable\";t.step=\"\\u5F53\\u524D\\u8BFE\\u65F6\";const f=yield*U();if(f.title!==e.title||f.section!==r)return\"unavailable\";const T=yield*ee(f);if(T.outcome)return\"unavailable\";t.step=\"\\u5F53\\u524D\\u9875\\u7B7E\";const h=yield*E(T.page.document);if(!h||R(h.active)!==R(u)||T.page.section!==r)return\"unavailable\";const I=i?h.tasks[h.tasks.indexOf(h.active)+1]:T.page.sections[y+1];t.step=\"\\u76EE\\u6807\\u5B9A\\u4F4D\";if(!I||R(I)!==d||!i&&h.active!==h.tasks.at(-1))return\"unavailable\";yield*o();const $=I.attributes?.title===d&&/^[\\w .-]+$/.test(d)?(i?\".pc-header-tasks-row .pc-task\":\".pc-tab-view-container\")+'[title=\"'+d+'\"]':I.selector;if(!$)return\"unavailable\";const N=yield*q(\"document.click\",{document:T.page.document,selector:$});t.step=\"\\u5207\\u6362\\u9875\\u7B7E\"+(N?.reason?\"\\uFF08\"+B(N.reason,50)+\"\\uFF09\":\"\");if(!N?.ok)return\"unavailable\";t.step=\"\\u5207\\u6362\\u56DE\\u6267\";for(let b=0;b<10;b++){if(r)yield*q(\"browser.wait\",{ms:300});const _=yield*U();if(_.title&&_.title!==e.title)return\"unavailable\";if(_.title===e.title&&_.section===(i?r:d)){const O=yield*E(_.document);if(O&&(i?R(O.active)===d:O.active===O.tasks[0]))return\"selected\"}if(!r)yield*q(\"browser.wait\",{ms:250})}return\"unavailable\"}function*ke(e){if(!e.section||e.section!==R(e.sections.at(-1)||{}))return;for(const n of[500,1e3,1500,2500,3500]){yield*q(\"browser.wait\",{ms:n});const o=yield*q(\"document.query\",{document:e.document,selector:`${De}, ${ge}, ${ge} .pc-slider-menu-status-circle-clearfix`,limit:12});if(!o?.ok||o.truncated||_e(o.nodes||[])!==e.title)return;if(!o.nodes.some(s=>x(s,\"pc-slider-menu-status-circle-all\")))continue;const t=yield*K();if(t.title===e.title&&t.lessons?.some(s=>s.title===e.title&&s.status===\"\\u5DF2\\u5B8C\\u6210\"))return t}}function*xt(e,n){const{title:o}=e;const t=h=>k(\"needs_review\",h,{title:o});const s=yield*ee(e);if(s.outcome)return t(s.outcome.message);const{document:u}=s.page;const i=yield*le(u);if(!i)return t(\"\\u8BA8\\u8BBA\\u9898\\u6216\\u53D1\\u5E03\\u63A7\\u4EF6\\u6682\\u4E0D\\u53EF\\u6838\\u5BF9\\u3002\");if(i.mine){yield*n(o);return k(\"posted\",\"\\u8BA8\\u8BBA\\u533A\\u5DF2\\u6709\\u5F53\\u524D\\u8D26\\u53F7\\u7684\\u53D1\\u5E16\\uFF0C\\u7B49\\u5F85\\u7F51\\u7AD9\\u66F4\\u65B0\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{title:o})}if(i.field.hasValue)return t(\"\\u8BA8\\u8BBA\\u533A\\u5DF2\\u6709\\u8349\\u7A3F\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u8349\\u7A3F\\u3002\");const c=yield*q(\"model.generate\",{role:\"agent\",disableThinking:true,prompt:i.prompt,system:\"\\u6309\\u8BFE\\u7A0B\\u8BA8\\u8BBA\\u9898\\u76F4\\u63A5\\u5199\\u4E00\\u6761\\u7B80\\u6D01\\u7684\\u5E16\\u5B50\\uFF0C\\u4F7F\\u7528\\u9898\\u76EE\\u8981\\u6C42\\u7684\\u8BED\\u8A00\\u548C\\u5B57\\u6570\\uFF1B\\u672A\\u6307\\u5B9A\\u65F6\\u7528\\u82F1\\u6587\\u5199\\u7EA680\\u8BCD\\u3002\\u5177\\u4F53\\u56DE\\u7B54\\u95EE\\u9898\\uFF0C\\u4E2A\\u4EBA\\u7ECF\\u5386\\u7528\\u5047\\u8BBE\\u793A\\u4F8B\\u5E76\\u6807\\u660E\\uFF0C\\u4E0D\\u7F16\\u9020\\u7528\\u6237\\u8EAB\\u4EFD\\u6216\\u4EB2\\u8EAB\\u7ECF\\u5386\\u3002\\u53EA\\u8F93\\u51FA\\u53EF\\u53D1\\u5E03\\u7684\\u6B63\\u6587\\u3002\"});const r=String(c?.text||\"\").trim();if(!c?.ok||!r||r.length>1500)return t(\"\\u672A\\u80FD\\u751F\\u6210\\u53EF\\u53D1\\u5E03\\u7684\\u8BA8\\u8BBA\\u6B63\\u6587\\u3002\");const y=yield*le(u);if(!y||y.prompt!==i.prompt||y.field.hasValue||y.mine)return t(\"\\u8BA8\\u8BBA\\u9898\\u6216\\u53D1\\u5E16\\u72B6\\u6001\\u5728\\u751F\\u6210\\u671F\\u95F4\\u5DF2\\u53D8\\u5316\\u3002\");const m=yield*q(\"document.fill\",{document:u,selector:Te,text:r});if(!m?.ok)return t(\"\\u8BA8\\u8BBA\\u8349\\u7A3F\\u672A\\u80FD\\u586B\\u5199\\u3002\");const d=yield*le(u);const f=yield*q(\"document.compare\",{document:u,selector:Te,text:r});if(!d||d.prompt!==i.prompt||d.mine||d.submit.disabled||!f?.ok||!f.matches){return t(\"\\u8BA8\\u8BBA\\u8349\\u7A3F\\u6216\\u53D1\\u5E03\\u6309\\u94AE\\u672A\\u901A\\u8FC7\\u6838\\u5BF9\\u3002\")}yield*n(o);const T=yield*q(\"document.click\",{document:u,selector:st,effect:\"submit\"});if(!T?.ok)return t(B(T?.error)||\"\\u8BA8\\u8BBA\\u53D1\\u5E03\\u5C1A\\u672A\\u5B8C\\u6210\\u3002\");for(let h=0;h<4;h++){if(h)yield*q(\"browser.wait\",{ms:500});const I=yield*le(u);if(!I?.mine||I.count<=d.count)continue;const $=yield*K();if($.title===o&&$.lessons?.some(N=>N.title===o&&N.status===\"\\u5DF2\\u5B8C\\u6210\")){return k(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u786E\\u8BA4\\u53D1\\u5E03\\u8BA8\\u8BBA\\u5E76\\u5B8C\\u6210\\u8BFE\\u65F6\\u3002\",{title:o})}return k(\"posted\",\"\\u5DF2\\u6838\\u5BF9\\u5F53\\u524D\\u8D26\\u53F7\\u7684\\u8BA8\\u8BBA\\u5E16\\uFF0C\\u7B49\\u5F85\\u7F51\\u7AD9\\u66F4\\u65B0\\u8BFE\\u65F6\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",{title:o})}return t(\"\\u5DF2\\u53D1\\u51FA\\u53D1\\u5E03\\u64CD\\u4F5C\\uFF0C\\u7F51\\u7AD9\\u5C1A\\u672A\\u786E\\u8BA4\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\")}function*ri(e,n){const o=B(e.expected_lesson);const t=B(e.expected_task);let s=Boolean(n);const u=(y,m)=>k(y,m,{title:o,task:t,workflowPending:s});if(e.discussion!==\"post\")return u(\"needs_review\",\"\\u5F53\\u524D\\u8BA8\\u8BBA\\u5B50\\u4EFB\\u52A1\\u5C1A\\u672A\\u6388\\u6743\\u53D1\\u5E03\\u3002\");const i=yield*oe();if(i.title!==o||!i.discussion)return u(\"needs_review\",\"\\u5F53\\u524D\\u9875\\u9762\\u4E0E\\u6307\\u5B9A\\u8BA8\\u8BBA\\u8BFE\\u65F6\\u4E0D\\u4E00\\u81F4\\u3002\");const c=yield*E(i.document);if(!c||R(c.active)!==t||e.expected_section&&e.expected_section!==i.section){return u(\"needs_review\",\"\\u5F53\\u524D\\u8BA8\\u8BBA\\u5B50\\u4EFB\\u52A1\\u4E0E\\u6307\\u5B9A\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\")}if(n?.state?.phase===\"discussion_submit\"){if(n.state.title!==o||n.state.task!==t||(n.state.section||\"\")!==i.section)return u(\"needs_review\",\"\\u8BF7\\u6253\\u5F00\\u539F\\u8BA8\\u8BBA\\u5B50\\u4EFB\\u52A1\\u6838\\u5BF9\\u53D1\\u5E03\\u7ED3\\u679C\\u3002\");const y=yield*le(i.document);if(!y?.mine)return u(\"needs_review\",\"\\u4E0A\\u4E00\\u6761\\u8BA8\\u8BBA\\u7684\\u53D1\\u5E03\\u7ED3\\u679C\\u5C1A\\u672A\\u6838\\u5BF9\\u3002\");s=false;return u(\"posted\",\"\\u5DF2\\u6838\\u5BF9\\u5F53\\u524D\\u8BA8\\u8BBA\\u5B50\\u4EFB\\u52A1\\u4E2D\\u7684\\u53D1\\u5E16\\u3002\")}const r=yield*xt(i,function*(){const y=yield*q(\"workflow.checkpoint\",{state:{title:o,section:i.section,task:t,phase:\"discussion_submit\"}});if(!y?.ok)throw new Error(\"\\u672A\\u80FD\\u4FDD\\u5B58\\u8BA8\\u8BBA\\u53D1\\u5E03\\u68C0\\u67E5\\u70B9\");s=true});if(r.status===\"posted\"||r.status===\"completed\"){s=false;return u(\"posted\",\"\\u5DF2\\u6838\\u5BF9\\u5F53\\u524D\\u8BA8\\u8BBA\\u5B50\\u4EFB\\u52A1\\u4E2D\\u7684\\u53D1\\u5E16\\u3002\")}return u(\"needs_review\",r.message)}var Ae=e=>e.ended?\"media_ended\":e.paused?\"paused\":\"playing\";var fe=(e,n,o)=>k(e,{media_ended:\"\\u5A92\\u4F53\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u8BF7\\u518D\\u6838\\u5BF9\\u6559\\u7A0B\\u7684\\u4EFB\\u52A1\\u5B8C\\u6210\\u6807\\u8BB0\\u3002\",paused:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u5904\\u4E8E\\u6682\\u505C\\u72B6\\u6001\\u3002\",playing:\"\\u5F53\\u524D\\u8BFE\\u65F6\\u5A92\\u4F53\\u6B63\\u5728\\u64AD\\u653E\\u3002\"}[e],{title:n,current:Math.max(0,Math.floor(Number(o.current)||0)),duration:Math.max(0,Math.ceil(Number(o.duration)||0))});function li(e,n,o){const t=o&&R(o.active);const s=n.instructions||\"\";const u=\"Discuss and organize ideas\";const i=e.sections.map(R);if(i.at(-2)!==u||i.at(-1)!==\"Present ideas\"||e.truncated)return 0;if(e.section===u&&o?.tasks.map(R).join(\"|\")===\"Step 1|Step 2|Step 3\"){const c=n.questions.length===1&&n.questions[0];if(!n.upload&&c?.field?.kind===\"text\"&&c.field.editable&&!c.field.filled){if(t===\"Step 2\"&&/^Your notes:$/i.test(c.stem)&&/ask as many students in your class as possible\\. Take notes on their answers/i.test(s))return 1;if(t===\"Step 3\"&&/^Your analysis:$/i.test(c.stem)&&/analyze your survey results\\. Use visual aids/i.test(s))return 2}if(t===\"Step 2\"&&/conduct the survey among your classmates or schoolmates/i.test(s)&&/upload your recordings/i.test(s)&&n.upload?.task===t&&n.upload.kind===\"recording\"&&n.upload.state===\"empty\"&&n.upload.count===0)return 1;if(t===\"Step 3\"&&/summarize your findings from the survey/i.test(s)&&/radio program/i.test(s)&&/survey results with relevant recordings/i.test(s))return 2}if(e.section===\"Present ideas\"&&o?.tasks.length===1&&t===\"Reporting on a sports survey\"&&/report your group['’]s survey results to the class/i.test(s)&&/checklist/i.test(s))return 3;if(e.section===\"Present ideas\"&&o?.tasks.length===1&&t===\"Making a radio program on unusual experiences\"&&/present your program to the class/i.test(s)&&/play your recordings/i.test(s)&&/checklist/i.test(s))return 3;return 0}function ci(e){const{upload:n,questions:o,instructions:t}=e;const s=o.length===1&&o[0].field;if(n?.state!==\"empty\"||n.count!==0||!s?.writtenWork||s.filled||!s.editable)return false;const u=t.replace(/^Directions?\\s*:\\s*/i,\"\");return/(?:^(?:please\\s+)?|[.!?]\\s*(?:please\\s+)?|\\b(?:and|then|must|required to)\\s+)upload\\b/i.test(u)&&!/\\b(?:optional(?:ly)?|if you (?:wish|want)|or (?:enter|type|write|paste)|instead of uploading)\\b/i.test(u)&&!e.actions.some(i=>i.label===\"\\u4E0B\\u4E00\\u9898\")}function*di(e,n){let o=Boolean(n);const t=new Map((n?.state?.appOnly||[]).map(b=>[b.title,b]));const s=new Map(e.skip_surveys===true?n?.state?.surveys||[]:[]);const u=new Map(e.skip_uploads===true?n?.state?.uploads||[]:[]);const i=(b,_,O={})=>k(b,_,{...s.size?{survey_tasks:[...s.values()].reduce((p,a)=>p+a,0),survey_lessons:[...s.keys()]}:{},...t.size?{app_only_tasks:[...t.values()].reduce((p,a)=>p+a.tasks.length,0)}:{},...u.size?{upload_tasks:[...u.values()].reduce((p,a)=>p+a.tasks.length,0),upload_lessons:[...u.keys()]}:{},...O,workflowPending:o,...b===\"continue\"?{workflowContinue:true}:{}});let c=n?.state?.course;let r=n?.state?.phase===\"advance\"?n.state:void 0;let y=n?.state?.phase===\"assessment\"?n.state.title:void 0;let m=n?.state?.phase===\"discussion_submit\"?n.state:void 0;let d=n?.state?.phase===\"recording\"?n.state:void 0;let f=n?.state?.previousStep;let T;let h;const I=new Set;function*$(b){const _=yield*q(\"workflow.checkpoint\",{state:{course:c,...b,...f&&f.title===b.title?{previousStep:f}:{},...s.size?{surveys:[...s]}:{},...u.size?{uploads:[...u]}:{},...t.size?{appOnly:[...t.values()]}:{}}});if(!_?.ok)throw new Error(\"\\u672A\\u80FD\\u4FDD\\u5B58\\u8BFE\\u65F6\\u8FDB\\u5EA6\");o=true}function*N(b,_){const O=u.get(b.title);if(!O||!_||b.truncated||_.active!==_.tasks.at(-1)||b.sections.length&&(!b.section||R(b.sections.at(-1))!==b.section))return false;O.atEnd=true;yield*$({title:b.title,phase:\"next\"});h=void 0;return true}for(let b=0;b<8;b++){h||(h=yield*K());if(h.status||h.truncated)return i(\"needs_review\",\"\\u8BF7\\u5148\\u6253\\u5F00\\u5B8C\\u6574\\u7684\\u6559\\u7A0B\\u8BFE\\u65F6\\u76EE\\u5F55\\u3002\");const _=D(h.lessons.map(l=>l.title));if(c&&c!==_)return i(\"needs_review\",\"\\u5F53\\u524D\\u76EE\\u5F55\\u4E0E\\u5DF2\\u4FDD\\u5B58\\u6559\\u7A0B\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u56DE\\u5230\\u539F\\u6559\\u7A0B\\u3002\");c=_;const O=h.lessons.filter(l=>l.title===h.title);if(O.length!==1)return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u7684\\u76EE\\u5F55\\u6807\\u8BB0\\u9700\\u8981\\u6838\\u5BF9\\u3002\",{title:h.title});const[p]=O;T=p.title;if(f?.title!==p.title)f=void 0;const a=h.lessons.filter(l=>l.status!==\"\\u5DF2\\u5B8C\\u6210\");for(const l of h.lessons){if(l.status!==\"\\u5DF2\\u5B8C\\u6210\")continue;t.delete(l.title);s.delete(l.title);u.delete(l.title)}const w=a.find(l=>l.status!==\"\\u672A\\u5B8C\\u6210\"||!t.get(l.title)?.atEnd&&s.get(l.title)!==3&&!u.get(l.title)?.atEnd);const A={lessons:h.lessons.length,remaining:a.length};if(m){const{title:l,task:v}=m;if(!h.lessons.some(S=>S.title===l&&S.status===\"\\u5DF2\\u5B8C\\u6210\")){const S=p.title===l&&(yield*U());const z=S?.title===l&&S.section===(m.section||\"\")&&(yield*le(S.document));const C=z?.mine&&(yield*E(S.document));const L=z?.mine&&(!v||C&&R(C.active)===v);if(!L)return i(\"needs_review\",\"\\u4E0A\\u4E00\\u6761\\u8BA8\\u8BBA\\u7684\\u53D1\\u5E03\\u7ED3\\u679C\\u5C1A\\u672A\\u6838\\u5BF9\\uFF0C\\u8BF7\\u5148\\u786E\\u8BA4\\u7F51\\u7AD9\\u8BB0\\u5F55\\u3002\",{title:l,...A});if(w?.title===l&&e.discussion===\"post\"){const P=yield*ie(S,C,()=>$({title:l,phase:\"next\"}));if(P===\"selected\"||P===\"end\"&&(yield*N(S,C))){m=void 0;continue}if(P===\"unavailable\")return i(\"needs_review\",\"\\u4E0B\\u4E00\\u4E2A\\u8BA8\\u8BBA\\u9875\\u7B7E\\u5C1A\\u672A\\u6838\\u5BF9\\u3002\",{title:l,...A});const j=yield*ke(S);if(j){h=j;continue}}return i(\"needs_review\",\"\\u8BA8\\u8BBA\\u5DF2\\u53D1\\u5E03\\uFF0C\\u7F51\\u7AD9\\u5C1A\\u672A\\u6807\\u8BB0\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:l,...A})}m=void 0;yield*$({title:p.title,phase:\"next\"})}if(y){if(e.self_assessment!==\"got_it\"||p.title!==y){return i(\"needs_review\",\"\\u4E0A\\u4E00\\u6B21\\u81EA\\u8BC4\\u5C1A\\u672A\\u590D\\u6838\\uFF0C\\u8BF7\\u8FD4\\u56DE\\u539F\\u8BFE\\u65F6\\u3002\",{title:y})}if(w&&w.nth<p.nth){return i(\"needs_review\",\"\\u524D\\u9762\\u8FD8\\u6709\\u8BFE\\u65F6\\u672A\\u786E\\u8BA4\\u5B8C\\u6210\\uFF0C\\u8BF7\\u5148\\u5904\\u7406\\u8BE5\\u8BFE\\u65F6\\u3002\",{title:w.title,...A})}const l=yield*oe();if(!l.selfAssessment||l.title!==p.title)return i(\"needs_review\",\"\\u8BF7\\u91CD\\u65B0\\u6838\\u5BF9\\u539F\\u81EA\\u8BC4\\u8BFE\\u65F6\\u3002\",{title:p.title});const v=yield*Re(l);if(v.status!==\"completed\")return i(\"needs_review\",v.message,{title:p.title});y=void 0;yield*$({title:p.title,phase:\"next\"});h=void 0;continue}if(!w){if(a.length)return i(\"desktop_complete\",\"\\u53EF\\u5904\\u7406\\u7684\\u8BFE\\u65F6\\u5DF2\\u8D70\\u5B8C\\uFF0C\\u4FDD\\u7559\\u7684\\u4EFB\\u52A1\\u4ECD\\u672A\\u5B8C\\u6210\\u3002\",{...A,title:p.title,...t.size?{app_required:true,app_lessons:[...t.keys()]}:{}});return k(\"completed\",\"\\u7F51\\u7AD9\\u5DF2\\u6807\\u8BB0\\u6574\\u672C\\u6559\\u7A0B\\u7684\\u6240\\u6709\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:p.title,lessons:h.lessons.length,workflowPending:false})}if(r&&h.lessons.some(l=>l.title===r.title&&l.status===\"\\u5DF2\\u5B8C\\u6210\"))r=void 0;if(d&&h.lessons.some(l=>l.title===d.title&&l.status===\"\\u5DF2\\u5B8C\\u6210\"))d=void 0;if(d&&(p.title!==d.title||w.title!==d.title)){return i(\"needs_review\",\"\\u8BF7\\u8FD4\\u56DE\\u5C1A\\u672A\\u6838\\u5BF9\\u7684\\u5F55\\u97F3\\u8BFE\\u65F6\\u3002\",{title:d.title,...A})}if(r&&(p.title!==r.title||w.title!==r.title)){return i(\"needs_review\",\"\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u4F5C\\u7B54\\u56DE\\u6267\\u5C1A\\u672A\\u6838\\u5BF9\\uFF0C\\u8BF7\\u5148\\u786E\\u8BA4\\u8BE5\\u8BFE\\u65F6\\u7684\\u7AD9\\u70B9\\u8FDB\\u5EA6\\u3002\",{title:r.title,...A})}if(w.status!==\"\\u672A\\u5B8C\\u6210\"){return i(\"needs_review\",\"\\u524D\\u9762\\u8BFE\\u65F6\\u7684\\u5B8C\\u6210\\u72B6\\u6001\\u6682\\u4E0D\\u53EF\\u6838\\u5BF9\\u3002\",{title:w.title,...A})}if(w!==p){yield*$({title:p.title,phase:\"next\"});const l=yield*Fe(h,w,{title:p.title,progress:p.status});if(l.status!==\"selected\")return i(\"needs_review\",l.message,{title:p.title});h=void 0;continue}let g=yield*oe();if(g.status||g.title!==p.title)return i(\"needs_review\",\"\\u9875\\u9762\\u8BFE\\u65F6\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u91CD\\u65B0\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u3002\",{title:p.title});if(d&&(d.url!==D(g.document.url)||!g.recordings&&!g.submitted)){return i(\"needs_review\",\"\\u4E0A\\u6B21\\u5F55\\u97F3\\u7EC3\\u4E60\\u5C1A\\u672A\\u6838\\u5BF9\\uFF0C\\u8BF7\\u5148\\u8FD4\\u56DE\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title,...A})}if(g.submitted&&(r||ne(g))){for(const l of[450,700,1200]){yield*q(\"browser.wait\",{ms:l});const v=yield*U();if(!v.submitted||v.title!==g.title||v.section!==g.section||v.document.url!==g.document.url||v.document.loaderId!==g.document.loaderId){return i(\"needs_review\",\"\\u63D0\\u4EA4\\u56DE\\u6267\\u6240\\u5728\\u7684\\u9875\\u9762\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title})}g=v;if(!ne(g))break}if(ne(g))return i(\"needs_review\",\"\\u5DF2\\u6709\\u63D0\\u4EA4\\u56DE\\u6267\\uFF0C\\u539F\\u786E\\u8BA4\\u6846\\u4ECD\\u672A\\u5173\\u95ED\\u3002\",{title:p.title})}if(!r&&!g.appOnly){const l=yield*ee(g);if(l.outcome)return i(\"needs_review\",l.outcome.message,{title:p.title});g=l.page}if(g.submitted){const l=yield*E(g.document);if(r&&(!r.url||r.url!==D(g.document.url)||r.recording&&(r.section!==g.section||!l||r.task!==R(l.active)))){return i(\"needs_review\",\"\\u63D0\\u4EA4\\u8BB0\\u5F55\\u4E0E\\u4E0A\\u6B21\\u7EC3\\u4E60\\u9875\\u9762\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title})}r=void 0;d=void 0;const v={};const S=yield*ie(g,l,()=>$({title:p.title,phase:\"next\"}),v);if(S===\"selected\"||S===\"end\"&&(yield*N(g,l)))continue;const z=yield*K();if(z.lessons?.some(P=>P.title===p.title&&P.status===\"\\u5DF2\\u5B8C\\u6210\")){h=z;continue}const C=yield*ke(g);if(C){h=C;continue}const L=S===\"unavailable\"&&v.step?\"\\uFF0C\\u8BF7\\u68C0\\u67E5\"+v.step:\"\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5176\\u4ED6\\u5206\\u7EC4\";return i(\"needs_review\",\"\\u672C\\u7EC4\\u5DF2\\u6709\\u63D0\\u4EA4\\u8BB0\\u5F55\\uFF0C\\u8BFE\\u65F6\\u5C1A\\u672A\\u786E\\u8BA4\\u5B8C\\u6210\"+L+\"\\u3002\",{title:p.title})}if(r?.recording){return i(\"needs_review\",\"\\u4E0A\\u6B21\\u5F55\\u97F3\\u63D0\\u4EA4\\u5C1A\\u672A\\u6838\\u5BF9\\u5230\\u7F51\\u7AD9\\u56DE\\u6267\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title,...A})}if(g.recordings){if(g.dubbing){if(r)return i(\"needs_review\",\"\\u8BF7\\u5148\\u6838\\u5BF9\\u4E0A\\u6B21\\u64CD\\u4F5C\\uFF0C\\u518D\\u64AD\\u653E\\u914D\\u97F3\\u89C6\\u9891\\u3002\",{title:p.title});if(!d)yield*$({title:p.title,phase:\"media\"});const P=yield*se(\"lesson_play\",{expected_lesson:p.title,wait_seconds:300},g);if(P.status!==\"media_ended\")return i(\"needs_review\",P.message,{title:p.title});const j=yield*U();if(!j.dubbing||j.title!==p.title||j.document.url!==g.document.url||j.document.loaderId!==g.document.loaderId||j.section!==g.section){return i(\"needs_review\",\"\\u89C6\\u9891\\u64AD\\u653E\\u540E\\u914D\\u97F3\\u9898\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title})}g=j}let l=yield*X(g,d?.demos);const v=l&&D([g.section,l.kind,l.texts]);if(d?.prompts&&d.prompts!==v)return i(\"needs_review\",\"\\u5F53\\u524D\\u5F55\\u97F3\\u9898\\u76EE\\u4E0E\\u4E0A\\u6B21\\u4E0D\\u4E00\\u81F4\\uFF0C\\u8BF7\\u8FD4\\u56DE\\u539F\\u9898\\u7EC4\\u3002\",{title:p.title,...A});if(!r&&l?.target&&l.missing.length===0){r=yield*dt(g,l,$);if(r)continue;return i(\"needs_review\",\"\\u5F55\\u97F3\\u9898\\u7EC4\\u53D1\\u751F\\u53D8\\u5316\\u6216\\u5C1A\\u65E0\\u63D0\\u4EA4\\u56DE\\u6267\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u539F\\u9875\\u9762\\u3002\",{title:p.title,...A})}let S;const z=!d;const C=d?.nextOriginal;if(!r&&(z||C||v&&!d.prompts||l?.demos?.some(P=>!d.demos?.includes(P)))){d={title:p.title,phase:\"recording\",url:D(g.document.url),...v?{prompts:v}:{},...l?.demos?.length?{demos:l.demos}:{}};if(!C)yield*$(d);if((z||C)&&l?.missing.length&&!g.dubbing&&l.kind!==\"spoken_response\"){const P=l.missing.filter(J=>J>=(C||1));if(P.length)S=yield*_t(g,P);if(S?.status===\"loading\"||S?.status===\"play_failed\"){d.nextOriginal=P[S.originals_played]}if(C||d.nextOriginal)yield*$(d);const j=yield*U();if(j.title!==g.title||j.document.url!==g.document.url||j.section!==g.section||j.document.loaderId!==g.document.loaderId||j.idle||j.notices.length)return i(\"needs_review\",\"\\u64AD\\u653E\\u540E\\u9875\\u9762\\u53D1\\u751F\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u539F\\u8DDF\\u8BFB\\u9898\\u3002\",{title:p.title,...A});if(j.submitted)continue;const F=yield*X(j,d.demos);if(!F||D(F.texts)!==D(l.texts))return i(\"needs_review\",\"\\u8DDF\\u8BFB\\u9898\\u7EC4\\u5DF2\\u53D8\\u5316\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u5F55\\u97F3\\u3002\",{title:p.title,...A});if(F.missing.length===0)continue;g=j;l=F}}const L=yield*we(g,false,l||null);return i(\"needs_review\",(S?S.message+\" \":\"\")+L.message,{title:p.title,...A,...l?{recording_count:l.texts.length,missing_recordings:l.missing}:{},...l?.kind===\"dubbing\"?{group:l.key,recording_kind:l.kind}:{},...l?.kind===\"spoken_response\"?{group:l.key,recording_kind:l.kind,...l.seconds?{time_limit_seconds:l.seconds}:{}}:{}})}if(!g.media.length&&!g.exercise&&!g.selfAssessment&&!g.discussion&&!r){const l=yield*K();if(l.title===p.title&&l.lessons?.some(v=>v.title===p.title&&v.status===\"\\u5DF2\\u5B8C\\u6210\")){h=l;continue}if(!g.appOnly&&g.section===\"Learning objectives\"&&g.sections.length===1&&l.title===p.title&&!l.truncated&&l.lessons?.find(v=>v.title===p.title)?.status===\"\\u672A\\u5B8C\\u6210\"){const v=yield*ke(g);if(v){h=v;continue}}if(g.appOnly){const v=yield*E(g.document);const S=v&&R(v.active);const z=g.section;const C=v?.tasks.map(R)||[];const L=v?.tasks.indexOf(v.active)??-1;const P=l.title===p.title&&!l.truncated&&l.lessons&&D(l.lessons.map(F=>F.title))===c&&l.lessons.find(F=>F.title===p.title)?.status===\"\\u672A\\u5B8C\\u6210\";const j=F=>/^Talk with AI(?:\\s+\\d+)?$/i.test(F);if(P&&!e.pause_on_app&&L>=0&&z&&g.sections.length&&R(g.sections.at(-1))===z&&new Set(C).size===C.length&&C.slice(L).every(j)&&!g.truncated){const F=t.get(p.title)||{title:p.title,tasks:[]};if(C.slice(0,L).filter(j).every(J=>F.tasks.includes(J))){if(!F.tasks.includes(S))F.tasks.push(S);t.set(p.title,F);if(L===C.length-1){F.atEnd=true;yield*$({title:p.title,phase:\"next\"});h=l;continue}const J=yield*ie(g,v,()=>$({title:p.title,phase:\"next\"}));if(J===\"selected\")continue}}if(!o)yield*$({title:p.title,phase:\"next\"});return i(\"needs_review\",(S||p.title)+\" \\u4EC5\\u652F\\u6301 U\\u6821\\u56ED App\\uFF0C\\u5DF2\\u4FDD\\u7559\\u539F\\u8BFE\\u65F6\\u3002\\u5B8C\\u6210\\u540E\\u6838\\u5BF9\\u76EE\\u5F55\\u518D\\u7EE7\\u7EED\\u3002\",{title:p.title,...S?{task:S}:{},app_required:true,...A})}return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6682\\u65E0\\u64AD\\u653E\\u6216\\u4F5C\\u7B54\\u63A7\\u4EF6\\uFF0C\\u7F51\\u7AD9\\u5C1A\\u672A\\u6807\\u8BB0\\u5B8C\\u6210\\u3002\",{title:p.title})}if(g.selfAssessment&&!r){if(e.self_assessment!==\"got_it\"){return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u9700\\u8981\\u7528\\u6237\\u9009\\u62E9\\u81EA\\u8BC4\\u3002\",{title:p.title,...A})}yield*$({title:p.title,phase:\"assessment\"});const l=yield*Re(g);if(l.status!==\"completed\")return i(\"needs_review\",l.message,{title:p.title});yield*$({title:p.title,phase:\"next\"});h=void 0;continue}if(g.discussion&&!r){if(e.discussion!==\"post\"){return i(\"needs_review\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u9700\\u8981\\u786E\\u8BA4\\u662F\\u5426\\u53D1\\u5E03\\u8BA8\\u8BBA\\u3002\",{title:p.title,...A})}const l=yield*E(g.document);if(g.sections.length&&(!l||!g.section))return i(\"needs_review\",\"\\u5F53\\u524D\\u8BA8\\u8BBA\\u5206\\u7EC4\\u6216\\u5B50\\u4EFB\\u52A1\\u672A\\u80FD\\u552F\\u4E00\\u786E\\u8BA4\\u3002\",{title:p.title});const v=yield*xt(g,S=>$({title:S,section:g.section,task:l&&R(l.active),phase:\"discussion_submit\"}));if(v.status!==\"completed\"){if(v.status===\"posted\"){const S=yield*ie(g,l,()=>$({title:p.title,phase:\"next\"}));if(S===\"selected\"||S===\"end\"&&(yield*N(g,l)))continue;if(S===\"unavailable\")return i(\"needs_review\",\"\\u4E0B\\u4E00\\u4E2A\\u8BA8\\u8BBA\\u9875\\u7B7E\\u5C1A\\u672A\\u6838\\u5BF9\\u3002\",{title:p.title,...A});const z=yield*ke(g);if(z){yield*$({title:p.title,phase:\"next\"});h=z;continue}}return i(\"needs_review\",v.message,{title:p.title,...A})}yield*$({title:p.title,phase:\"next\"});h=void 0;continue}if(!g.exercise||ye(g)){const l=yield*se(\"lesson_status\",{expected_lesson:p.title},g);if(![\"playing\",\"paused\",\"media_ended\"].includes(l.status))return i(\"needs_review\",l.message,{title:p.title});let v=l;if(l.status!==\"media_ended\"){if(r)return i(\"needs_review\",\"\\u5F53\\u524D\\u9875\\u9762\\u8FD8\\u672A\\u786E\\u8BA4\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u64CD\\u4F5C\\u3002\",{title:p.title});yield*$({title:p.title,phase:\"media\"});v=yield*se(\"lesson_play\",{expected_lesson:p.title,wait_seconds:Math.min(300,Math.max(30,l.duration-l.current+15))},g);if(v.status===\"paused\")return i(\"paused\",\"\\u64AD\\u653E\\u5DF2\\u6682\\u505C\\uFF0C\\u53EF\\u4ECE\\u5F53\\u524D\\u8FDB\\u5EA6\\u7EE7\\u7EED\\u3002\",{title:p.title});if(v.status===\"playing\"&&v.current>l.current)return i(\"continue\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u6B63\\u5728\\u64AD\\u653E\\uFF0C\\u7EE7\\u7EED\\u7B49\\u5F85\\u7F51\\u7AD9\\u56DE\\u6267\\u3002\",{title:p.title});if(v.status!==\"media_ended\")return i(\"needs_review\",v.message,{title:p.title})}const S=yield*U();if(S.title===p.title&&S.exercise){g=S}else{let z=false;for(let C=0;C<4;C++){const L=yield*K();if(L.lessons?.some(P=>P.title===p.title&&P.status===\"\\u5DF2\\u5B8C\\u6210\")){z=true;h=L;break}yield*q(\"browser.wait\",{ms:500})}if(!z&&S.title===p.title&&S.section&&S.section===g.section){const C=yield*E(S.document);const L=yield*ie(S,C,()=>$({title:p.title,phase:\"next\"}));if(L===\"selected\")continue}if(!z)return i(\"needs_review\",\"\\u64AD\\u653E\\u5DF2\\u7ED3\\u675F\\uFF0C\\u7F51\\u7AD9\\u8FD8\\u672A\\u6807\\u8BB0\\u8BFE\\u65F6\\u5B8C\\u6210\\u3002\",{title:p.title});continue}}if(g.exercise){const l=yield*wt(\"lesson_suggest\",{expected_lesson:p.title},g);if(l.outcome||l.current.truncated){return i(\"needs_review\",l.outcome?.message||\"\\u5F53\\u524D\\u9898\\u7EC4\\u7684\\u9875\\u9762\\u5185\\u5BB9\\u8BFB\\u53D6\\u4E0D\\u5B8C\\u6574\\u3002\",{title:p.title})}const{group:v}=l;const S=JSON.stringify([p.title,g.document.url,v]);if(r?.title===p.title&&r.group===v||I.has(S)){return i(\"needs_review\",\"\\u4E0A\\u4E00\\u9898\\u7EC4\\u7684\\u63A8\\u8FDB\\u56DE\\u6267\\u5C1A\\u672A\\u786E\\u8BA4\\uFF0C\\u8BF7\\u5148\\u6838\\u5BF9\\u9875\\u9762\\u3002\",{title:p.title,group:v})}const z=s.get(p.title)||0;const C=/ask as many students in your class|analyze your survey results|report your group['’]s survey results/i.test(l.current.instructions);if((z||C||l.current.upload?.kind===\"recording\")&&/\\/ Group discussion$/.test(p.title)){const j=yield*E(g.document);const F=li(g,l.current,j);if(F||z||C){if(e.skip_surveys!==true)return i(\"needs_review\",\"\\u672C\\u9879\\u9700\\u8981\\u771F\\u5B9E\\u8C03\\u67E5\\u8D44\\u6599\\u3002\",{title:p.title,group:v});if(r||!F||F!==z&&F!==z+1){return i(\"needs_review\",\"\\u91C7\\u8BBF\\u4EFB\\u52A1\\u6216\\u524D\\u5E8F\\u56DE\\u6267\\u4E0E\\u5DF2\\u6838\\u5BF9\\u7684\\u5185\\u5BB9\\u4E0D\\u4E00\\u81F4\\uFF0C\\u5DF2\\u4FDD\\u7559\\u73B0\\u573A\\u3002\",{title:p.title,group:v})}s.set(p.title,F);const J=()=>$({title:p.title,phase:\"next\"});if(F===3){yield*J();h=void 0;continue}const V={};if((yield*ie(g,j,J,V))===\"selected\")continue;return i(\"needs_review\",\"\\u672A\\u6838\\u5BF9\\u5230\\u4E0B\\u4E00\\u9879\\u91C7\\u8BBF\\u4EFB\\u52A1\\uFF0C\\u8BF7\\u68C0\\u67E5\"+(V.step||\"\\u6240\\u5728\\u5206\\u533A\")+\"\\u3002\",{title:p.title,group:v})}}if(e.skip_uploads===true&&!r&&!g.truncated&&ci(l.current)){const j=yield*E(g.document);const F=l.current.upload.task;if(!j||!F||R(j.active)!==F||j.tasks.filter(Z=>R(Z)===F).length!==1||g.sections.length&&!g.section){return i(\"needs_review\",\"\\u4F5C\\u54C1\\u9898\\u7684\\u9875\\u7B7E\\u672A\\u6838\\u5B9E\\uFF0C\\u5DF2\\u4FDD\\u7559\\u539F\\u4F4D\\u3002\",{title:p.title,group:v})}const J=u.get(p.title)||{tasks:[]};const V=[g.section,F].filter(Boolean).join(\" / \");if(!J.tasks.includes(V))J.tasks.push(V);u.set(p.title,J);f=void 0;const M=yield*ie(g,j,()=>$({title:p.title,phase:\"next\"}));if(M===\"selected\"||M===\"end\"&&(yield*N(g,j)))continue;return i(\"needs_review\",\"\\u4F5C\\u54C1\\u9898\\u4E4B\\u540E\\u7684\\u4EFB\\u52A1\\u672A\\u6838\\u5B9E\\uFF0C\\u5DF2\\u4FDD\\u7559\\u539F\\u4F4D\\u3002\",{title:p.title,group:v,...A})}r=void 0;let L;if(/\\/ Group discussion$/.test(p.title)&&/^Discuss(?:ion)? and organize ideas$/i.test(g.section)){const j=yield*E(g.document);if(j)L=Number(R(j.active).match(/^Step ([1-9])$/)?.[1]);if(L&&f?.number===L-1&&f.section===g.section&&f.group!==v&&typeof f.text===\"string\"){l.current.previousStep=B(f.text,600)}}yield*$({title:p.title,group:v,phase:\"exercise\"});const P=yield*Ze(\"lesson_suggest\",{expected_lesson:p.title,group:v,apply:true},(j,F,J)=>{const V=L&&B(J.map(M=>M.text).filter(Boolean).join(\" | \"),600);f=V?{title:j,section:g.section,number:L,group:F,text:V}:void 0;return $({title:j,group:F,url:D(g.document.url),phase:\"advance\"})},l);if(P.status===\"submitted\"){I.add(S);r={title:p.title,group:v,url:D(g.document.url)};continue}if(![\"advanced\",\"completed\"].includes(P.status)){return i(\"needs_review\",P.message,{title:p.title,group:v,...P.upload?{upload:P.upload,...A}:{}})}I.add(S);if(P.status===\"completed\"||P.next)h=void 0;if(b===7)yield*$({title:P.next||p.title,phase:\"next\"});continue}}return i(\"continue\",\"\\u5DF2\\u4FDD\\u5B58\\u5F53\\u524D\\u8FDB\\u5EA6\\uFF0C\\u53EF\\u4EE5\\u7EE7\\u7EED\\u540E\\u7EED\\u8BFE\\u65F6\\u3002\",T?{title:T}:{})}function*ui({tool:e,args:n={},resume:o}){if(e===\"lesson_study\")return yield*di(n,o);if(e===\"lesson_submit_work\")return yield*Vt(n,o);if(e===\"lesson_submit_recordings\")return yield*Zt(n,o);if(e===\"lesson_discussion\")return yield*ri(n,o);if(e===\"lesson_outline\"||e===\"lesson_next\")return yield*oi(e,n);if(e===\"lesson_assessment\"){const t=yield*oe();if(!t.selfAssessment||B(n.expected_lesson)!==t.title){return k(\"unavailable\",\"\\u5F53\\u524D\\u9875\\u9762\\u4E0E\\u6307\\u5B9A\\u7684\\u81EA\\u8BC4\\u8BFE\\u65F6\\u4E0D\\u5339\\u914D\\u3002\",{title:t.title})}return yield*Re(t)}if([\"lesson_exercise\",\"lesson_suggest\",\"lesson_answer\",\"lesson_review\"].includes(e))return yield*Ze(e,n);if(e!==\"lesson_status\"&&e!==\"lesson_play\")throw new Error(\"\\u672A\\u77E5\\u7684 U\\u6821\\u56ED\\u5B66\\u4E60\\u5668\\u5DE5\\u5177\");return yield*se(e,n)}var He=\".oral-study-sentence .record-button-group .audio-origin audio\";function*_t(e,n){const{title:o,document:t,recordings:s}=e;let u=0;const i=(y,m)=>k(y,m,{title:o,originals_played:u});if(!s||s>16||e.truncated||ye(e)){return i(\"not_media\",\"\\u672A\\u627E\\u5230\\u53EF\\u9010\\u9879\\u6838\\u5BF9\\u7684\\u8DDF\\u8BFB\\u793A\\u8303\\u3002\")}function*c(){const y=yield*q(\"document.query\",{document:t,selector:He,limit:16});if(!y?.ok||y.truncated||y.nodes?.length!==s)return;const m=y.nodes.map(d=>d.attributes?.src||d.attributes?.title);if(m.every(Boolean))return D(m)}const r=yield*c();if(!r)return i(\"unavailable\",\"\\u8DDF\\u8BFB\\u9879\\u4E0E\\u793A\\u8303\\u97F3\\u9891\\u672A\\u80FD\\u4E00\\u4E00\\u5BF9\\u5E94\\u3002\");for(let y=1;y<=s;y++){if(n&&!n.includes(y))continue;if(u&&(yield*c())!==r)return i(\"page_changed\",\"\\u793A\\u8303\\u97F3\\u9891\\u5DF2\\u53D8\\u5316\\uFF0C\\u505C\\u6B62\\u8FDE\\u64AD\\u3002\");const m={document:t,selector:He,nth:y};let d=yield*q(\"media.read\",m);if(!d?.ok)return i(\"unavailable\",\"\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u793A\\u8303\\u64AD\\u653E\\u5668\\u3002\");for(const f of[400,1e3,2e3]){if(d.ready!==0||d.duration>0)break;yield*q(\"browser.wait\",{ms:f});d=yield*q(\"media.read\",m);if(!d?.ok)return i(\"unavailable\",\"\\u65E0\\u6CD5\\u6838\\u5BF9\\u793A\\u8303\\u97F3\\u9891\\u52A0\\u8F7D\\u72B6\\u6001\\u3002\")}if(d.ready===0&&!(d.duration>0))return i(\"loading\",\"\\u7B2C \"+y+\" \\u6761\\u539F\\u97F3\\u5C1A\\u672A\\u52A0\\u8F7D\\uFF0C\\u8BF7\\u6062\\u590D\\u7A97\\u53E3\\u5E76\\u663E\\u793A\\u8BFE\\u4EF6\\u540E\\u7EE7\\u7EED\\u64AD\\u653E\\u3002\");if(!d.ended&&d.paused)d=yield*q(\"media.play\",m);for(let f=0;f<2&&d?.ok&&!d.ended&&!d.paused;f++){d=yield*q(\"media.wait\",{...m,until:\"ended\",timeoutMs:3e4});if(d?.event!==\"timeout\")break}if(!d?.ok||!d.ended||!(d.duration>0)){return i(\"play_failed\",\"\\u7B2C \"+y+\" \\u6761\\u793A\\u8303\\u5C1A\\u672A\\u786E\\u8BA4\\u64AD\\u5B8C\\uFF0C\\u5DF2\\u505C\\u6B62\\u8FDE\\u64AD\\u3002\")}u++}return i(\"media_ended\",\"\\u5DF2\\u6838\\u5BF9 \"+u+\" \\u6761\\u8BFE\\u4EF6\\u539F\\u97F3\\u64AD\\u653E\\u7ED3\\u675F\\u3002\\u8DDF\\u8BFB\\u8FDB\\u5EA6\\u9700\\u5355\\u72EC\\u6838\\u5BF9\\u3002\")}function*se(e,n,o){let t=o||(yield*oe());if(t.status)return k(t.status,\"\\u8BF7\\u4ECE U\\u6821\\u56ED\\u6559\\u7A0B\\u76EE\\u5F55\\u6253\\u5F00\\u8BFE\\u65F6\\uFF0C\\u518D\\u6838\\u5BF9\\u5B66\\u4E60\\u5668\\u3002\");if(!t.title)return k(\"loading\",\"\\u5B66\\u4E60\\u5668\\u672A\\u663E\\u793A\\u53EF\\u6838\\u5BF9\\u7684\\u8BFE\\u65F6\\u6807\\u9898\\u3002\");if(n.expected_lesson&&B(n.expected_lesson)!==t.title)return k(\"lesson_changed\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u548C\\u76EE\\u6807\\u6807\\u9898\\u4E0D\\u4E00\\u81F4\\u3002\",{title:t.title});if(e===\"lesson_play\"){const h=yield*ee(t);if(h.outcome)return h.outcome;t=h.page;if(n.originals===true)return yield*_t(t)}const s=ye(t);const u=s?t.media.filter(h=>h.tag===\"video\"):t.media;const i=u.filter(h=>h.visible);if(t.exercise&&!s)return k(\"exercise\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u662F\\u7EC3\\u4E60\\uFF0C\\u8BF7\\u6309\\u7EC3\\u4E60\\u9875\\u5904\\u7406\\u3002\",{title:t.title});const c=s&&!i.length?u:i;if(!c.length)return k(\"not_media\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u672A\\u627E\\u5230\\u53EF\\u89C1\\u64AD\\u653E\\u5668\\u3002\",{title:t.title});if(c.length!==1)return k(\"ambiguous\",\"\\u5F53\\u524D\\u8BFE\\u65F6\\u65E0\\u6CD5\\u552F\\u4E00\\u786E\\u8BA4\\u64AD\\u653E\\u5668\\u3002\",{title:t.title});const[r]=c;const y=r.attributes?.id||\"\";const m=/^[a-zA-Z_][a-zA-Z0-9_-]{0,100}$/.test(y)?`#${y}`:r.selector||(u.length===1?s?\"video\":Be:\"\");if(!m)return k(\"ambiguous\",\"\\u5F53\\u524D\\u64AD\\u653E\\u5668\\u65E0\\u6CD5\\u552F\\u4E00\\u5B9A\\u4F4D\\u3002\",{title:t.title});const d={document:t.document,selector:m};let f=yield*q(\"media.read\",d);if(!f?.ok)return k(\"unavailable\",\"\\u64AD\\u653E\\u5668\\u72B6\\u6001\\u6682\\u4E0D\\u53EF\\u8BFB\\u3002\",{title:t.title});if(e===\"lesson_status\"||f.ended)return fe(Ae(f),t.title,f);if(e===\"finish_dubbing\"){const h=f.duration-f.current;if(!t.dubbing||t.idle||t.notices.length||!r.visible||!f.paused||!Number.isFinite(f.current)||f.current<=0||!Number.isFinite(f.duration)||h<=0||h>.5)return fe(Ae(f),t.title,f);const I=yield*q(\"media.play\",d);if(I?.ok){yield*q(\"media.wait\",{...d,until:\"ended\",timeoutMs:2e3});const $=yield*q(\"media.read\",d);if($?.ok&&$.ended&&$.duration===f.duration)return fe(\"media_ended\",t.title,$)}return fe(\"paused\",t.title,f)}if(!r.visible)return k(\"not_media\",\"\\u5F53\\u524D\\u89C6\\u9891\\u672A\\u663E\\u793A\\uFF0C\\u8BF7\\u5148\\u6253\\u5F00\\u89C6\\u9891\\u533A\\u57DF\\u3002\",{title:t.title});if(f.paused){const h=t.play.length===1?yield*q(\"document.click\",{document:t.document,selector:et}):yield*q(\"media.play\",d);if(!h?.ok)return k(\"play_failed\",\"\\u64AD\\u653E\\u8BF7\\u6C42\\u672A\\u751F\\u6548\\uFF0C\\u8BF7\\u67E5\\u770B\\u9875\\u9762\\u4E0A\\u7684\\u64AD\\u653E\\u63A7\\u4EF6\\u3002\",{title:t.title});f=yield*q(\"media.read\",d);if(!f?.ok)return k(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:t.title});if(f.paused&&!f.ended&&t.play.length===1){yield*q(\"browser.wait\",{ms:500});f=yield*q(\"media.read\",d);if(!f?.ok)return k(\"unavailable\",\"\\u70B9\\u51FB\\u64AD\\u653E\\u540E\\u6682\\u65F6\\u65E0\\u6CD5\\u6838\\u5BF9\\u64AD\\u653E\\u5668\\u3002\",{title:t.title})}}let T=n.wait_seconds||0;while(T>0&&!f.ended&&!f.paused){const h=Math.min(T,30);f=yield*q(\"media.wait\",{...d,until:\"ended\",timeoutMs:h*1e3});if(!f?.ok||[\"error\",\"emptied\",\"cancelled\"].includes(f.event)){return k(\"play_failed\",\"\\u7B49\\u5F85\\u8FC7\\u7A0B\\u4E2D\\u64AD\\u653E\\u5668\\u4E2D\\u65AD\\uFF0C\\u8BF7\\u6838\\u5BF9\\u5F53\\u524D\\u8BFE\\u65F6\\u3002\",{title:t.title})}T-=h}return fe(Ae(f),t.title,f)}return At(ai);})();\n",
+    "sha256": "50d4fcb2356cc966dfb0ea54fe9abdbcba491f72cd67d8e1ac970f27c3f99dfc"
   },
   "tools": [
     {
@@ -51,6 +51,11 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 100000
+          },
+          "originals_played": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
           }
         },
         "required": [
@@ -81,6 +86,10 @@
             "minimum": 0,
             "maximum": 3600,
             "description": "播放后在宿主内等待媒体结束的上限，默认立即返回。"
+          },
+          "originals": {
+            "type": "boolean",
+            "description": "跟读页设为 true，按顺序播放每条课件原音并等待结束。已播完的跳过，无需另传 wait_seconds。"
           }
         },
         "required": [],
@@ -122,6 +131,11 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 100000
+          },
+          "originals_played": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
           }
         },
         "required": [
@@ -149,6 +163,16 @@
           "current_only": {
             "type": "boolean",
             "description": "仅返回当前课时的标题和完成标记。"
+          },
+          "summary_only": {
+            "type": "boolean",
+            "description": "查询整本进度时单独传 true。仅返回总数、已完成、剩余、未知和第一项未完成课时，无需翻页。"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 639,
+            "description": "翻页时使用上次回执的 next_offset。"
           }
         },
         "required": [],
@@ -166,6 +190,7 @@
               "observed",
               "lesson_changed",
               "completion_pending",
+              "notice_required",
               "no_next",
               "selected",
               "opening"
@@ -190,6 +215,34 @@
           },
           "truncated": {
             "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "first_pending": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 640
+          },
+          "next_offset": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 639
           },
           "lessons": {
             "type": "array",
@@ -230,7 +283,7 @@
     },
     {
       "name": "lesson_next",
-      "description": "核对当前课时已由网站标记完成后，跳过已完成课时，打开下一项明确未完成的课时并核对标题。",
+      "description": "核对当前课时和此前课时的完成标记，再打开下一项。若有更早的课时未确认完成，用 from_start=true 返回首项未完成课时。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -260,6 +313,7 @@
               "observed",
               "lesson_changed",
               "completion_pending",
+              "notice_required",
               "no_next",
               "selected",
               "opening"
@@ -284,6 +338,34 @@
           },
           "truncated": {
             "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 640
+          },
+          "first_pending": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 640
+          },
+          "next_offset": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 639
           },
           "lessons": {
             "type": "array",
@@ -326,7 +408,7 @@
     },
     {
       "name": "lesson_exercise",
-      "description": "读取当前练习材料组的题干、选项和文本题位置。可关闭已核实的无限时学习提示。",
+      "description": "读取题组和回放缺项。include_material=true 时附跟读原文或开放口语题目。开放口语返回 spoken_response 和作答时限。视频先等 lesson_play 返回 media_ended。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -337,6 +419,12 @@
           "include_material": {
             "type": "boolean",
             "description": "需要阅读原文时附带可见材料。"
+          },
+          "wait_for_recording": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "录制后传入从 1 开始的序号，宿主最多等约 30 秒再核对回放，已有回放立即返回。"
           },
           "metadata_only": {
             "type": "boolean",
@@ -349,6 +437,87 @@
       "result": {
         "type": "object",
         "properties": {
+          "recording_kind": {
+            "type": "string",
+            "enum": [
+              "spoken_response",
+              "dubbing"
+            ]
+          },
+          "time_limit_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5999
+          },
+          "speaking_prompt": {
+            "type": "string"
+          },
+          "recording_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "missing_recordings": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "reading_prompts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string"
+            }
+          },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "recording",
+                  "work"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "unverified",
+                  "uploaded"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "section",
+              "task",
+              "kind",
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "sequence": {
+            "type": "boolean"
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -359,6 +528,9 @@
               "lesson_changed",
               "not_exercise",
               "notice_required",
+              "video_required",
+              "recording_required",
+              "recording_ready",
               "observed"
             ]
           },
@@ -373,6 +545,9 @@
             "items": {
               "type": "object",
               "properties": {
+                "multiple": {
+                  "type": "boolean"
+                },
                 "number": {
                   "type": "integer",
                   "minimum": 1
@@ -428,7 +603,7 @@
               ],
               "additionalProperties": false
             },
-            "maxItems": 12
+            "maxItems": 24
           },
           "shared_options": {
             "type": "array",
@@ -469,7 +644,7 @@
           "question_count": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 12
+            "maximum": 24
           },
           "material_length": {
             "type": "integer",
@@ -495,13 +670,14 @@
       "commands": [
         "document.list",
         "document.query",
-        "document.click",
-        "browser.wait"
+        "browser.wait",
+        "media.read",
+        "document.click"
       ]
     },
     {
       "name": "lesson_suggest",
-      "description": "读取当前题组材料并在本机转写听力，再生成候选答案。看图题需提供实际图片内容。apply=true 在同一次调用内填写、复核和继续。",
+      "description": "按题组材料生成候选答案，听力在本机转写，看图题需提供实际图片内容。apply=true 可填写、复核和继续。开放口语仅生成练习示例。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -535,6 +711,81 @@
       "result": {
         "type": "object",
         "properties": {
+          "recording_kind": {
+            "type": "string",
+            "enum": [
+              "spoken_response",
+              "dubbing"
+            ]
+          },
+          "time_limit_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5999
+          },
+          "speaking_prompt": {
+            "type": "string"
+          },
+          "recording_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "missing_recordings": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "reading_prompts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string"
+            }
+          },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "recording",
+                  "work"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "unverified",
+                  "uploaded"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "section",
+              "task",
+              "kind",
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -545,6 +796,9 @@
               "lesson_changed",
               "not_exercise",
               "notice_required",
+              "video_required",
+              "recording_required",
+              "recording_ready",
               "verified",
               "group_changed",
               "material_required",
@@ -555,6 +809,7 @@
               "selected_answers",
               "action_required",
               "advanced",
+              "submitted",
               "completed",
               "awaiting_receipt"
             ]
@@ -581,7 +836,7 @@
           },
           "answers": {
             "type": "array",
-            "maxItems": 12,
+            "maxItems": 24,
             "items": {
               "type": "object",
               "properties": {
@@ -594,7 +849,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "maxItems": 12
+                  "maxItems": 26
                 },
                 "text": {
                   "type": "string"
@@ -620,10 +875,11 @@
       "commands": [
         "document.list",
         "document.query",
+        "browser.wait",
+        "media.read",
         "document.edit",
         "document.compare",
         "document.click",
-        "browser.wait",
         "media.transcribe",
         "model.generate"
       ]
@@ -681,9 +937,46 @@
                     "Z"
                   ]
                 },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E",
+                      "F",
+                      "G",
+                      "H",
+                      "I",
+                      "J",
+                      "K",
+                      "L",
+                      "M",
+                      "N",
+                      "O",
+                      "P",
+                      "Q",
+                      "R",
+                      "S",
+                      "T",
+                      "U",
+                      "V",
+                      "W",
+                      "X",
+                      "Y",
+                      "Z"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 26,
+                  "description": "多选题所有选项字母，不能与 label 或 text 同时使用。"
+                },
                 "text": {
                   "type": "string",
-                  "description": "段落匹配填一个大写字母，其他文本题填最多 1000 字符的正文。和 label 二选一。"
+                  "description": "段落匹配填一个大写字母，作品题最多 500 字符，其他文本题最多 1000 字符。和 label 二选一。"
                 }
               },
               "required": [
@@ -692,7 +985,7 @@
               "additionalProperties": false
             },
             "minItems": 1,
-            "maxItems": 12
+            "maxItems": 24
           },
           "advance": {
             "type": "boolean",
@@ -709,6 +1002,81 @@
       "result": {
         "type": "object",
         "properties": {
+          "recording_kind": {
+            "type": "string",
+            "enum": [
+              "spoken_response",
+              "dubbing"
+            ]
+          },
+          "time_limit_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5999
+          },
+          "speaking_prompt": {
+            "type": "string"
+          },
+          "recording_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "missing_recordings": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "reading_prompts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string"
+            }
+          },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "recording",
+                  "work"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "unverified",
+                  "uploaded"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "section",
+              "task",
+              "kind",
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -719,6 +1087,9 @@
               "lesson_changed",
               "not_exercise",
               "notice_required",
+              "video_required",
+              "recording_required",
+              "recording_ready",
               "verified",
               "group_changed",
               "material_required",
@@ -729,6 +1100,7 @@
               "selected_answers",
               "action_required",
               "advanced",
+              "submitted",
               "completed",
               "awaiting_receipt"
             ]
@@ -755,7 +1127,7 @@
           },
           "answers": {
             "type": "array",
-            "maxItems": 12,
+            "maxItems": 24,
             "items": {
               "type": "object",
               "properties": {
@@ -768,7 +1140,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "maxItems": 12
+                  "maxItems": 26
                 },
                 "text": {
                   "type": "string"
@@ -794,10 +1166,11 @@
       "commands": [
         "document.list",
         "document.query",
+        "browser.wait",
+        "media.read",
         "document.edit",
         "document.compare",
-        "document.click",
-        "browser.wait"
+        "document.click"
       ]
     },
     {
@@ -818,6 +1191,81 @@
       "result": {
         "type": "object",
         "properties": {
+          "recording_kind": {
+            "type": "string",
+            "enum": [
+              "spoken_response",
+              "dubbing"
+            ]
+          },
+          "time_limit_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5999
+          },
+          "speaking_prompt": {
+            "type": "string"
+          },
+          "recording_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "missing_recordings": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "reading_prompts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string"
+            }
+          },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "recording",
+                  "work"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "unverified",
+                  "uploaded"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "section",
+              "task",
+              "kind",
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -828,6 +1276,9 @@
               "lesson_changed",
               "not_exercise",
               "notice_required",
+              "video_required",
+              "recording_required",
+              "recording_ready",
               "verified",
               "group_changed",
               "material_required",
@@ -838,6 +1289,7 @@
               "selected_answers",
               "action_required",
               "advanced",
+              "submitted",
               "completed",
               "awaiting_receipt"
             ]
@@ -864,7 +1316,7 @@
           },
           "answers": {
             "type": "array",
-            "maxItems": 12,
+            "maxItems": 24,
             "items": {
               "type": "object",
               "properties": {
@@ -877,7 +1329,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "maxItems": 12
+                  "maxItems": 26
                 },
                 "text": {
                   "type": "string"
@@ -907,11 +1359,329 @@
       ]
     },
     {
-      "name": "lesson_study",
-      "description": "用户要求完成当前整本教程时使用。自动播放、转写、作答并核对网站进度，能从已保存的课时检查点恢复。",
+      "name": "lesson_assessment",
+      "description": "仅在用户明确选择 Got it 时，逐项勾选当前课时的已掌握自评，并核对页面及课时完成标记。",
       "parameters": {
         "type": "object",
-        "properties": {},
+        "properties": {
+          "expected_lesson": {
+            "type": "string",
+            "description": "与学习器回执完全一致的当前课时标题。"
+          },
+          "choice": {
+            "type": "string",
+            "enum": [
+              "got_it"
+            ],
+            "description": "用户明确选定的已掌握。"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "choice"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "unavailable",
+              "notice_required",
+              "page_changed"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "已完成",
+              "未完成",
+              "未知"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "document.edit",
+        "document.click",
+        "browser.wait"
+      ]
+    },
+    {
+      "name": "lesson_discussion",
+      "description": "经用户明确授权，在当前指定讨论子任务中发帖并核对回执。核对课时标题与当前讨论页签。有本人发帖时复用已有回执。课时完成以目录为准。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string",
+            "description": "学习器目录中已核实的完整课时标题。"
+          },
+          "expected_task": {
+            "type": "string",
+            "description": "当前选中的讨论子任务标题，例如 Discussion 2。"
+          },
+          "expected_section": {
+            "type": "string",
+            "description": "同一课时分组中的讨论可能同名，传当前分组标题，例如 After you listen。"
+          },
+          "discussion": {
+            "type": "string",
+            "enum": [
+              "post"
+            ],
+            "description": "用户明确允许以其账号发布课程讨论时传 post。"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "expected_task",
+          "discussion"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "posted",
+              "needs_review"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "workflowPending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "title",
+          "task",
+          "workflowPending"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read",
+        "document.click",
+        "document.fill",
+        "document.compare",
+        "model.generate",
+        "workflow.checkpoint"
+      ]
+    },
+    {
+      "name": "lesson_submit_work",
+      "description": "提交当前作品题里已经上传成功的一个文件，验证文件名和题组，检查提交回执。不会从本地选取文件。若上传的是自学模拟材料，应在作品中明确标注来源。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string"
+          },
+          "expected_section": {
+            "type": "string"
+          },
+          "expected_task": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "expected_section",
+          "expected_task",
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "needs_review"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "workflowPending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "workflowPending"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read",
+        "document.click",
+        "workflow.checkpoint"
+      ]
+    },
+    {
+      "name": "lesson_submit_recordings",
+      "description": "仅提交当前已录完并可回放的一组自学练习。指定课时、分组、任务、条数和实际音频来源，核对网页回执。使用课件原音或合成示例需用户明确指定自学用途，不能作为本人发音表现。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expected_lesson": {
+            "type": "string"
+          },
+          "expected_section": {
+            "type": "string"
+          },
+          "expected_task": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "own_recording",
+              "course_sample",
+              "practice_speech"
+            ],
+            "description": "本人录音、课件原音或开放口语合成示例。"
+          }
+        },
+        "required": [
+          "expected_lesson",
+          "expected_section",
+          "expected_task",
+          "count",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "needs_review"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "workflowPending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "workflowPending"
+        ],
+        "additionalProperties": false
+      },
+      "commands": [
+        "document.list",
+        "document.query",
+        "browser.wait",
+        "media.read",
+        "document.click",
+        "media.play",
+        "media.wait",
+        "workflow.checkpoint"
+      ]
+    },
+    {
+      "name": "lesson_study",
+      "description": "整本按目录顺序处理，先播完视频再答题。核对课时完成状态，单独记录仅限 App 和用户允许暂留的上传、采访任务，支持检查点恢复。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pause_on_app": {
+            "type": "boolean",
+            "description": "用户要求手机端任务也必须完成后再续课时设为 true。"
+          },
+          "skip_uploads": {
+            "type": "boolean",
+            "description": "仅在用户允许时设为 true。暂留必传文件且没有附件和草稿的作品题，继续后续任务，不计入已完成。"
+          },
+          "skip_surveys": {
+            "type": "boolean",
+            "description": "仅在用户允许时，暂留缺少真实采访录音或同学调查记录的任务及其直接依赖的汇报，不计入完成。"
+          },
+          "self_assessment": {
+            "type": "string",
+            "enum": [
+              "got_it"
+            ],
+            "description": "仅在用户明确要求自评统一选择 Got it 时传入。"
+          },
+          "discussion": {
+            "type": "string",
+            "enum": [
+              "post"
+            ],
+            "description": "仅在用户明确允许以其账号发布课程讨论时传入。"
+          }
+        },
         "required": [],
         "additionalProperties": false
       },
@@ -922,6 +1692,7 @@
             "type": "string",
             "enum": [
               "completed",
+              "desktop_complete",
               "continue",
               "paused",
               "needs_review"
@@ -930,16 +1701,125 @@
           "message": {
             "type": "string"
           },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "recording",
+                  "work"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "unverified",
+                  "uploaded"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "section",
+              "task",
+              "kind",
+              "state",
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          "app_only_tasks": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "app_lessons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 640
+          },
+          "survey_tasks": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "survey_lessons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 640
+          },
+          "upload_tasks": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "upload_lessons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 640
+          },
           "title": {
             "type": "string"
           },
           "group": {
             "type": "string"
           },
+          "task": {
+            "type": "string"
+          },
+          "app_required": {
+            "type": "boolean"
+          },
           "lessons": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 60
+            "maximum": 640
+          },
+          "recording_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "missing_recordings": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "recording_kind": {
+            "type": "string",
+            "enum": [
+              "spoken_response",
+              "dubbing"
+            ]
+          },
+          "time_limit_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5999
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 640
           },
           "workflowPending": {
             "type": "boolean"
@@ -961,6 +1841,7 @@
         "browser.wait",
         "media.read",
         "document.click",
+        "document.fill",
         "document.edit",
         "document.compare",
         "media.play",
