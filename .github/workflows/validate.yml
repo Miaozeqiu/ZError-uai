@@ -42,43 +42,24 @@ jobs:
       group: website-release
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: source
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: website-package
           path: package
-      - name: Publish a complete snapshot from the current main commit
-        working-directory: source
+      - name: Publish verified assets to GitHub Releases
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          package="$GITHUB_WORKSPACE/package"
-          test -f "$package/LICENSE"
-          test -d "$package/skills"
-          # Build an independent Git tree, without checking out or running release files.
-          export GIT_INDEX_FILE="$RUNNER_TEMP/release-index"
-          git read-tree --empty
-          git --work-tree="$package" add -f -- skills LICENSE
-          tree=$(git write-tree)
-          parents=()
-          if git ls-remote --exit-code --heads origin refs/heads/release >/dev/null; then
-            git fetch --no-tags --depth=1 origin refs/heads/release
-            parents=(-p "$(git rev-parse FETCH_HEAD)")
-            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then
-              echo "Published package is unchanged."
-              exit 0
-            fi
-          elif [[ $? -ne 2 ]]; then
-            exit 1
-          fi
-          head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          head=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')
           if [[ "$head" != "$GITHUB_SHA" ]]; then
             echo "Skipping an outdated source revision."
             exit 0
           fi
-          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish $GITHUB_REPOSITORY@$GITHUB_SHA")
-          git push origin "$commit:refs/heads/release"
+          tag="v1.$GITHUB_RUN_NUMBER.$((GITHUB_RUN_ATTEMPT - 1))"
+          # gh uploads all assets to a draft before making it the latest release.
+          gh release create "$tag" --target "$GITHUB_SHA" --latest \
+            --title "$tag" --notes "Source: $GITHUB_SERVER_URL/$GH_REPO/commit/$GITHUB_SHA" \
+            package/experience.json package/uai-learning.experience.json package/LICENSE
