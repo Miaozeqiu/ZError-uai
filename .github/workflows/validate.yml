@@ -59,7 +59,17 @@ jobs:
             exit 0
           fi
           tag="v1.$GITHUB_RUN_NUMBER.$((GITHUB_RUN_ATTEMPT - 1))"
+          # A small index lets clients verify a pinned download even when the REST quota is exhausted.
+          node - "$tag" <<'NODE'
+          const fs = require('node:fs'), { createHash } = require('node:crypto')
+          const assets = fs.readdirSync('package').filter(name => name.endsWith('.json')).map(name => {
+            const bytes = fs.readFileSync('package/' + name)
+            if (JSON.parse(bytes).revision !== process.env.GITHUB_SHA) throw Error('Unexpected source revision')
+            return { name, size: bytes.length, digest: 'sha256:' + createHash('sha256').update(bytes).digest('hex') }
+          })
+          fs.writeFileSync('package/release.json', JSON.stringify({ tag: process.argv[2], revision: process.env.GITHUB_SHA, assets }))
+          NODE
           # gh uploads all assets to a draft before making it the latest release.
           gh release create "$tag" --target "$GITHUB_SHA" --latest \
             --title "$tag" --notes "Source: $GITHUB_SERVER_URL/$GH_REPO/commit/$GITHUB_SHA" \
-            package/experience.json package/uai-learning.experience.json package/LICENSE
+            package/release.json package/experience.json package/uai-learning.experience.json package/LICENSE

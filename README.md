@@ -26,7 +26,7 @@ npm run dev:learning
 npm run build:publish
 ```
 
-推送到 `main` 后，GitHub Actions 校验成功才会将完整网站包发布到 [GitHub Releases](https://github.com/Miaozeqiu/ZError-uai/releases)。[下载最新版 experience.json](https://github.com/Miaozeqiu/ZError-uai/releases/latest/download/experience.json)。学习器使用同一版本的 [uai-learning.experience.json](https://github.com/Miaozeqiu/ZError-uai/releases/latest/download/uai-learning.experience.json)。附件的 `revision` 是源提交 SHA。PR 只校验，失败时保留上一版。本地运行 `npm run build:publish` 在 `dist/release/` 预览附件，无需手动提交编译产物。
+推送到 `main` 后，GitHub Actions 校验成功才会将完整网站包发布到 [GitHub Releases](https://github.com/Miaozeqiu/ZError-uai/releases)。[下载最新版 experience.json](https://github.com/Miaozeqiu/ZError-uai/releases/latest/download/experience.json)。学习器使用同一版本的 [uai-learning.experience.json](https://github.com/Miaozeqiu/ZError-uai/releases/latest/download/uai-learning.experience.json)。附件的 `revision` 是源提交 SHA。`release.json` 记录版本、源提交、文件大小和 SHA-256，供匿名 API 限流时校验下载。PR 只校验，失败时保留上一版。本地运行 `npm run build:publish` 在 `dist/release/` 预览附件，无需手动提交编译产物。
 
 ZError 支持从仓库链接导入；本地调试时，在该网站设置中使用上面的经验 HTTP 地址。加入 Open 官方目录需要另外登记此仓库，不由本仓库自行更改线上配置。
 
