@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node scripts/build-scripts.mjs",
     "build:learning": "node scripts/build-scripts.mjs --learning",
-    "build:publish": "node scripts/build-scripts.mjs --publish && node scripts/build-scripts.mjs --learning --publish",
+    "build:publish": "npm run build && npm run build:learning && node scripts/stage-release.mjs",
     "dev": "node scripts/build-scripts.mjs --serve",
     "dev:learning": "node scripts/build-scripts.mjs --learning --serve",
     "test": "node scripts/validate.mjs && npm run build && npm run build:learning && node --test scripts/*.test.mjs"

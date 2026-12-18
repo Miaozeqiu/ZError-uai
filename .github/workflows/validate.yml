@@ -1,14 +1,21 @@
-name: Validate website runtime
+name: Validate and publish website package
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
@@ -16,4 +23,62 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:publish
-      - run: git diff --exit-code -- skills/uai/runtime.json skills/uai-learning/runtime.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: website-package
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: website-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: website-package
+          path: package
+      - name: Publish a complete snapshot from the current main commit
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          package="$GITHUB_WORKSPACE/package"
+          test -f "$package/LICENSE"
+          test -d "$package/skills"
+          # Build an independent Git tree, without checking out or running release files.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/release-index"
+          git read-tree --empty
+          git --work-tree="$package" add -f -- skills LICENSE
+          tree=$(git write-tree)
+          parents=()
+          if git ls-remote --exit-code --heads origin refs/heads/release >/dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/release
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then
+              echo "Published package is unchanged."
+              exit 0
+            fi
+          elif [[ $? -ne 2 ]]; then
+            exit 1
+          fi
+          head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipping an outdated source revision."
+            exit 0
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish $GITHUB_REPOSITORY@$GITHUB_SHA")
+          git push origin "$commit:refs/heads/release"

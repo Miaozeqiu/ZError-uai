@@ -26,7 +26,7 @@ npm run dev:learning
 npm run build:publish
 ```
 
-将两个生成的 `runtime.json` 与对应经验文档一起提交。客户端执行经过校验的编译产物，模型会收到工具所需的描述和结果。GitHub Actions 会运行校验、QuickJS 回归，并检查发布产物是否与源码一致。
+开发者只提交源码和网站资料。推送到 `main` 后，GitHub Actions 在 Linux 上运行测试，将 `dist/release/` 中的完整网站包发布到 [release 分支](https://github.com/Miaozeqiu/ZError-uai/tree/release)。每次发布记录源提交，测试或构建失败时保留上一版。PR 只校验，不发布。本地构建不会改写 `skills/` 中的文件。
 
 ZError 支持从仓库链接导入；本地调试时，在该网站设置中使用上面的经验 HTTP 地址。加入 Open 官方目录需要另外登记此仓库，不由本仓库自行更改线上配置。
 
